@@ -26,3 +26,5 @@
 | P6 | Papel do vault e do grafo frente aos testes; regra "validação deixa um teste" | 5 e 6 |
 | P7 | Quem leva o código para a branch principal | 7 |
 | P8 | Onde hospedar o repositório do ISOFLUX | 10 |
+| P9 | Quais plugins e travas do ambiente convivem com o ISOFLUX | 1 |
+| P10 | Licença e ícone do plugin, caso seja publicado | 10 |
