@@ -19,6 +19,9 @@
 | D13 | 2026-11-19 | Na ficha, a IA dá opinião com motivo. A decisão de prosseguir é do Gabriel com o gestor. |
 | D14 | 2026-11-19 | A ficha é mostrada na conversa e salva como `DEMANDA-<nome>.md` na pasta onde o Claude Code estiver aberto. O Gabriel cria a pasta do projeto e leva a ficha. Não há pasta central de demandas. |
 | D15 | 2026-11-19 | O roteiro de perguntas e o modelo da ficha ficam em arquivos separados da skill, para outros canais reaproveitarem. |
+| D16 | 2026-11-19 | Fase 2: o mapeamento é feito pessoalmente pelo Gabriel no setor. A skill `/isoflux:mapeamento` só prepara o roteiro de visita, a partir da ficha da demanda. |
+| D17 | 2026-11-19 | O desenho do fluxo é feito à mão pelo Gabriel (no Excalidraw, por exemplo). A IA não desenha. |
+| D18 | 2026-11-19 | A formalização das anotações e do desenho é a fase 3. Depois de formalizado e revisado, o brainstorming do superpowers lê tudo e conduz a geração da SPEC na fase 4. |
 
 ## Pendentes
 
@@ -39,4 +42,6 @@
 | P13 | Canal WhatsApp para a fase 1 | Depois |
 | P14 | Ficha com identidade visual e papel timbrado | Depois |
 | P15 | Estrutura da pasta do projeto | 3 |
-| P16 | Como o ISOFLUX usa o brainstorming e o writing-plans do superpowers | 2 e 5 |
+| P16 | Como o ISOFLUX aciona o brainstorming (fase 4) e o writing-plans (fase 5) do superpowers, e onde os documentos deles são salvos | 4 e 5 |
+| P17 | Teste real das fases 1 e 2 pelo Gabriel, com uma demanda de verdade | Quando o Gabriel percorrer o fluxo |
+| P18 | Como o desenho feito à mão chega à IA na fase 3 (imagem exportada ou arquivo do Excalidraw) | 3 |
