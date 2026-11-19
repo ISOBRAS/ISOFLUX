@@ -1,15 +1,19 @@
 # Roteiro de construção
 
-| Etapa | Campos | Entrega |
-|---|---|---|
-| 0. Preparação | Nome, repositório, arquivo de decisões | Repositório criado e plugin carregando |
-| 1. Início de projeto | Estrutura de pastas, regras dos agentes, lint, tipos, testes, CI | Projeto novo nasce organizado e com verificação funcionando |
-| 2. Produto | Entrevista e modelo do documento de produto | Material bruto vira `PRODUCT.md` padronizado |
-| 3. SPEC | Formato de especificação e critérios de aceite | SPEC aprovável |
-| 4. Plano | Divisão em tarefas e em waves | Plano executável |
-| 5. Desenvolvimento | Contexto (Obsidian e grafo), subagentes, waves, verificações | Funcionalidade construída com uma chamada |
-| 6. Validação | Navegador via MCP, testes de fluxo, revisão | Evidência de que funciona |
-| 7. Registro e commit | Nota de decisão, grafo, branch e commit | Mudança registrada e versionada |
-| 8. Deploy | Publicação, backup e volta atrás | Roteiro de deploy seguro |
-| 9. Projeto existente | Diagnóstico e adoção gradual | Aplicado ao Portal do Representante |
-| 10. Evolução | Versão, atualização dos projetos, testes do ecossistema | Mudança chega aos projetos sem quebrar |
+O ISOFLUX segue o fluxo de trabalho do Gabriel, em 8 fases. Cada fase é construída no mesmo ciclo: estudo do que o vibe-coding-toolkit e o ECC dizem, junção do melhor, decisão do Gabriel, plano, construção, validação e registro.
+
+| Fase | O que acontece | Portão | Situação |
+|---|---|---|---|
+| 1. Demanda | Chega a demanda; entrevista e ficha padronizada para decidir se prossegue | Aprovada? Se não, recusa | Construída, aguardando validação |
+| 2. Mapeamento | Entender problema, objetivo, desenho, reunião e fluxo | | A estudar |
+| 3. Formalização | Formalizar o mapeamento e alimentar a pasta inicial do projeto | | A estudar |
+| 4. SPEC | Gerar a SPEC com IA (fase crítica) | Aprovada? Se não, ajusta e reavalia | A estudar |
+| 5. Plano | Escrever o plano de desenvolvimento | | A estudar |
+| 6. Desenvolvimento | Construir e entregar o MVP, guiado pela SPEC e pelo plano | | A estudar |
+| 7. Validação | Validar visualmente o que foi construído | Aprovada? Se não, ajusta e volta à fase 6 | A estudar |
+| 8. Deploy | Publicar | | A estudar |
+
+## Assuntos que atravessam as fases
+
+- Projeto existente: diagnóstico e adoção gradual, aplicado ao Portal do Representante (D4).
+- Evolução do plugin: versão, atualização dos projetos e testes do ecossistema.

@@ -1,9 +1,0 @@
-{
-  "enabledPlugins": {
-    "superpowers@claude-plugins-official": false,
-    "aia-harness@leandro-plugins-registry": false,
-    "feature-dev@claude-plugins-official": false,
-    "caveman@caveman": false,
-    "ponytail@ponytail": false
-  }
-}
