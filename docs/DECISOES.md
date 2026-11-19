@@ -22,6 +22,14 @@
 | D16 | 2026-11-19 | Fase 2: o mapeamento é feito pessoalmente pelo Gabriel no setor. A skill `/isoflux:mapeamento` só prepara o roteiro de visita, a partir da ficha da demanda. |
 | D17 | 2026-11-19 | O desenho do fluxo é feito à mão pelo Gabriel (no Excalidraw, por exemplo). A IA não desenha. |
 | D18 | 2026-11-19 | A formalização das anotações e do desenho é a fase 3. Depois de formalizado e revisado, o brainstorming do superpowers lê tudo e conduz a geração da SPEC na fase 4. |
+| D19 | 2026-11-19 | A base técnica do projeto nasce na fase 3, depois do `PRODUCT.md` e antes da SPEC e do plano. |
+| D20 | 2026-11-19 | Três tipos de projeto, cada um com um perfil: projeto novo independente (perfil do vibe-coding-toolkit, com a stack da D2); módulo novo da Central Isobras (perfil da Central: mesma stack, mesmo login e mesma estrutura dos módulos existentes); mudança em sistema existente (sem base nova, preserva o que há). |
+| D21 | 2026-11-19 | A fase 3 é dividida em 3a (formalização: `PRODUCT.md`, `README.md` e `docs/origem`) e 3b (base técnica por perfil). |
+| D22 | 2026-11-19 | O `PRODUCT.md` segue as regras de escrita do ISOFLUX: código em todo item, origem de toda afirmação, cada fato em um lugar só, glossário e regra de negócio em formato fixo. A SPEC da fase 4 cita os códigos. |
+| D23 | 2026-11-19 | A pasta do projeto é criada pelo Gabriel quando a demanda é aprovada, e as skills rodam dentro dela. O material bruto fica em `docs/origem` e não é editado. |
+| D24 | 2026-11-19 | O desenho do fluxo chega em dois arquivos: o `.excalidraw` e a imagem exportada. |
+| D25 | 2026-11-19 | O `PRODUCT.md` nasce como rascunho. Só o Gabriel o marca como revisado, por `/isoflux:formalizacao revisar`. A fase 4 só aceita documento revisado. |
+| D26 | 2026-11-19 | O roteiro de visita cabe em uma página: no máximo dois itens por bloco, com uma pergunta por item. |
 
 ## Pendentes
 
@@ -29,8 +37,8 @@
 |---|---|---|
 | P1 | Projeto piloto | 1 a 3 |
 | P2 | Critérios de sucesso do ecossistema | A definir |
-| P3 | Conteúdo do comando de verificação (lint, tipos, testes, build) | 3 e 6 |
-| P4 | Uso do Biome junto com o ESLint | 3 e 6 |
+| P3 | Conteúdo do comando de verificação (lint, tipos, testes, build) | 3b |
+| P4 | Uso do Biome junto com o ESLint | 3b |
 | P5 | Vault do Obsidian como pasta de documentos do repositório | 6 |
 | P6 | Papel do vault e do grafo frente aos testes; regra "validação deixa um teste" | 6 e 7 |
 | P7 | Quem leva o código para a branch principal | 6 a 8 |
@@ -41,7 +49,8 @@
 | P12 | Testar se o rtk esconde erro em comando que ele reescreve | 6 |
 | P13 | Canal WhatsApp para a fase 1 | Depois |
 | P14 | Ficha com identidade visual e papel timbrado | Depois |
-| P15 | Estrutura da pasta do projeto | 3 |
+| P15 | Estrutura da pasta do projeto depois da base técnica (a parte de documentos está na D23) | 3b |
 | P16 | Como o ISOFLUX aciona o brainstorming (fase 4) e o writing-plans (fase 5) do superpowers, e onde os documentos deles são salvos | 4 e 5 |
-| P17 | Teste real das fases 1 e 2 pelo Gabriel, com uma demanda de verdade | Quando o Gabriel percorrer o fluxo |
-| P18 | Como o desenho feito à mão chega à IA na fase 3 (imagem exportada ou arquivo do Excalidraw) | 3 |
+| P17 | Teste real das fases 1, 2 e 3a pelo Gabriel, com uma demanda de verdade, incluindo a conversa da formalização, a leitura de um desenho real e o modo revisar | Quando o Gabriel percorrer o fluxo |
+| P19 | Perfil da Central Isobras: estudo só de leitura da Central e de um módulo pronto | 3b |
+| P20 | Perfil de projeto novo independente: receita do vibe-coding-toolkit conferida contra o ECC (lint, tipos, testes, comando de verificação, CI) | 3b |

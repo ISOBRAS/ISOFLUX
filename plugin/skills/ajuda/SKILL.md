@@ -10,6 +10,7 @@ Leia o arquivo `${CLAUDE_PLUGIN_ROOT}/.claude-plugin/plugin.json` e informe ao u
 2. As fases disponíveis nesta versão:
    - Fase 1, demanda: `/isoflux:demanda`. Entrevista sobre uma demanda nova e gera a ficha padronizada.
    - Fase 2, mapeamento: `/isoflux:mapeamento`. Lê a ficha da demanda e prepara o roteiro de visita ao setor.
-3. As fases 3 a 8 ainda não foram construídas.
+   - Fase 3a, formalização: `/isoflux:formalizacao`. Formaliza o material da visita no `PRODUCT.md` e organiza a pasta. Com `revisar`, confere o documento e o marca como revisado.
+3. A fase 3b (base técnica) e as fases 4 a 8 ainda não foram construídas.
 
 Não faça mais nada além de informar.

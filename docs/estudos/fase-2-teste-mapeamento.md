@@ -95,3 +95,53 @@ Como contei: cada item da lista traz de 1 a 3 perguntas seguidas (17 itens têm 
 - **O texto expandido da skill.** O stream não mostrou a mensagem expandida. O `${CLAUDE_PLUGIN_ROOT}` virou o caminho absoluto, como mostra o `Read` do modelo. Como o comando não levou texto, o `$ARGUMENTS` ficou sem conteúdo, e não vi essa substituição.
 - **O que o `-p` mostra sem as opções extras.** Rodei só com `--output-format stream-json --verbose` e li o texto final no evento `result`.
 - **Os registros brutos da sessão.** Ficaram na pasta temporária, que foi apagada. As conferências acima foram feitas antes de apagar.
+
+## 5. Segundo teste, depois do ajuste de tamanho (2026-11-19)
+
+Rodei o teste de novo, com a skill ajustada na versão 0.4.0: o roteiro tem de caber em uma página, com no máximo dois itens por bloco e uma pergunta por item. Usei a mesma ficha (`docs/estudos/fase-1-ficha-teste.md`, copiada para uma pasta temporária fora do repositório, já apagada) e o mesmo comando do item 3 da seção 1, com `--output-format stream-json --verbose`. Houve uma diferença de método: desta vez o stream ficou em memória, e não existiu a subpasta `_captura/`, que no primeiro teste a sessão listou com `ls -laR`. O novo roteiro substituiu `docs/estudos/fase-2-roteiro-teste.md` (cópia idêntica, conferida com `cmp`).
+
+- **Sessão.** O plugin carregou na versão 0.4.0, com as 4 skills (`isoflux:ajuda`, `isoflux:demanda`, `isoflux:formalizacao` e `isoflux:mapeamento`). A skill achou a ficha sozinha (`ls -lt` na pasta), leu o modelo pelo caminho com `${CLAUDE_PLUGIN_ROOT}`, mostrou o roteiro e salvou `ROTEIRO-VISITA-painel-cargas-do-dia.md`, com 2857 bytes. A sessão teve 5 turnos e terminou sem erro. Chamadas de ferramenta, na ordem: `Read` do modelo, `Bash` com `ls -lt` da pasta, `Read` da ficha e `Write` do roteiro. Desta vez não houve `Bash` de conferência.
+- **Saída.** O texto final traz uma linha de aviso (a decisão da ficha ainda não foi registrada), o roteiro inteiro, uma linha `---` e um fechamento. O fechamento diz que a sessão não perguntou nada, informa o nome do arquivo salvo e dá o próximo passo: fazer a visita, desenhar o fluxo e anotar pontos e regras, para depois formalizar com `/isoflux:formalizacao`. O roteiro da saída é igual ao arquivo salvo (comparei com `diff`, sem o aviso e o fechamento).
+- **Conferências.** A ficha de teste continuou intacta (`cmp` com a original). Os 5 títulos `##` e os 7 títulos `###` são iguais aos do modelo e estão na mesma ordem. A seção 5 é igual à do modelo.
+- **Tamanho.** O novo roteiro tem 74 linhas e 2857 bytes.
+
+Números do primeiro e do segundo teste. Nas linhas de seção, cada célula traz: itens da lista / sinais de interrogação.
+
+| Parte do roteiro | Primeiro teste | Segundo teste |
+|---|---|---|
+| Linhas | 89 | 74 |
+| Bytes | 4470 | 2857 |
+| Seção 1 | 5 / 0 | 5 / 0 |
+| Seção 2 | 9 / 15 | 7 / 7 |
+| Seção 3, Pessoas e papéis | 3 / 6 | 2 / 2 |
+| Seção 3, O trabalho hoje, passo a passo | 4 / 8 | 2 / 2 |
+| Seção 3, Exceções e o que dá errado | 3 / 6 | 2 / 2 |
+| Seção 3, Regras | 4 / 8 | 1 / 1 |
+| Seção 3, Dados e documentos | 3 / 4 | 2 / 2 |
+| Seção 3, Volume e frequência | 3 / 6 | 2 / 2 |
+| Seção 3, O que seria "resolvido" para eles | 3 / 4 | 0 / 0 (o bloco diz "Não se aplica" e dá o motivo) |
+| Seção 3, total | 23 / 42 | 11 / 11 |
+| Seção 4 | 6 / 0 | 4 / 0 |
+| Total de sinais de interrogação (seções 1 a 4) | 57 | 18 |
+| Itens com mais de uma pergunta (seções 2 a 4) | 24 (6 na seção 2 e 18 na seção 3) | 0 |
+
+**Algum item tem mais de uma pergunta?** Não. Nenhum item das seções 2, 3 e 4 do novo roteiro tem mais de um sinal de interrogação.
+
+**Alguma dúvida em aberto da ficha ficou sem pergunta?** Nenhuma ficou sem pergunta. A ficha tem 8 dúvidas: 6 têm uma pergunta que as cobre inteiras e 2 só em parte, como mostra a tabela.
+
+| Dúvida em aberto da ficha | Pergunta do novo roteiro |
+|---|---|
+| O que conta como carga atrasada? | Seção 2, 1º item: "O que conta como carga atrasada?" |
+| Com que frequência os erros de digitação acontecem? | Seção 2, 2º item: "Com que frequência um erro de digitação atrasa a saída de um caminhão?" |
+| Que sinal vai mostrar que o painel deu certo? | Seção 2, 3º item |
+| Qual é a menor entrega que já resolve? | Seção 2, 4º item, junto com a dúvida seguinte |
+| O que fica de fora? Acabar com a digitação à mão faz parte do pedido, ou só ver as cargas atrasadas? | Em parte. O 4º item da seção 2 pergunta "só ver as cargas atrasadas, ou também acabar com a digitação à mão?". A pergunta geral "o que fica de fora?" não aparece |
+| Precisa de IA, ou uma regra simples, a planilha ou um sistema que já existe resolve? | Seção 2, 6º item, quase com as palavras da ficha |
+| De onde vêm os dados e com que sistemas o painel conversa? | Em parte. O 5º item da seção 2 pergunta que sistemas, papéis ou pessoas passam os dados para quem atualiza a planilha. "Com que sistemas o painel conversa" não é perguntado |
+| Existe prazo? | Seção 2, 7º item |
+
+Outras observações sobre o novo roteiro:
+
+- A palavra "IA" aparece uma vez (seção 2, 6º item), com as palavras da ficha. No primeiro teste, nenhuma pergunta citava IA.
+- O bloco "O que seria "resolvido" para eles" ficou sem itens: diz "Não se aplica" e explica que a seção 2 já pergunta que sinal vai mostrar que o painel deu certo. O bloco "Regras" tem 1 item, e os outros cinco blocos têm 2.
+- A seção 1 tem 5 itens e a seção 4 tem 4. No primeiro teste, a seção 4 tinha 6.

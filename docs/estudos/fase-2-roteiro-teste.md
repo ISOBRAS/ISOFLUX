@@ -6,78 +6,63 @@
 
 ## 1. O que já sabemos
 
-- A expedição pediu um painel para acompanhar as cargas do dia.
+- O setor de expedição pediu um painel para acompanhar as cargas do dia.
 - Quem vai usar são os conferentes e o supervisor.
-- Hoje as cargas do dia são controladas numa planilha. Uma pessoa atualiza a planilha à mão.
+- Hoje as cargas do dia ficam numa planilha. Uma pessoa atualiza a planilha à mão.
 - Os erros de digitação atrasam a saída dos caminhões.
-- Eles querem ver numa tela quais cargas estão atrasadas.
+- Querem ver numa tela quais cargas estão atrasadas.
 
 ## 2. Dúvidas da ficha para fechar na visita
 
-- Com que frequência os erros de digitação acontecem? Quantos caminhões já saíram atrasados por causa deles?
-- Como vocês vão saber que o painel deu certo? O que vai estar diferente?
-- Se o painel mostrasse só uma coisa no começo, qual seria?
-- Quando pediram o painel, o que esperavam que mudasse na digitação à mão? O que não faz parte do pedido?
-- Antes de digitar, o que a pessoa que atualiza a planilha confere ou decide? Me mostra um exemplo.
-- De onde essa pessoa tira os dados que digita?
-- Que outros sistemas, relatórios ou telas já mostram algo sobre as cargas? O que mostram e o que falta?
-- Existe uma data em que o setor precisa disso? O que está ligado a ela?
-- Como vocês sabem que uma carga está atrasada? Quando ela passa a contar como atrasada?
+- O que conta como carga atrasada?
+- Com que frequência um erro de digitação atrasa a saída de um caminhão?
+- Que sinal vai mostrar que o painel deu certo?
+- Qual é a menor entrega que já ajuda: só ver as cargas atrasadas, ou também acabar com a digitação à mão?
+- Que sistemas, papéis ou pessoas passam os dados para quem atualiza a planilha à mão?
+- Uma regra simples, a planilha ou um sistema que já existe resolve o problema, ou precisa de IA?
+- Existe prazo para o painel ficar pronto?
 
 ## 3. O que perguntar e observar
 
 ### Pessoas e papéis
 
-- Quem atualiza a planilha das cargas hoje? Quanto do dia dessa pessoa isso toma?
-- O que os conferentes fazem com as informações das cargas durante o dia? E o supervisor?
-- Quem decide que um caminhão pode sair? Quem é avisado quando uma carga atrasa?
+- Quem atualiza a planilha das cargas hoje?
+- Como o trabalho com as cargas do dia se divide entre os conferentes e o supervisor?
 
 ### O trabalho hoje, passo a passo
 
-- Me conta uma carga de hoje, do começo ao fim. O que acontece primeiro? E depois?
-- Onde esse trabalho começa? Onde termina? Quando uma carga deixa de ser acompanhada?
-- Como a informação chega até a pessoa que atualiza a planilha? Em que momentos do dia?
-- Observe a pessoa atualizando a planilha. Onde ela espera alguém, pergunta ou volta para corrigir?
+- Como foi o caminho de uma carga real, do primeiro registro na planilha até o caminhão sair?
+- Como alguém fica sabendo, durante o dia, que uma carga está atrasada?
 
 ### Exceções e o que dá errado
 
-- Me conta o último erro de digitação que atrasou um caminhão. O que aconteceu? O que fizeram?
-- Como vocês descobrem que a planilha está errada? Quem descobre e quando?
-- O que acontece quando uma carga muda depois de entrar na planilha? E quando a pessoa que atualiza não está?
+- O que acontece quando alguém percebe um erro de digitação na planilha?
+- Que motivos fazem um caminhão sair atrasado?
 
 ### Regras
 
-- Quais prazos ou horários uma carga precisa cumprir? O que muda de uma carga para outra?
-- Quem pode alterar a planilha? Quem só consulta?
-- O que o supervisor pode decidir quando uma carga atrasa? E os conferentes?
-- Quais dessas regras estão escritas em algum lugar? Quais vocês seguem por costume?
+- O que precisa estar pronto para um caminhão poder sair?
 
 ### Dados e documentos
 
-- Me mostra a planilha das cargas. O que tem em cada coluna? O que cada uma quer dizer?
-- De onde vem cada informação da planilha?
-- Que outros papéis, telas ou documentos vocês olham para acompanhar as cargas durante o dia?
+- Que informação da carga, quando digitada errada, atrasa o caminhão?
+- Que informação da carga muda ao longo do dia?
 
 ### Volume e frequência
 
-- Quantas cargas passam pela expedição por dia? Esse número muda de um dia para o outro?
-- Quantas vezes por dia a planilha é atualizada? Quantas pessoas olham para ela?
-- Em que horas ou dias da semana a expedição aperta mais? O que acontece com a planilha nesses momentos?
+- Quantas cargas o setor controla num dia comum?
+- Em que momentos do dia fica mais difícil manter a planilha em dia?
 
 ### O que seria "resolvido" para eles
 
-- Daqui a alguns meses, o que vocês estariam vendo na expedição que não veem hoje?
-- Como o supervisor perceberia que melhorou? E os conferentes?
-- O que ainda incomodaria, mesmo com o painel funcionando?
+Não se aplica: a seção 2 já pergunta que sinal vai mostrar que o painel deu certo.
 
 ## 4. Evidências para trazer
 
-- A planilha das cargas do dia, como está hoje (cópia ou foto). Peça também a de um dia em que deu problema.
-- Um caso real, do começo ao fim: uma carga, da entrada na planilha até o caminhão sair.
-- Um caso real de erro de digitação que atrasou um caminhão: o que estava errado, como descobriram e quanto atrasou.
-- Um número de quantas vezes o problema acontece: cargas atrasadas e erros de digitação em uma semana, e de onde vem o número.
-- Os papéis, telas ou documentos de onde a pessoa tira os dados que digita.
-- A regra que define carga atrasada, se estiver escrita.
+- Cópia ou foto da planilha das cargas de um dia, como ela é preenchida hoje (se o setor permitir).
+- Um caso real de carga atrasada por erro de digitação: o que foi digitado, o que era o certo e quanto o caminhão atrasou.
+- O número de cargas de um dia comum e de um dia de muito movimento.
+- Foto ou nome de cada sistema, papel ou tela que aparece no caminho de uma carga.
 
 ## 5. Antes de sair da reunião
 

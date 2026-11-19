@@ -1,0 +1,31 @@
+# Regras de escrita do ISOFLUX
+
+Valem para o `PRODUCT.md` e para os documentos das fases seguintes que o citam.
+
+1. **Todo item tem um código.** Use dois dígitos, começando em 01, por tipo:
+   - PA: pessoa ou papel
+   - FA: passo do fluxo atual
+   - DOR: dor ou exceção
+   - RN: regra de negócio
+   - DA: dado, documento ou sistema
+   - RE: resultado esperado
+   - FE: item fora do escopo
+   - PD: pendência ou suposição a confirmar
+
+2. **Toda afirmação diz de onde veio.** Na coluna "Origem" das tabelas, ou entre parênteses ao fim do item nas listas, use uma destas três formas:
+   - `dito: <quem falou ou em que arquivo está>`
+   - `suposição: <por que a IA concluiu isso>`
+   - `a definir`
+   Só é "dito" o que está no material de origem ou o que o usuário falou na conversa.
+
+3. **Cada fato mora em um lugar só.** As outras seções citam o código, sem repetir o texto.
+
+4. **Glossário.** Todo termo do setor, sigla ou nome de documento é definido uma vez, na seção de glossário. Termo sem definição no material entra como "a definir" e gera uma pendência.
+
+5. **Regra de negócio em formato fixo.** Escreva: "Quando [condição], [quem] deve | pode | não pode [ação]." A exceção vem logo abaixo da regra, começando por "Exceção: quando".
+
+6. **Código não muda.** Depois que o documento é marcado como revisado, um código não muda de significado e não é reaproveitado. Item retirado é marcado como "retirado", e não apagado. A SPEC e o plano citam estes códigos.
+
+7. **Nada inventado.** O que não está no material é "a definir". Contradição no material entra como pendência, com as duas versões e quem disse cada uma.
+
+8. **Linguagem.** Português simples, frases curtas e as palavras do setor. Sem tecnologia, sem solução técnica.

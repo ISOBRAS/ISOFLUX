@@ -27,18 +27,19 @@ Texto recebido junto com o comando: $ARGUMENTS
 
 ## Como montar o roteiro
 
+O roteiro tem de caber em uma página, para ser lido em pé durante a reunião.
+
 1. Preencha o modelo sem mudar os títulos nem a ordem das seções.
-2. Seção 1: só fatos que estão na ficha ou que o usuário disse. Não acrescente nada.
-3. Seção 2: toda dúvida em aberto e todo item "não informado" da ficha vira uma pergunta para fazer na visita.
-4. Seção 3: de duas a quatro perguntas por bloco, escritas para esta demanda, com as palavras da ficha (o setor, a planilha, o documento, a tarefa). Não use perguntas genéricas que serviriam para qualquer demanda. As perguntas são abertas e não sugerem a resposta. Se um bloco não se aplicar, escreva "não se aplica" e o motivo em uma frase.
-5. Seção 4: evidências específicas desta demanda. Por exemplo, a planilha citada na ficha, um caso real do começo ao fim, um número de quantas vezes o problema acontece.
+2. Seção 1: só fatos que estão na ficha ou que o usuário disse, em no máximo cinco tópicos. Não acrescente nada.
+3. Seção 2: uma pergunta para cada dúvida em aberto ou item "não informado" da ficha. Junte em uma só as que tratam do mesmo assunto. Cada item tem uma pergunta só.
+4. Seção 3: no máximo dois itens por bloco, e cada item tem uma pergunta só. Escolha as duas perguntas que mais importam para esta demanda e use as palavras da ficha (o setor, a planilha, o documento, a tarefa). Não use perguntas genéricas que serviriam para qualquer demanda. As perguntas são abertas e não sugerem a resposta. Não repita o que a seção 2 já pergunta. Se um bloco não se aplicar, escreva "não se aplica" e o motivo em uma frase.
+5. Seção 4: no máximo cinco evidências, específicas desta demanda.
 6. Seção 5: copie do modelo, sem mudar.
-7. O roteiro é para ler em pé, durante uma reunião. Seja curto.
 
 ## Como entregar
 
 1. Mostre o roteiro completo na conversa.
 2. Salve o mesmo roteiro no arquivo `ROTEIRO-VISITA-<nome-curto>.md`, na pasta onde a sessão está aberta, usando o mesmo nome curto do arquivo da ficha. Se o arquivo já existir, não sobrescreva: acrescente `-2`, `-3` e assim por diante.
-3. Termine informando o nome do arquivo salvo e o próximo passo: fazer a visita, desenhar o fluxo e anotar pontos e regras, para depois formalizar na fase 3.
+3. Termine informando o nome do arquivo salvo e o próximo passo: fazer a visita, desenhar o fluxo e anotar pontos e regras, para depois formalizar com `/isoflux:formalizacao`.
 
 Não faça mais nada. Não crie pasta de projeto, não instale nada e não faça commit.

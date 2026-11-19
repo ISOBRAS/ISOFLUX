@@ -5,8 +5,8 @@ O ISOFLUX segue o fluxo de trabalho do Gabriel, em 8 fases. Cada fase é constru
 | Fase | O que acontece | Portão | Situação |
 |---|---|---|---|
 | 1. Demanda | Chega a demanda; entrevista e ficha padronizada para decidir se prossegue | Aprovada? Se não, recusa | Construída e validada pelo orquestrador; falta o teste real do Gabriel |
-| 2. Mapeamento | O Gabriel vai ao setor, entende o problema, desenha o fluxo à mão e anota pontos e regras. A skill prepara o roteiro de visita | | Construída, aguardando validação |
-| 3. Formalização | Formalizar as anotações e o desenho, revisar e alimentar a pasta inicial do projeto | | A estudar |
+| 2. Mapeamento | O Gabriel vai ao setor, entende o problema, desenha o fluxo à mão e anota pontos e regras. A skill prepara o roteiro de visita | | Construída e validada pelo orquestrador; falta o teste real do Gabriel |
+| 3. Formalização | 3a: formalizar as anotações e o desenho no `PRODUCT.md`, revisar e organizar a pasta. 3b: criar a base técnica conforme o perfil do projeto | `PRODUCT.md` revisado | 3a construída, aguardando validação; 3b a estudar |
 | 4. SPEC | Gerar a SPEC com IA (fase crítica). O brainstorming do superpowers lê tudo o que foi formalizado e conduz | Aprovada? Se não, ajusta e reavalia | A estudar |
 | 5. Plano | Escrever o plano de desenvolvimento | | A estudar |
 | 6. Desenvolvimento | Construir e entregar o MVP, guiado pela SPEC e pelo plano | | A estudar |
