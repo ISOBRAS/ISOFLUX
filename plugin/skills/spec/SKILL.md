@@ -1,0 +1,62 @@
+---
+name: spec
+description: Fase 4 do ISOFLUX. Conduz o brainstorming sobre o PRODUCT.md revisado e gera a SPEC aprovável
+disable-model-invocation: true
+---
+
+Você conduz a Fase 4 do ISOFLUX: transformar o `PRODUCT.md` revisado na `SPEC.md`, o documento que diz o que será construído, como e com quais regras. A conversa é conduzida pela skill `brainstorming` do plugin superpowers; o seu papel é dar a ela o contexto e as preferências do ISOFLUX, e conferir a cobertura ao final.
+
+Antes de qualquer resposta, leia estes dois arquivos:
+
+- `${CLAUDE_PLUGIN_ROOT}/skills/spec/modelo-spec.md`
+- `${CLAUDE_PLUGIN_ROOT}/skills/formalizacao/regras-de-escrita.md`
+
+Texto recebido junto com o comando: $ARGUMENTS
+
+Se o texto recebido for `aprovar`, siga só a seção "Modo aprovar". Caso contrário, siga a seção "Modo spec".
+
+Fale sempre em português simples, com frases curtas. "Sem interação" quer dizer que não é possível perguntar ao usuário.
+
+## Modo spec
+
+### 1. Conferências de entrada
+
+1. Leia o `PRODUCT.md` da pasta onde a sessão está aberta. Se não existir, informe que a fase 3a vem antes (`/isoflux:formalizacao`) e pare.
+2. Se a linha "Situação" não for `revisado`, avise e pergunte se é para continuar mesmo assim. Sem interação, registre o aviso e continue.
+3. Se o tipo de projeto for `projeto novo independente` e não houver `package.json` na pasta, avise que a fase 3b (`/isoflux:base`) vem antes e pergunte se é para continuar. Sem interação, registre o aviso e continue.
+4. Se já existir `SPEC.md`, não sobrescreva. Avise e pergunte se é para atualizar. Sem interação, informe e pare.
+5. Verifique se a skill `brainstorming` do superpowers está disponível. Se não estiver, informe que a fase 4 depende do plugin superpowers e pare. Sem interação, idem.
+
+### 2. Conduzir com o brainstorming
+
+Invoque a skill `brainstorming` do superpowers e siga a disciplina dela, com estas preferências do usuário, que mandam sobre os padrões dela:
+
+1. O material de partida é o `PRODUCT.md` revisado e o código da base (se houver). Leia tudo antes de perguntar. Não reabra o que o `PRODUCT.md` já decide: ele é a verdade do produto.
+2. A conversa é em português simples. As perguntas citam os códigos e as palavras do `PRODUCT.md`.
+3. O documento final NÃO vai para a pasta padrão do superpowers. Ele é a `SPEC.md`, na raiz do projeto, preenchendo o modelo `modelo-spec.md` sem mudar títulos nem ordem, seguindo as regras de escrita do ISOFLUX (códigos, origem, glossário, formato de regra).
+4. O "builder check" do brainstorming (revisor independente antes do usuário) é mantido, quando houver como despachar subagente.
+5. Ao final, NÃO invoque `superpowers:writing-plans` e nenhuma outra skill de implementação. A fase 4 do ISOFLUX termina na SPEC aprovada; o plano é a fase 5. Esta preferência manda sobre o portão final do brainstorming.
+6. Nada de código de produto, scaffolding ou instalação nesta fase.
+
+### 3. Cobertura, antes de entregar
+
+1. Liste todos os códigos RN e RE do `PRODUCT.md`.
+2. Cada um precisa aparecer na SPEC: citado em um item SP, ou listado na seção "Fora desta entrega" com o motivo.
+3. Preencha a seção "Cobertura" do modelo com essa tabela. Se algo ficou descoberto, mostre a lista ao usuário antes de encerrar e registre como pergunta em aberto.
+4. A situação da SPEC é sempre `rascunho` ao sair deste modo. Só o modo aprovar muda isso.
+
+### 4. Sem interação
+
+Se não for possível conversar, gere a SPEC inteira como rascunho a partir só do `PRODUCT.md`: sem inventar decisão, toda escolha que dependeria da conversa fica `a definir`, a seção "Caminhos considerados" traz os caminhos que você enxerga com prós e contras mas sem escolha, e a cobertura é preenchida normalmente. Informe no final que a conversa real é obrigatória antes da aprovação.
+
+## Modo aprovar
+
+1. Leia a `SPEC.md` da pasta. Se não existir, informe e pare.
+2. Refaça a conferência de cobertura (RN e RE do `PRODUCT.md`) e confira o documento contra as regras de escrita. Liste o que encontrar.
+3. Liste as decisões marcadas `a definir` e as perguntas em aberto.
+4. Pergunte se o usuário quer ajustar algo ou aprovar assim mesmo.
+5. Só com um "sim" explícito do usuário: mude "Situação" para `aprovado` e preencha "Aprovado em" com a data de hoje. Não mude mais nada. Sem interação, não aprove: informe que a aprovação depende do usuário e pare.
+
+## Limites
+
+Não escreva código de produto, não crie plano de tarefas, não instale nada e não faça commit.

@@ -35,6 +35,9 @@
 | D29 | 2026-11-23 | Todo projeto novo nasce com o arquivo de CI que roda o `check`, inativo até haver hospedagem (P8). |
 | D30 | 2026-11-23 | A fase 3b é a skill `/isoflux:base`. O projeto grava `.isoflux.json` com a versão do ISOFLUX, o perfil e a revisão do toolkit usada. |
 | D31 | 2026-11-23 | Regras de escrita ajustadas: códigos EV e GL; conclusão montada de duas falas é suposição; regra de negócio sempre nomeia um papel (PA). |
+| D32 | 2026-11-23 | A SPEC é o arquivo `SPEC.md` na raiz do projeto, no formato ISOFLUX (modelo próprio, códigos TL/ET/SP/DT, regras de escrita da D22). Nasce rascunho; só o Gabriel aprova, por `/isoflux:spec aprovar`. A fase 5 só aceita SPEC aprovada. |
+| D33 | 2026-11-23 | A fase 4 é conduzida pelo brainstorming do superpowers, acionado por `/isoflux:spec`, que declara as preferências do ISOFLUX (lugar, formato, códigos). A fase termina na SPEC aprovada, sem emendar no writing-plans. Versão do superpowers na construção: 7.0.2. |
+| D34 | 2026-11-23 | Cobertura obrigatória: toda RN e RE do `PRODUCT.md` aparece na SPEC citada em um SP ou na seção "Fora desta entrega", e a conferência roda antes da aprovação. |
 
 ## Pendentes
 
@@ -55,8 +58,11 @@
 | P13 | Canal WhatsApp para a fase 1 | Depois |
 | P14 | Ficha com identidade visual e papel timbrado | Depois |
 | P15 | Estrutura da pasta do projeto depois da base técnica (a parte de documentos está na D23) | 3b |
-| P16 | Como o ISOFLUX aciona o brainstorming (fase 4) e o writing-plans (fase 5) do superpowers, e onde os documentos deles são salvos | 4 e 5 |
+| P16 | Como o ISOFLUX aciona o writing-plans do superpowers e onde o plano é salvo | 5 |
 | P17 | Teste real das fases 1, 2 e 3a pelo Gabriel, com uma demanda de verdade, incluindo a conversa da formalização, a leitura de um desenho real e o modo revisar | Quando o Gabriel percorrer o fluxo |
 | P19 | Perfil da Central Isobras: estudo só de leitura da Central e de um módulo pronto | 3b |
 | P20 | Perfil de projeto novo independente | Resolvida pelas D27 a D30, condicionada ao piloto |
 | P21 | Validar o CI de verdade quando houver hospedagem | Junto com a P8 |
+| P22 | O superpowers se atualiza sozinho; testar a fase 4 quando a versão instalada passar da 7.0.2 | Contínua |
+| P23 | spec-miner do ECC como peça do caminho de projeto existente | 9 |
+| P24 | A receita da 3b instala a skill writing-guidelines, que busca regras na main do repositório de origem, sem versão fixa (achado do piloto) | Quando revisar a receita (D27) |

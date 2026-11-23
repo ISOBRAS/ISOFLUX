@@ -1,6 +1,6 @@
 # Estado da construção
 
-- Fase atual: 3 (formalização), parte 3b
-- Situação: fases 1, 2 e 3a validadas pelo orquestrador; skill `/isoflux:base` construída; piloto descartável executado, aguardando validação do orquestrador. Teste real das fases 1 a 3 pelo Gabriel segue pendente (P17)
-- Próximo passo: validar o piloto da 3b; depois, estudo da fase 4 (SPEC)
+- Fase atual: 4 (SPEC)
+- Situação: fases 1 a 3 construídas e validadas (3b na main em c68a3a9); skill `/isoflux:spec` construída, aguardando validação. Teste real das fases 1 a 4 pelo Gabriel segue pendente (P17)
+- Próximo passo: validar a fase 4; depois, estudo da fase 5 (plano)
 - Última atualização: 2026-11-23
