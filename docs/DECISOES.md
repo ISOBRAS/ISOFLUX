@@ -30,6 +30,11 @@
 | D24 | 2026-11-19 | O desenho do fluxo chega em dois arquivos: o `.excalidraw` e a imagem exportada. |
 | D25 | 2026-11-19 | O `PRODUCT.md` nasce como rascunho. Só o Gabriel o marca como revisado, por `/isoflux:formalizacao revisar`. A fase 4 só aceita documento revisado. |
 | D26 | 2026-11-19 | O roteiro de visita cabe em uma página: no máximo dois itens por bloco, com uma pergunta por item. |
+| D27 | 2026-11-23 | A base técnica vem da receita do vibe-coding-toolkit em revisão fixada. Revisão inicial: `7ef68dd7b00ddfc5cd464458855e4ab66dd2128f` (2026-11-08). Trocar de revisão é decisão do Gabriel, após estudo do que mudou. |
+| D28 | 2026-11-23 | Verificação do projeto: o comando `check` do toolkit, sem mudanças, sem meta de cobertura e sem Biome. Busca de segredos e revisão do que mudou entram na fase 7. Travas automáticas são decisão da fase 6. |
+| D29 | 2026-11-23 | Todo projeto novo nasce com o arquivo de CI que roda o `check`, inativo até haver hospedagem (P8). |
+| D30 | 2026-11-23 | A fase 3b é a skill `/isoflux:base`. O projeto grava `.isoflux.json` com a versão do ISOFLUX, o perfil e a revisão do toolkit usada. |
+| D31 | 2026-11-23 | Regras de escrita ajustadas: códigos EV e GL; conclusão montada de duas falas é suposição; regra de negócio sempre nomeia um papel (PA). |
 
 ## Pendentes
 
@@ -37,8 +42,8 @@
 |---|---|---|
 | P1 | Projeto piloto | 1 a 3 |
 | P2 | Critérios de sucesso do ecossistema | A definir |
-| P3 | Conteúdo do comando de verificação (lint, tipos, testes, build) | 3b |
-| P4 | Uso do Biome junto com o ESLint | 3b |
+| P3 | Conteúdo do comando de verificação | Resolvida pela D28 |
+| P4 | Uso do Biome | Resolvida pela D28: sem Biome |
 | P5 | Vault do Obsidian como pasta de documentos do repositório | 6 |
 | P6 | Papel do vault e do grafo frente aos testes; regra "validação deixa um teste" | 6 e 7 |
 | P7 | Quem leva o código para a branch principal | 6 a 8 |
@@ -53,4 +58,5 @@
 | P16 | Como o ISOFLUX aciona o brainstorming (fase 4) e o writing-plans (fase 5) do superpowers, e onde os documentos deles são salvos | 4 e 5 |
 | P17 | Teste real das fases 1, 2 e 3a pelo Gabriel, com uma demanda de verdade, incluindo a conversa da formalização, a leitura de um desenho real e o modo revisar | Quando o Gabriel percorrer o fluxo |
 | P19 | Perfil da Central Isobras: estudo só de leitura da Central e de um módulo pronto | 3b |
-| P20 | Perfil de projeto novo independente: receita do vibe-coding-toolkit conferida contra o ECC (lint, tipos, testes, comando de verificação, CI) | 3b |
+| P20 | Perfil de projeto novo independente | Resolvida pelas D27 a D30, condicionada ao piloto |
+| P21 | Validar o CI de verdade quando houver hospedagem | Junto com a P8 |

@@ -13,7 +13,9 @@
 
 ## 2. Evidências
 
-[fatos, números e casos reais que mostram o problema, cada um com a origem]
+| Código | Evidência | Origem |
+|---|---|---|
+| EV-01 | | |
 
 ## 3. Pessoas e papéis
 
@@ -25,9 +27,9 @@
 
 ## 4. Glossário
 
-| Termo | Significado | Origem |
-|---|---|---|
-| | | |
+| Código | Termo | Significado | Origem |
+|---|---|---|---|
+| GL-01 | | | |
 
 ## 5. Fluxo atual
 
