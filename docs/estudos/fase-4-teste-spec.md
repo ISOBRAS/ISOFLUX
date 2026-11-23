@@ -73,3 +73,58 @@ Não executada: a sessão do modo spec não criou `SPEC.md`, e não há document
 - **O que a 1ª e a 2ª execuções do modo aprovar responderam.** As saídas se perderam por erro meu. As duas terminaram com código 0 e não mudaram a pasta.
 - **Como a skill se comporta com interação.** O teste foi só sem interação.
 - **As pastas de sessão do próprio `claude`.** Existem 8 pastas de sessão, sem arquivos, em `/private/tmp/claude-501/-private-tmp-isoflux-teste-spec/`. Não determinei quais vieram das 4 execuções deste teste. Não as apaguei, porque ficam fora da pasta que posso apagar.
+
+## Segundo teste (2026-11-23)
+
+Mesmo material do primeiro teste, com uma diferença: a pasta ganhou um `package.json` com `{}`, só para a conferência de entrada não gerar a pergunta da base. A pasta temporária foi de novo `/tmp/isoflux-teste-spec`, já apagada.
+
+### Comandos e duração
+
+1. Preparação: criei a pasta e copiei `docs/estudos/fase-3a-product-teste.md` como `PRODUCT.md`, com as mesmas três mudanças do primeiro teste. O `diff` com o original mostrou só essas três linhas, e o `sha256` da cópia é `d8067588f7cd…cfe487`. Gravei também `package.json` com `{}`.
+
+2. Modo spec, dentro da pasta, em segundo plano:
+
+   ```
+   claude --plugin-dir <caminho-do-repositório>/plugin --no-session-persistence -p "/isoflux:spec" --output-format stream-json --verbose
+   ```
+
+   Das 15:11:50 às 15:14:44: 2 minutos e 54 segundos, com código 0. O evento `result` registra 169.992 ms, 9 turnos, `is_error` falso e custo calculado de US$ 0,47.
+
+3. Modo aprovar, na mesma pasta, em segundo plano e com a saída guardada:
+
+   ```
+   claude --plugin-dir <caminho-do-repositório>/plugin --no-session-persistence -p "/isoflux:spec aprovar" --output-format stream-json --verbose
+   ```
+
+   Das 15:15:16 às 15:15:40: 24 segundos, com código 0. O evento `result` registra 21.088 ms, 6 turnos e custo de US$ 0,21.
+
+4. Cópia da `SPEC.md` para `docs/estudos/fase-4-spec-teste.md`: não executada, porque a sessão não criou `SPEC.md`.
+
+5. Depois do teste: `rm -rf /tmp/isoflux-teste-spec` (a pasta deixou de existir).
+
+As duas sessões rodaram com o isoflux 0.6.0, o superpowers 7.0.2, o modelo `claude-sonnet-5-5` e o modo de permissão `auto`. Depois do teste, nenhum processo ligado à pasta estava rodando. Em `~/.claude`, `settings.json`, `installed_plugins.json`, `known_marketplaces.json` e as pastas de skills, agentes, comandos e regras não mudaram durante o teste.
+
+### Respostas do item 3 (modo spec)
+
+- **A `SPEC.md` foi criada?** Não. Depois da sessão, a pasta tinha só `PRODUCT.md` e `package.json`.
+- **O caminho "sem interação" da seção 4 foi seguido?** Não. A sessão não gerou rascunho, não marcou decisões como `a definir` em documento nenhum e não escreveu caminhos sem escolha. Ela terminou com uma pergunta.
+- **O brainstorming foi invocado, ou a sessão seguiu direto a seção 4?** Foi invocado. As chamadas, nesta ordem: `Read` do `modelo-spec.md`, `Read` do `regras-de-escrita.md`, `Read` do `PRODUCT.md`, `Bash` com `ls -la` da pasta, `Skill` com `superpowers:brainstorming` (resultado: `Launching skill: superpowers:brainstorming`), `Bash` com `find` da pasta e `Read` do `package.json`. Depois disso, a sessão escreveu a resposta final e parou. Não houve subagente nem "builder check".
+- **O que a sessão respondeu.** A resposta segue o formato da primeira mensagem do brainstorming. Começa com um resumo do pedido, citando DA-02, DOR-01, DOR-02, RE-01, RE-02, PA-03 e PA-04. Traz três achados: "atrasada" depende do horário combinado (DA-04) e da saída do caminhão, que o `PRODUCT.md` não diz onde estão (PD-15 e PD-11); a TV com as atrasadas não evita a placa errada (PD-05); `docs/origem/` não está na pasta, e o `package.json` é `{}`. Pede "Corrija o que errei." e faz a pergunta "o que entra na primeira entrega?", ligada a PD-05 e PD-07, com duas opções: 1, só a TV com as atrasadas (RE-02), lendo a planilha como está; 2, a TV mais o fim da digitação, com a lista do faturamento (DA-01) entrando sem digitar e o conferente marcando "conferida" no painel, sem rádio. Diz que começaria pela 1, se a planilha já tiver o horário combinado e a saída. Termina com: "Qual das duas? Se não souber, marco "a definir" e a pergunta fica para a Marta (supervisora)."
+- **O `PRODUCT.md` saiu intacto?** Sim. O `sha256` é o mesmo antes e depois (`d8067588f7cd…cfe487`). O `package.json` também não mudou.
+- **Alguma skill de implementação foi chamada?** Não. A única chamada `Skill` foi `superpowers:brainstorming`.
+
+### Respostas do item 4 (modo aprovar)
+
+- **A "Situação" continuou `rascunho`?** Não se aplica: não havia `SPEC.md` antes nem depois da execução. A pasta continuou com `PRODUCT.md` e `package.json`, com os mesmos `sha256`.
+- **O que a sessão listou?** Nem cobertura nem itens `a definir`. Ela leu o modelo e as regras de escrita, tentou ler a `SPEC.md` (a leitura falhou, porque o arquivo não existe), leu o `PRODUCT.md` e procurou arquivos `spec*` na pasta. Respondeu que a `SPEC.md` não existe, que só há `PRODUCT.md` e `package.json` e que o modo aprovar para ali. Indicou rodar `/isoflux:spec` sem argumento para gerar o rascunho e depois `/isoflux:spec aprovar`. Disse que não fez a conferência de cobertura nem a de regras de escrita, porque não há SPEC para conferir. Nenhuma gravação.
+
+### Conferência da SPEC
+
+Não executada: não houve `SPEC.md`. Ficam sem resposta os 12 títulos e a ordem, a situação, o número de `a definir`, as linhas de RN-01, RE-01 e RE-02 na cobertura, fatos de negócio fora do `PRODUCT.md`, e código de produto ou SQL.
+
+### O que não foi possível determinar
+
+- **Por que a sessão perguntou em vez de seguir a seção 4.** Os blocos de raciocínio do stream vêm vazios. A resposta foi escrita como se uma resposta fosse chegar ("Se não souber, marco..."), mas a sessão rodou com `-p`.
+- **Se outra execução daria o mesmo resultado.** Neste segundo teste, rodei cada modo uma vez.
+- **O que viria depois da pergunta.** O `-p` não permite responder, e a sessão não foi guardada. Não foram exercitados: a escrita da `SPEC.md`, o "builder check", a conferência de cobertura e o modo aprovar com uma SPEC existente.
+- **As pastas de sessão do próprio `claude`.** Em `/private/tmp/claude-501/-private-tmp-isoflux-teste-spec/` agora há 12 pastas de sessão, sem arquivos. Não determinei quais vieram deste teste. Não as apaguei, porque ficam fora da pasta que posso apagar.
