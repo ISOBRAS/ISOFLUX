@@ -38,6 +38,7 @@
 | D32 | 2026-11-23 | A SPEC é o arquivo `SPEC.md` na raiz do projeto, no formato ISOFLUX (modelo próprio, códigos TL/ET/SP/DT, regras de escrita da D22). Nasce rascunho; só o Gabriel aprova, por `/isoflux:spec aprovar`. A fase 5 só aceita SPEC aprovada. |
 | D33 | 2026-11-23 | A fase 4 é conduzida pelo brainstorming do superpowers, acionado por `/isoflux:spec`, que declara as preferências do ISOFLUX (lugar, formato, códigos). A fase termina na SPEC aprovada, sem emendar no writing-plans. Versão do superpowers na construção: 7.0.2. |
 | D34 | 2026-11-23 | Cobertura obrigatória: toda RN e RE do `PRODUCT.md` aparece na SPEC citada em um SP ou na seção "Fora desta entrega", e a conferência roda antes da aprovação. |
+| D35 | 2026-11-23 | `/isoflux:spec rascunho` gera a SPEC rascunho direto do `PRODUCT.md`, sem acionar o brainstorming. Serve para teste e para primeira versão rápida; a conversa e a aprovação continuam obrigatórias. |
 
 ## Pendentes
 

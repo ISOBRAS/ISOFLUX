@@ -13,7 +13,7 @@ Antes de qualquer resposta, leia estes dois arquivos:
 
 Texto recebido junto com o comando: $ARGUMENTS
 
-Se o texto recebido for `aprovar`, siga só a seção "Modo aprovar". Caso contrário, siga a seção "Modo spec".
+Se o texto recebido for `aprovar`, siga só a seção "Modo aprovar". Se for `rascunho`, siga a seção "Modo spec" pulando a seção 2: não invoque o brainstorming e vá direto à seção 4. Caso contrário, siga a seção "Modo spec" inteira.
 
 Fale sempre em português simples, com frases curtas. "Sem interação" quer dizer que não é possível perguntar ao usuário.
 
@@ -45,9 +45,9 @@ Invoque a skill `brainstorming` do superpowers e siga a disciplina dela, com est
 3. Preencha a seção "Cobertura" do modelo com essa tabela. Se algo ficou descoberto, mostre a lista ao usuário antes de encerrar e registre como pergunta em aberto.
 4. A situação da SPEC é sempre `rascunho` ao sair deste modo. Só o modo aprovar muda isso.
 
-### 4. Sem interação
+### 4. Modo rascunho (ou sem interação)
 
-Se não for possível conversar, gere a SPEC inteira como rascunho a partir só do `PRODUCT.md`: sem inventar decisão, toda escolha que dependeria da conversa fica `a definir`, a seção "Caminhos considerados" traz os caminhos que você enxerga com prós e contras mas sem escolha, e a cobertura é preenchida normalmente. Informe no final que a conversa real é obrigatória antes da aprovação.
+No modo rascunho, ou se não for possível conversar, gere a SPEC inteira como rascunho a partir só do `PRODUCT.md`: sem inventar decisão, toda escolha que dependeria da conversa fica `a definir`, a seção "Caminhos considerados" traz os caminhos que você enxerga com prós e contras mas sem escolha, e a cobertura é preenchida normalmente. Informe no final que a conversa real é obrigatória antes da aprovação.
 
 ## Modo aprovar
 

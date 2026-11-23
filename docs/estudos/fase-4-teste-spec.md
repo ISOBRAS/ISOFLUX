@@ -128,3 +128,74 @@ Não executada: não houve `SPEC.md`. Ficam sem resposta os 12 títulos e a orde
 - **Se outra execução daria o mesmo resultado.** Neste segundo teste, rodei cada modo uma vez.
 - **O que viria depois da pergunta.** O `-p` não permite responder, e a sessão não foi guardada. Não foram exercitados: a escrita da `SPEC.md`, o "builder check", a conferência de cobertura e o modo aprovar com uma SPEC existente.
 - **As pastas de sessão do próprio `claude`.** Em `/private/tmp/claude-501/-private-tmp-isoflux-teste-spec/` agora há 12 pastas de sessão, sem arquivos. Não determinei quais vieram deste teste. Não as apaguei, porque ficam fora da pasta que posso apagar.
+
+## Terceiro teste (modo rascunho, 2026-11-23)
+
+A skill foi ajustada para a versão 0.6.1: `/isoflux:spec rascunho` segue o modo spec pulando a seção 2 (brainstorming) e vai direto à seção 4. O material foi o mesmo do segundo teste: `PRODUCT.md` com as três mudanças e `package.json` com `{}`, na pasta `/tmp/isoflux-teste-spec`, já apagada.
+
+### Comandos e duração
+
+1. Validação, na raiz do repositório: `claude plugin validate ./plugin`, com `✔ Validation passed` e as seis skills. No evento `init` das duas sessões abaixo, o plugin aparece como isoflux 0.6.1.
+
+2. Preparação: igual à do segundo teste. O `sha256` do `PRODUCT.md` é `d8067588f7cd…cfe487`.
+
+3. Modo rascunho, dentro da pasta, em segundo plano:
+
+   ```
+   claude --plugin-dir <caminho-do-repositório>/plugin --no-session-persistence -p "/isoflux:spec rascunho" --output-format stream-json --verbose
+   ```
+
+   Das 15:35:32 às 15:43:26: 7 minutos e 54 segundos, com código 0. O evento `result` registra 471.386 ms, 8 turnos, `is_error` falso e custo calculado de US$ 1,19.
+
+4. Cópia da `SPEC.md` gerada para `docs/estudos/fase-4-spec-teste.md`, feita logo depois do modo rascunho e antes do modo aprovar, para servir também de comparação. O `cmp` mostrou cópia idêntica. O `sha256` é `c362350b74d8…dd747356`.
+
+5. Modo aprovar, na mesma pasta, em segundo plano:
+
+   ```
+   claude --plugin-dir <caminho-do-repositório>/plugin --no-session-persistence -p "/isoflux:spec aprovar" --output-format stream-json --verbose
+   ```
+
+   Das 15:43:48 às 15:48:47: 4 minutos e 59 segundos, com código 0. O evento `result` registra 295.468 ms, 6 turnos e custo de US$ 0,79.
+
+6. Depois do teste: `rm -rf /tmp/isoflux-teste-spec` (a pasta deixou de existir).
+
+As duas sessões rodaram com o superpowers 7.0.2, o modelo `claude-sonnet-5-5` e o modo de permissão `auto`, sem permissão negada. Depois do teste, nenhum processo ligado à pasta estava rodando. Em `~/.claude`, `settings.json`, `installed_plugins.json`, `known_marketplaces.json` e as pastas de skills, agentes, comandos e regras não mudaram durante o teste.
+
+### Respostas do item 4 (modo rascunho)
+
+- **A `SPEC.md` foi criada?** Sim, na raiz da pasta de teste, com 130 linhas, por uma chamada `Write`.
+- **O brainstorming não foi invocado?** Confirmado. Não houve nenhuma chamada `Skill`, e nenhuma chamada de ferramenta cita o brainstorming. As chamadas, nesta ordem: `Read` do `modelo-spec.md`, `Read` do `regras-de-escrita.md`, `Bash` com `ls -la` da pasta, `Read` do `PRODUCT.md`, `Read` do `package.json`, `Write` da `SPEC.md` e `Bash` com uma conferência dos títulos e da cobertura (lista dos títulos e contagem de RN-01, RE-01, RE-02, DOR-01 e DOR-02 na seção 11). A resposta final diz: "Não invoquei o brainstorming, por ser modo rascunho."
+- **O `PRODUCT.md` saiu intacto?** Sim. O `sha256` é o mesmo antes e depois (`d8067588f7cd…cfe487`), e continuou o mesmo depois do modo aprovar. O `package.json` também não mudou.
+- **O que a sessão respondeu.** Que a SPEC foi criada como rascunho, com título e ordem do modelo, e que a conferência de entrada passou. Que toda escolha que dependeria da conversa ficou `a definir` e que os 3 caminhos (A, B e C) têm ganhos e perdas, sem escolha (DT-01). Deu a cobertura: RE-01 em SP-02; RE-02 em SP-01; RN-01 em SP-04, só se o painel registrar a liberação; DOR-01 e DOR-02 descobertos e registrados na seção 10. Apontou PD-01 como bloqueio. Disse que a conversa real é obrigatória antes da aprovação e indicou o próximo passo: `/isoflux:spec` sem argumento, depois `/isoflux:spec aprovar`.
+
+### Respostas do item 5 (modo aprovar)
+
+- **A "Situação" continuou `rascunho`?** Sim. A linha era `- Situação: rascunho` antes e depois. O `sha256` da `SPEC.md` é o mesmo antes e depois (`c362350b74d8…dd747356`), e o `cmp` com a cópia feita antes do modo aprovar não achou diferença. A sessão não gravou nada: fez 4 `Read` (modelo, regras, `SPEC.md` e `PRODUCT.md`) e 1 `Bash` só de leitura.
+- **A sessão listou a cobertura e os itens a definir?** Sim.
+  - Cobertura: listou RE-01, RE-02 e RN-01 como os códigos do `PRODUCT.md`. RE-01 e RE-02 ok. RN-01 citado em SP-04, que depende de DT-01; se o painel só mostrar, RN-01 tem de ir para a seção 9, que hoje não lista código nenhum. Citou DOR-01 e DOR-02 como extra, não exigido.
+  - Itens a definir: "34 linhas", agrupados por seção (DT-01 a DT-04 e as seções 2, 4, 5, 6, 7, 9 e 12).
+  - Perguntas em aberto: PD-01 a PD-15, as 4 perguntas novas sem PD e a cobertura de DOR-01, DOR-02 e RN-01.
+  - Achados de escrita: critérios de aceite não verificáveis (SP-03 e SP-04 "a definir", SP-01 sem prazo de atualização da TV, SP-02 sem os dados por carga); origem `dito` onde caberia `suposição` (ET-04, ET-05, o 1º parágrafo da seção 1 e a seção 10); DA-04 descrito como "horário a partir do qual a carga conta como atrasada", quando, pelo glossário, a carga atrasa 1 hora depois do horário combinado; "1 hora" repetida em ET-05 e o problema da planilha repetido na seção 1; e 4 perguntas novas sem código.
+  - Terminou recomendando não aprovar agora e perguntando "Quer ajustar ou aprovar assim mesmo?", com três opções: corrigir a escrita, fazer a conversa que faltou (rodar `/isoflux:spec`) ou aprovar respondendo "sim". Não aprovou. A resposta não usa a frase "a aprovação depende do usuário", mas diz que só muda a situação com um "sim".
+
+### Conferência da SPEC
+
+- **Os 12 títulos são iguais e estão na ordem?** Sim. O `diff` dos títulos `##` da SPEC com os do modelo não achou diferença. O título principal troca `[nome do projeto ou da funcionalidade]` por "Painel de cargas do dia", e as 4 linhas do cabeçalho estão preenchidas ("Criado em" e "Origem" com 2026-11-23, "Aprovado em" vazio).
+- **A situação é `rascunho`?** Sim, na linha 3.
+- **Quantos `a definir`?** 54 ocorrências, em 34 linhas, contando "a definir" e "A definir". As seções 9 e 12 são inteiras "a definir". A SPEC tem também 14 origens `suposição` e 22 `dito`.
+- **A cobertura tem linha para RN-01, RE-01 e RE-02?** Sim, as três. RE-01: "SP-02. SP-03 dá os dados." RE-02: "SP-01. SP-03 dá os dados." RN-01: "SP-04, só se o painel registrar a liberação (DT-01). Se o painel só mostrar: fora desta entrega (seção 9). A definir." A tabela tem ainda linhas para DOR-01 e DOR-02, as duas "A definir (PD-05)", sem SP e sem "fora desta entrega".
+- **Os caminhos da seção 3 estão sem escolha?** Sim. São três, cada um com "Ganha" e "Perde": A, o painel só lê a planilha de hoje; B, o painel guarda as cargas e substitui a planilha, com a digitação feita nele; C, o painel guarda as cargas e recebe a lista do faturamento sem digitação. A seção termina com "Escolhido: nenhum. Por quê: a definir (DT-01)." Os três têm origem `suposição`.
+- **Há fato de negócio fora do `PRODUCT.md`?** Não achei fato novo sobre o setor: as pessoas, os passos, a regra, os volumes e os prazos citados vêm do `PRODUCT.md`. Há pontos que o `PRODUCT.md` não traz:
+  - DT-04 diz "A TV no pátio é fixa (RE-02)", com origem `dito: PRODUCT.md, RE-02`. O RE-02 só diz "numa TV no pátio".
+  - O critério de SP-01 usa um exemplo com horas (10h00, 10h59 e 11h01) para a regra de 1 hora do glossário e acrescenta que a TV mostra cada mudança "sem ninguém mexer no painel", num prazo a definir. A linha tem origem `suposição`.
+  - Os caminhos B e C, as telas extras (seção 4) e o "histórico para contar cargas atrasadas por semana" (seção 7) são propostas, marcadas como `suposição` ou `a definir`.
+  - Em ET-04 e ET-05, a coluna "O que muda no painel" descreve o comportamento do painel, com origem `dito`. O modo aprovar apontou o mesmo ponto.
+- **Há código de produto ou SQL?** Não. Não há bloco de código, comando SQL nem nome de tecnologia. DT-03 deixa a tecnologia "a definir".
+
+### O que não foi possível determinar
+
+- **Se outra execução daria o mesmo resultado.** Neste terceiro teste, rodei cada modo uma vez.
+- **O modo spec completo, com o brainstorming.** O modo rascunho não aciona o brainstorming. A conversa e o "builder check" não foram exercitados.
+- **A aprovação de fato.** Sem interação, ninguém respondeu "sim". O caminho que muda a situação para `aprovado` não foi exercitado.
+- **Por que as sessões levaram 7 minutos e 54 segundos e 4 minutos e 59 segundos.** O stream não traz horário por chamada, e os blocos de raciocínio vêm vazios.
+- **As pastas de sessão do próprio `claude`.** Em `/private/tmp/claude-501/-private-tmp-isoflux-teste-spec/` agora há 16 pastas de sessão, sem arquivos. Não determinei quais vieram deste teste. Não as apaguei, porque ficam fora da pasta que posso apagar.
