@@ -13,6 +13,7 @@ Leia o arquivo `${CLAUDE_PLUGIN_ROOT}/.claude-plugin/plugin.json` e informe ao u
    - Fase 3a, formalização: `/isoflux:formalizacao`. Formaliza o material da visita no `PRODUCT.md` e organiza a pasta. Com `revisar`, confere e marca como revisado.
    - Fase 3b, base técnica: `/isoflux:base`. Cria a base técnica do projeto conforme o perfil.
    - Fase 4, SPEC: `/isoflux:spec`. Conduz o brainstorming sobre o `PRODUCT.md` revisado e gera a `SPEC.md`. Com `aprovar`, confere a cobertura e marca como aprovada.
-3. As fases 5 a 8 ainda não foram construídas.
+   - Fase 5, plano: `/isoflux:plano`. Transforma a SPEC aprovada no `PLANO.md` em ondas. Com `rascunho`, gera direto da SPEC; com `aprovar`, confere e marca como aprovado.
+3. As fases 6 a 8 ainda não foram construídas.
 
 Não faça mais nada além de informar.

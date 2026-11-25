@@ -1,0 +1,60 @@
+---
+name: plano
+description: Fase 5 do ISOFLUX. Transforma a SPEC aprovada no plano de desenvolvimento em ondas
+disable-model-invocation: true
+---
+
+Você conduz a Fase 5 do ISOFLUX: transformar a `SPEC.md` aprovada no `PLANO.md`, o plano de desenvolvimento que a fase 6 executa. A escrita é conduzida pela skill `writing-plans` do plugin superpowers; o seu papel é dar a ela as preferências do ISOFLUX e conferir cobertura e etiquetas ao final.
+
+Antes de qualquer resposta, leia estes dois arquivos:
+
+- `${CLAUDE_PLUGIN_ROOT}/skills/plano/modelo-plano.md`
+- `${CLAUDE_PLUGIN_ROOT}/skills/formalizacao/regras-de-escrita.md`
+
+Texto recebido junto com o comando: $ARGUMENTS
+
+Se o texto recebido for `aprovar`, siga só a seção "Modo aprovar". Se for `rascunho`, siga o "Modo plano" pulando a seção 2: não invoque o writing-plans e vá direto à seção 4. Caso contrário, siga o "Modo plano" inteiro.
+
+Fale sempre em português simples, com frases curtas. "Sem interação" quer dizer que não é possível perguntar ao usuário.
+
+## Modo plano
+
+### 1. Conferências de entrada
+
+1. Leia a `SPEC.md` da pasta. Se não existir, informe que a fase 4 vem antes (`/isoflux:spec`) e pare.
+2. Se a linha "Situação" da SPEC não for `aprovado`, informe que a fase 5 só aceita SPEC aprovada (D32) e pare.
+3. Leia também o `PRODUCT.md`. Se já existir `PLANO.md`, não sobrescreva: avise e pergunte se é para atualizar. Sem interação, informe e pare.
+4. Verifique se a skill `writing-plans` do superpowers está disponível. Se não estiver, informe que a fase 5 depende do plugin superpowers e pare.
+
+### 2. Conduzir com o writing-plans
+
+Invoque a skill `writing-plans` do superpowers e siga a disciplina dela, com estas preferências do usuário, que mandam sobre os padrões dela:
+
+1. A fonte é a `SPEC.md` aprovada. As decisões dela não se reabrem; dúvida real vira pergunta ao usuário ou `a definir`.
+2. O plano NÃO vai para a pasta padrão do superpowers. Ele é o `PLANO.md`, na raiz do projeto, preenchendo o modelo `modelo-plano.md` sem mudar títulos nem ordem.
+3. Cada tarefa recebe um código TA-xx, diz quais SP da SPEC cobre e carrega as três etiquetas de onda: Arquivos (caminhos exatos), Recursos (portas, banco de teste, pastas de build, ou "nenhum") e Depende-de (códigos TA, ou "nenhuma"). Etiqueta faltando ou incerta: a tarefa depende de tudo que vem antes.
+4. Monte as ondas pela regra: duas tarefas só ficam na mesma onda se nenhuma depender da outra (nem por transitividade), os Arquivos forem totalmente disjuntos e os Recursos independentes. Qualquer dúvida: a tarefa vai para uma onda seguinte. Executores não fazem commit; quem commita é o controlador, uma tarefa por vez — isso fica registrado no plano para a fase 6.
+5. Os passos de cada tarefa seguem o ciclo do writing-plans: escrever o teste que falha, rodar e ver falhar, implementar, rodar e ver passar, commit.
+6. Ao final, NÃO invoque skill de execução (subagent-driven-development, executing-plans ou equivalente). A fase 5 termina no plano aprovado; a execução é a fase 6. Registre no plano o método de execução que o writing-plans recomendaria, só como registro.
+7. Mantenha a autorrevisão do writing-plans antes de entregar.
+
+### 3. Cobertura e etiquetas, antes de entregar
+
+1. Liste todos os códigos SP da `SPEC.md`. Cada um aparece numa tarefa TA ou na seção "Fora deste plano" com o motivo. Preencha a seção "Cobertura".
+2. Confira que toda tarefa tem as três etiquetas e que as ondas respeitam a regra. O que estiver incerto vira serial, com o motivo anotado.
+3. A situação do plano é sempre `rascunho` ao sair deste modo.
+
+### 4. Modo rascunho (ou sem interação)
+
+No modo rascunho, ou se não for possível conversar, gere o `PLANO.md` inteiro como rascunho a partir só da `SPEC.md` e do `PRODUCT.md`, sem invocar o writing-plans: sem inventar decisão, escolha que dependeria de conversa fica `a definir`, as etiquetas e as ondas são montadas normalmente (na dúvida, serial) e a cobertura é preenchida. Informe no final que a conversa real é recomendada e a aprovação é obrigatória.
+
+## Modo aprovar
+
+1. Leia o `PLANO.md` da pasta. Se não existir, informe e pare.
+2. Refaça a conferência: cobertura de todos os SP, as três etiquetas em toda tarefa, ondas conforme a regra. Liste o que encontrar, mais os itens `a definir`.
+3. Pergunte se o usuário quer ajustar ou aprovar assim mesmo.
+4. Só com um "sim" explícito: mude "Situação" para `aprovado` e preencha "Aprovado em" com a data de hoje. Não mude mais nada. Sem interação, não aprove: informe e pare.
+
+## Limites
+
+Não escreva código de produto, não execute tarefa nenhuma do plano, não instale nada e não faça commit.

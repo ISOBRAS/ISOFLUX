@@ -39,6 +39,10 @@
 | D33 | 2026-11-23 | A fase 4 é conduzida pelo brainstorming do superpowers, acionado por `/isoflux:spec`, que declara as preferências do ISOFLUX (lugar, formato, códigos). A fase termina na SPEC aprovada, sem emendar no writing-plans. Versão do superpowers na construção: 7.0.2. |
 | D34 | 2026-11-23 | Cobertura obrigatória: toda RN e RE do `PRODUCT.md` aparece na SPEC citada em um SP ou na seção "Fora desta entrega", e a conferência roda antes da aprovação. |
 | D35 | 2026-11-23 | `/isoflux:spec rascunho` gera a SPEC rascunho direto do `PRODUCT.md`, sem acionar o brainstorming. Serve para teste e para primeira versão rápida; a conversa e a aprovação continuam obrigatórias. |
+| D36 | 2026-11-24 | O plano é o arquivo `PLANO.md` na raiz, formato ISOFLUX (tarefas TA-xx citando os SP, passos teste-primeiro). Nasce rascunho; só o Gabriel aprova, por `/isoflux:plano aprovar`. A fase 6 só aceita plano aprovado. |
+| D37 | 2026-11-24 | A fase 5 é conduzida pelo writing-plans do superpowers, acionado por `/isoflux:plano`, que declara as preferências do ISOFLUX. Termina no plano aprovado, sem executar; o método de execução fica só registrado e é decidido na fase 6. Modo `rascunho` gera direto da SPEC, sem o writing-plans. |
+| D38 | 2026-11-24 | Toda tarefa carrega as etiquetas Arquivos, Recursos e Depende-de, e as ondas seguem a regra do vibe-coding-toolkit: só rodam juntas tarefas com arquivos disjuntos, recursos independentes e sem dependência. Na dúvida, serial. Executores não commitam; o controlador commita uma tarefa por vez. |
+| D39 | 2026-11-24 | Cobertura do plano: todo SP da SPEC aparece numa TA ou em "Fora deste plano", conferido antes da aprovação. |
 
 ## Pendentes
 
@@ -59,7 +63,7 @@
 | P13 | Canal WhatsApp para a fase 1 | Depois |
 | P14 | Ficha com identidade visual e papel timbrado | Depois |
 | P15 | Estrutura da pasta do projeto depois da base técnica (a parte de documentos está na D23) | 3b |
-| P16 | Como o ISOFLUX aciona o writing-plans do superpowers e onde o plano é salvo | 5 |
+| P16 | Acionamento do brainstorming e do writing-plans | Resolvida pelas D33 e D36 a D39 |
 | P17 | Teste real das fases 1, 2 e 3a pelo Gabriel, com uma demanda de verdade, incluindo a conversa da formalização, a leitura de um desenho real e o modo revisar | Quando o Gabriel percorrer o fluxo |
 | P19 | Perfil da Central Isobras: estudo só de leitura da Central e de um módulo pronto | 3b |
 | P20 | Perfil de projeto novo independente | Resolvida pelas D27 a D30, condicionada ao piloto |
