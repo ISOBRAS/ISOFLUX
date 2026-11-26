@@ -43,6 +43,11 @@
 | D37 | 2026-11-24 | A fase 5 é conduzida pelo writing-plans do superpowers, acionado por `/isoflux:plano`, que declara as preferências do ISOFLUX. Termina no plano aprovado, sem executar; o método de execução fica só registrado e é decidido na fase 6. Modo `rascunho` gera direto da SPEC, sem o writing-plans. |
 | D38 | 2026-11-24 | Toda tarefa carrega as etiquetas Arquivos, Recursos e Depende-de, e as ondas seguem a regra do vibe-coding-toolkit: só rodam juntas tarefas com arquivos disjuntos, recursos independentes e sem dependência. Na dúvida, serial. Executores não commitam; o controlador commita uma tarefa por vez. |
 | D39 | 2026-11-24 | Cobertura do plano: todo SP da SPEC aparece numa TA ou em "Fora deste plano", conferido antes da aprovação. |
+| D40 | 2026-11-26 | Governança das referências: o vibe-coding-toolkit é o padrão; o ECC entra onde a validação do orquestrador mostrar vantagem concreta. |
+| D41 | 2026-11-26 | Base de conhecimento: o vault é a pasta `docs/` do projeto, aberta no Obsidian; o Graphify dá as relações de impacto do código. O estudo (vault + grafo + código) acontece uma vez, na entrada da fase 4, antes da SPEC; a gravação de volta (nota de decisão + grafo regenerado) é da fase 7. Vault e grafo previnem; tipos, testes e validação detectam. Resolve P5. |
+| D42 | 2026-11-26 | Hooks de projeto, instalados pela base: H1 (início de sessão, entrega o contexto), H2 (bloqueia push para a main, push --force e alteração do harness do projeto), H3 (pós-edição, formata e linta o arquivo tocado). H1 e H3 liberam em erro; H2 bloqueia só em acerto positivo. A verdade continua no check e no CI (D1). |
+| D43 | 2026-11-26 | A fase 6 tem dois caminhos, escolhidos na aprovação do plano (seção 8): motor completo (subagente novo + revisor por tarefa + revisão final no modelo mais forte) e caminho curto inline (uma sessão, revisão final). A régua: subagente só quando há proteção de contexto, paralelismo real ou especialização genuína. O plano ordena por fatias verticais finas. Regras do executor: nunca acumular estado quebrado (valida a cada arquivo) e, na main com árvore suja, parar e perguntar. |
+| D44 | 2026-11-26 | Ponytail (nível full) e caveman ficam ativos nos projetos ISOFLUX, registrados no AGENTS.md de cada projeto. Comentários `shortcut:` viram insumo da nota de decisão da fase 7. |
 
 ## Pendentes
 
@@ -52,7 +57,7 @@
 | P2 | Critérios de sucesso do ecossistema | A definir |
 | P3 | Conteúdo do comando de verificação | Resolvida pela D28 |
 | P4 | Uso do Biome | Resolvida pela D28: sem Biome |
-| P5 | Vault do Obsidian como pasta de documentos do repositório | 6 |
+| P5 | Vault do Obsidian | Resolvida pela D41 |
 | P6 | Papel do vault e do grafo frente aos testes; regra "validação deixa um teste" | 6 e 7 |
 | P7 | Quem leva o código para a branch principal | 6 a 8 |
 | P8 | Onde hospedar o repositório do ISOFLUX | Depois |
@@ -71,3 +76,4 @@
 | P22 | O superpowers se atualiza sozinho; testar a fase 4 quando a versão instalada passar da 7.0.2 | Contínua |
 | P23 | spec-miner do ECC como peça do caminho de projeto existente | 9 |
 | P24 | A receita da 3b instala a skill writing-guidelines, que busca regras na main do repositório de origem, sem versão fixa (achado do piloto) | Quando revisar a receita (D27) |
+| P25 | Atualizar o Graphify da máquina (0.9.38 → atual); comando roda o Gabriel | Antes do primeiro uso real da fase 4 em projeto com grafo |

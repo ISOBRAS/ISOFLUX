@@ -31,7 +31,7 @@ Fale sempre em português simples, com frases curtas. "Sem interação" quer diz
 
 Invoque a skill `brainstorming` do superpowers e siga a disciplina dela, com estas preferências do usuário, que mandam sobre os padrões dela:
 
-1. O material de partida é o `PRODUCT.md` revisado e o código da base (se houver). Leia tudo antes de perguntar. Não reabra o que o `PRODUCT.md` já decide: ele é a verdade do produto.
+1. O material de partida é o `PRODUCT.md` revisado, o código da base (se houver), as notas do vault (`docs/` do projeto) e o grafo de impacto: se o projeto usa Graphify, regenere com `npx graphify extract . --code-only --no-cluster` e leia `graphify-out/` para ver o que depende do que será mexido. Leia tudo antes de perguntar — impactos e ligações vêm daí. Não reabra o que o `PRODUCT.md` já decide: ele é a verdade do produto.
 2. A conversa é em português simples. As perguntas citam os códigos e as palavras do `PRODUCT.md`.
 3. O documento final NÃO vai para a pasta padrão do superpowers. Ele é a `SPEC.md`, na raiz do projeto, preenchendo o modelo `modelo-spec.md` sem mudar títulos nem ordem, seguindo as regras de escrita do ISOFLUX (códigos, origem, glossário, formato de regra).
 4. O "builder check" do brainstorming (revisor independente antes do usuário) é mantido, quando houver como despachar subagente.

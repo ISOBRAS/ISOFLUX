@@ -1,6 +1,6 @@
 # Estado da construção
 
-- Fase atual: 5 (plano)
-- Situação: fases 1 a 4 construídas e validadas; skill `/isoflux:plano` construída, aguardando validação. Teste real do fluxo pelo Gabriel segue pendente (P17)
-- Próximo passo: validar a fase 5; depois, estudo da fase 6 (desenvolvimento)
-- Última atualização: 2026-11-24
+- Fase atual: 6a (desenvolvimento), parte 1
+- Situação: fases 1 a 5 construídas e validadas; hooks de projeto e base de conhecimento construídos, aguardando validação. Parte 2 (skill /isoflux:dev) a construir
+- Próximo passo: validar a parte 1; depois, prompt da skill dev
+- Última atualização: 2026-11-26
