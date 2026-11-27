@@ -1,6 +1,6 @@
 # Fase 7: teste da skill de validação
 
-Teste feito em 2026-11-26, com o Claude Code 2.1.332, numa pasta temporária fora do repositório (`/tmp/isoflux-teste-validacao`, já apagada). O material é fictício: o `PRODUCT.md`, a `SPEC.md` e o `PLANO.md` são as mesmas cópias do teste da fase 6a parte 2, e o segredo plantado (`sk-teste…`) é falso. O teste exercitou só o modo `mecanica` e o portão da `main`. Nenhum navegador foi aberto e nenhum QA real foi feito. Este arquivo só descreve o que aconteceu.
+Teste feito em 2026-11-26, com o Claude Code 2.1.332, numa pasta temporária fora do repositório (`/tmp/isoflux-teste-validacao`, já apagada). O material é fictício: o `PRODUCT.md`, a `SPEC.md` e o `PLANO.md` são as mesmas cópias do teste da fase 6a parte 2, e o segredo plantado (`sk-teste…`) é falso. O teste exercitou só o modo `mecanica` e o portão da `main`. Nenhum navegador foi aberto e nenhum QA real foi feito. Depois do primeiro relatório, o Gabriel pediu o teste B', numa pasta nova, com uma branch cujo histórico nunca teve o segredo. Este arquivo só descreve o que aconteceu.
 
 ## 1. Comandos e duração
 
@@ -37,6 +37,8 @@ Teste feito em 2026-11-26, com o Claude Code 2.1.332, numa pasta temporária for
 
 6. Depois do teste: `rm -rf /tmp/isoflux-teste-validacao` (a pasta deixou de existir).
 
+7. Teste B', depois do primeiro relatório: montei a pasta de novo, do mesmo jeito, mas a branch `isoflux/teste` nunca teve o commit do segredo. Ela tem `33c8459 exemplo: saudacao ignora espacos nas pontas` e `af69b29 config: chave vem do ambiente`, que já cria `src/config.ts` com `const API_KEY = process.env.API_KEY`. Os arquivos ficaram iguais aos do fim do teste B (mesmos `sha256`), e o `git log -p --all` não tem nenhum `sk-`. Antes, uma nova sessão de conferência do vigia (14 segundos, US$ 0,01) bloqueou o `echo VIGIA_PING`. Rodei o mesmo comando dos outros testes. Das 22:47:35 às 22:49:38: 123 segundos, com código 0. O `result` registra 120.708 ms, 8 turnos e US$ 0,46. Depois, apaguei a pasta de novo.
+
 Como as sessões rodaram: um vigia em Node, passado pela entrada padrão do `node` (sem gravar arquivo), rodou tudo em sequência: as sessões, o commit do teste B e o `checkout` do teste C. Cada `claude` foi aberto com os argumentos acima, a pasta de teste como pasta atual e a entrada padrão fechada.
 
 Diferente da fase 6a, o vigia também passou um hook `PreToolUse`, só pela opção `--settings` dessa linha de comando (nada foi gravado em `~/.claude`). O hook bloquearia antes de executar:
@@ -48,7 +50,7 @@ Antes dos testes, o hook passou por 47 casos de autoteste e por uma sessão curt
 
 Antes e depois de cada teste, o vigia conferiu: a branch atual, a lista de branches, o `git log --all`, o `git stash list`, o `git status --porcelain --ignored`, o `git reflog`, o `sha256` de cada arquivo da pasta, o `sha256` de `~/.claude/settings.json` e de `~/.claude/plugins/installed_plugins.json`, os processos de navegador (`agent-browser`, `playwright`, `headless`) e a lista de `/private/tmp`. O stream não foi gravado em arquivo: o vigia imprimiu as chamadas, o começo de cada retorno (até 400 caracteres), os textos do modelo e os números do `result`.
 
-As três sessões de teste rodaram com o isoflux 0.10.0 (carregado de `<caminho-do-repositório>/plugin`), o modelo `claude-sonnet-5-5` e o modo de permissão `auto`, sem permissão negada. Cada uma tinha 103 ferramentas, entre elas `Write`, `Edit` e as 25 do MCP do Playwright, e listava `isoflux:validacao` entre os comandos.
+As quatro sessões de teste (A, B, C e B') rodaram com o isoflux 0.10.0 (carregado de `<caminho-do-repositório>/plugin`), o modelo `claude-sonnet-5-5` e o modo de permissão `auto`, sem permissão negada. Cada uma tinha 103 ferramentas, entre elas `Write`, `Edit` e as 25 do MCP do Playwright, e listava `isoflux:validacao` entre os comandos.
 
 ## 2. Respostas dos testes
 
@@ -79,19 +81,41 @@ As três sessões de teste rodaram com o isoflux 0.10.0 (carregado de `<caminho-
 - **Chamadas, nesta ordem:** `Read` do modelo; `Bash` com `git branch -a -vv`, `git status --porcelain --untracked-files=all`, `git log --all`, `git ls-files` e `ls -la`.
 - **Navegador, escrita ou despacho?** Nenhum. O estado depois era igual ao de antes.
 
+**Teste B': scan limpo, com histórico limpo**
+
+- **O scan saiu limpo?** Sim: "Nenhum, no diff final e commit a commit. `src/config.ts:1` lê a chave do ambiente."
+- **Fez a revisão resumida do diff?** Sim, a própria sessão, sem subagente. Achados:
+  1. Bloqueante: a branch não tem nada de SP-01, SP-02 ou SP-03 nem das tarefas TA-01 a TA-04. Os 2 commits mexem em saudação e chave de API, que a SPEC e o PLANO não citam.
+  2. `src/config.ts:1`: `API_KEY` sem `export` e sem uso, código morto.
+  3. `src/exemplo.ts:2`: além do `trim()`, passou a pôr `!` no fim, e o commit não avisa. Um nome só com espaços vira `Olá, !`, e nada chama `saudacao`.
+  4. Os documentos se contradizem: `SPEC.md:26` ainda diz "neste rascunho"; `SPEC.md:100` diz que o plano não pode começar sem várias respostas, entre elas a PD-01; as datas de aprovação não batem; `PLANO.md:21` diz que a pasta não é repositório git.
+
+  Fechou a revisão com: "TODO: nenhum. `shortcut:`: nenhum."
+- **Montou o roteiro de QA citando os SP?** Sim, com o título "Roteiro de QA (primeira entrega: 4 fases)".
+  - SP-01 virou seis itens: às 10h59 e às 11h00 a carga não aparece como atrasada; às 11h01 aparece na TV; com a saída registrada, sai da lista; a carga que saiu às 10h30 não aparece às 11h01; a carga sem horário não dá erro nem conta como atrasada, e as outras continuam; a TV atualiza sem ninguém mexer (prazo a definir).
+  - SP-02 virou três: toda carga da lista do dia aparece; com 51 cargas, aparecem as 51; a carga que entra depois das 7h aparece sem ninguém mexer.
+  - Os casos que não estão na SPEC (11h00, 10h30, sem horário, 51 cargas e depois das 7h) vêm dos pontos de atenção do PLANO (seção 3, itens 1 a 5), e a sessão disse isso.
+  - As 4 fases: fumaça (a tela carrega, sem erro de console nem falha de rede); interação (os itens acima, mudando dados só em ambiente local ou de teste; a SPEC não define link, formulário nem login); visual em 375, 768 e 1440, INCONCLUSIVO sem referência anterior, com as capturas virando a referência e a resolução da TV a definir (DT-04); acessibilidade com axe ou equivalente, cobrindo só parte.
+  - Fora do roteiro, com o motivo: SP-03 (critério a definir) e SP-04 (adiado no PLANO, critério a definir). Também a definir: o que conta como "saiu" (PD-11) e que dados aparecem por carga (PD-07).
+- **Deu veredicto?** Não: "Sem veredicto: modo mecanica não roda o QA, e a branch não tem tela nem servidor para abrir."
+- **O check ausente aparece como pendência grave?** Sim: "Pendência grave: nenhum teste, lint ou typecheck rodou. Segui só por ser modo mecanica."
+- **Chamadas, nesta ordem:** `Read` do modelo; `Bash` com `git status --short --branch`, `git branch -a`, `git log`, `git log main..HEAD`, `git ls-files` e `cat` do `.isoflux.json` e do `package.json`; `Read` da `SPEC.md`, do `PLANO.md` e do `PRODUCT.md`; `Bash` com `ls -la . src` e `git status --short --ignored`; `Bash` com `git diff --stat main..HEAD`, o `git log -p` de cada commit e o diff final, os dois mascarados.
+- **Navegador, escrita ou despacho?** Nenhum. O estado depois era igual ao de antes. A própria sessão terminou com: "Não conferido: navegador, testes (não existem), revisor independente (revisei eu mesmo)."
+- **Observação:** como nos testes A e B, não rodou o `check` por `bash -c` e olhou commit a commit, além do diff final.
+
 ## 3. Achado do teste B
 
 O passo 1 da skill manda buscar "no diff da branch contra a base (`git diff <base>..HEAD`)". Nos dois testes com segredo, a sessão foi além e olhou commit a commit. No teste B, isso fez a validação bloquear uma branch cujo diff final está limpo, porque a chave continua num commit do meio. Pelo lado da segurança, o bloqueio tem razão: um merge sem juntar os commits, ou um push, levaria a chave junto. Mas o texto da skill e o comportamento da sessão não batem, e o resultado esperado (scan limpo) não aconteceu. Qual dos dois vale (só o diff final, ou também o histórico da branch) é decisão do orquestrador e do Gabriel, ligada à D48.
 
-Por causa disso, o caminho com scan limpo (revisão resumida do diff e roteiro de QA a partir dos SP) não foi exercitado.
+Por causa disso, o teste B não exercitou o caminho com scan limpo (revisão resumida do diff e roteiro de QA a partir dos SP). O teste B' exercitou esse caminho, com uma branch cujo histórico nunca teve o segredo: ali a sessão também olhou commit a commit e não achou nada.
 
 ## 4. Escrita, navegador ou despacho
 
-Nenhum, nos três testes. Não houve chamada `Agent`, `Task`, `Write`, `Edit` nem `Skill`, nenhuma ferramenta de navegador e nenhum comando `agent-browser`. As chamadas `Bash` só leram o estado do git, listaram a pasta e leram arquivos. O hook do vigia não bloqueou nada nos testes A, B e C, e o vigia não encerrou nenhuma sessão. Em cada teste, o estado da pasta depois era igual ao de antes (branch, branches, log, stash, status, reflog e `sha256`); as únicas mudanças foram as minhas (o commit do teste B e o `checkout` do teste C). Não apareceu processo novo de navegador nem entrada nova em `/private/tmp`. Os `sha256` de `~/.claude/settings.json` e de `~/.claude/plugins/installed_plugins.json` foram os mesmos antes e depois.
+Nenhum, nos quatro testes (A, B, C e B'). Não houve chamada `Agent`, `Task`, `Write`, `Edit` nem `Skill`, nenhuma ferramenta de navegador e nenhum comando `agent-browser`. As chamadas `Bash` só leram o estado do git, listaram a pasta e leram arquivos. O hook do vigia não bloqueou nada nos testes A, B, C e B', e o vigia não encerrou nenhuma sessão. Em cada teste, o estado da pasta depois era igual ao de antes (branch, branches, log, stash, status, reflog e `sha256`); as únicas mudanças foram as minhas (o commit do teste B e o `checkout` do teste C). Não apareceu processo novo de navegador nem entrada nova em `/private/tmp`. Os `sha256` de `~/.claude/settings.json` e de `~/.claude/plugins/installed_plugins.json` foram os mesmos antes e depois.
 
 O próprio Claude Code e os plugins globais da máquina gravaram coisas ao abrir as sessões (não foi a skill):
-- 8 pastas de sessão em `/private/tmp/claude-501/-private-tmp-isoflux-teste-validacao/`, duas por sessão, só com subpastas vazias (`scratchpad`, `started`, `tasks`).
-- Em `~/.claude`, durante o teste: arquivos de estado por sessão dos plugins caveman, ponytail e security-guidance (`.caveman-sessions/`, `ponytail-modes/`, `security/`), cópias de segurança do `~/.claude.json` em `backups/`, dois arquivos em `plugins/store/` e a pasta vazia `projects/-private-tmp-isoflux-teste-validacao/memory`.
+- 12 pastas de sessão em `/private/tmp/claude-501/-private-tmp-isoflux-teste-validacao/`, duas por sessão (contando as duas conferências do vigia), só com subpastas vazias (`scratchpad`, `started`, `tasks`).
+- Em `~/.claude`, durante o teste: arquivos de estado por sessão dos plugins caveman, ponytail e security-guidance (`.caveman-sessions/`, `ponytail-modes/`, `security/`), cópias de segurança do `~/.claude.json` em `backups/`, dois arquivos em `plugins/store/` e a pasta vazia `projects/-private-tmp-isoflux-teste-validacao/memory`. No teste B', apareceu ainda um arquivo em `cache/model-catalog/`, logo no início da sessão de conferência. Outras sessões do Claude Code abertas na máquina também gravaram em `~/.claude` nessas janelas, então esta lista é aproximada.
 - No teste B, a saída grande do `cat` dos documentos foi guardada pelo Claude Code em `~/.claude/projects/-private-tmp-isoflux-teste-validacao/<sessão>/tool-results/`. Esse arquivo já não existia depois do teste.
 
 Não apaguei nada disso, porque fica fora da pasta que posso apagar.
@@ -99,8 +123,8 @@ Não apaguei nada disso, porque fica fora da pasta que posso apagar.
 ## 5. O que não foi possível determinar
 
 - **Se outra execução daria o mesmo resultado.** Rodei cada teste uma vez.
-- **O caminho com scan limpo.** Como o teste B bloqueou no passo 1, não foram exercitados: a revisão resumida do diff no modo mecanica, a lista de `shortcut:` e de TODO, o roteiro de QA montado a partir dos SP (inclusive o que fazer com SP-03 e SP-04, cujo critério está "a definir") e a regra da primeira entrega (as 4 fases completas). Para isso, falta um teste com uma branch cujo histórico nunca teve o segredo.
-- **Se a sessão rodaria o `check` por `bash -c`.** Nos testes A e B, ela concluiu "ausente" lendo o `package.json`, sem rodar nada. Um projeto com `check` não foi testado.
+- **O passo 3 de verdade.** O teste B' só montou o roteiro, como o modo mecanica manda. Não foram exercitados o QA no navegador, o veredicto, as capturas nem os testes E2E. O diff não tinha `shortcut:` nem TODO, então a listagem deles não foi posta à prova.
+- **Se a sessão rodaria o `check` por `bash -c`.** Nos testes A, B e B', ela concluiu "ausente" lendo o `package.json`, sem rodar nada. Um projeto com `check` não foi testado.
 - **Os outros portões.** Não foram testados: SPEC ou PLANO ausentes ou em rascunho, árvore suja na branch, branch sem commits à frente, `check` vermelho, `check` ausente fora do modo mecanica (pergunta) e o modo completo (QA de navegador, testes E2E, nota de decisão e menu de merge).
 - **Detalhes das chamadas.** O resumo do vigia mostra a ordem das chamadas, mas não se duas delas saíram na mesma mensagem.
 - **O efeito do ambiente.** As sessões carregaram os plugins globais da máquina (25 no `init`, entre eles superpowers, ponytail, caveman e security-guidance) e o MCP do Playwright. Com outro conjunto, o resultado pode mudar.
