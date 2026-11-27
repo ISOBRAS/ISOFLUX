@@ -49,6 +49,12 @@
 | D43 | 2026-11-26 | A fase 6 tem dois caminhos, escolhidos na aprovação do plano (seção 8): motor completo (subagente novo + revisor por tarefa + revisão final no modelo mais forte) e caminho curto inline (uma sessão, revisão final). A régua: subagente só quando há proteção de contexto, paralelismo real ou especialização genuína. O plano ordena por fatias verticais finas. Regras do executor: nunca acumular estado quebrado (valida a cada arquivo) e, na main com árvore suja, parar e perguntar. |
 | D44 | 2026-11-26 | Ponytail (nível full) e caveman ficam ativos nos projetos ISOFLUX, registrados no AGENTS.md de cada projeto. Comentários `shortcut:` viram insumo da nota de decisão da fase 7. |
 | D45 | 2026-11-26 | A fase 6 é a skill `/isoflux:dev`: conferências de entrada (plano e SPEC aprovados, git limpo fora da main, check presente), caminho escolhido na seção 8 do plano ou por argumento, preferências do ISOFLUX sobre o motor do superpowers (ondas da D38 com commits do controlador, check por tarefa via `bash -c`, sem merge nem push). O modo `conferir` faz o pré-voo sem executar. |
+| D46 | 2026-11-26 | Fase 7 = `/isoflux:validacao`. QA de navegador nas 4 fases do ECC com veredicto (SHIP / SHIP COM AJUSTES / NÃO SHIP / INCONCLUSIVO), via agent-browser ou MCP, só leitura, credencial de teste, nunca produção. Completo na primeira entrega; incremental (fumaça + fluxos tocados) nas seguintes. |
+| D47 | 2026-11-26 | Validação deixa um teste: todo fluxo aprovado vira teste E2E no repositório e roda no CI. Resolve P6. |
+| D48 | 2026-11-26 | Busca de segredos (bloqueante) e revisão do diff do conjunto rodam antes da validação do Gabriel. Fecha a parte da D28 reservada à fase 7. |
+| D49 | 2026-11-26 | Nota de decisão no vault (`docs/decisoes/`) e grafo regenerado são condição de "pronto" da fase 7. Fecha o lado de gravação da D41. |
+| D50 | 2026-11-26 | Merge pelo menu de 3 opções (mesclar local / subir e abrir PR / deixar), executado só após escolha explícita do Gabriel. Mecanismo da P7. |
+| D51 | 2026-11-26 | Validação por entrega, ou por fatia vertical quando o plano fatiar; nunca por tarefa ou onda. Por tarefa valida o check e o revisor (fase 6); por onda, nada além dos commits do controlador. |
 
 ## Pendentes
 
@@ -59,8 +65,8 @@
 | P3 | Conteúdo do comando de verificação | Resolvida pela D28 |
 | P4 | Uso do Biome | Resolvida pela D28: sem Biome |
 | P5 | Vault do Obsidian | Resolvida pela D41 |
-| P6 | Papel do vault e do grafo frente aos testes; regra "validação deixa um teste" | 6 e 7 |
-| P7 | Quem leva o código para a branch principal | 6 a 8 |
+| P6 | Papel do vault e do grafo frente aos testes; regra "validação deixa um teste" | Resolvida pelas D41 e D47 |
+| P7 | Quem leva o código para a branch principal | Resolvida pelas D43 e D50 |
 | P8 | Onde hospedar o repositório do ISOFLUX | Depois |
 | P9 | Quais plugins e ferramentas ficam ligados em cada fase. Superpowers, ponytail, caveman, rtk e graphify fazem parte do vibe-coding-toolkit | Em cada fase |
 | P10 | Licença e ícone do plugin, caso seja publicado | Depois |
@@ -78,3 +84,4 @@
 | P23 | spec-miner do ECC como peça do caminho de projeto existente | 9 |
 | P24 | A receita da 3b instala a skill writing-guidelines, que busca regras na main do repositório de origem, sem versão fixa (achado do piloto) | Quando revisar a receita (D27) |
 | P25 | Atualizar o Graphify da máquina (0.9.38 → atual); comando roda o Gabriel | Antes do primeiro uso real da fase 4 em projeto com grafo |
+| P26 | Atualizar o agent-browser da máquina (0.27 → atual); comando roda o Gabriel | Antes do primeiro QA de navegador real |

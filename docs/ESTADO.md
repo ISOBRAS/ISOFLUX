@@ -1,6 +1,6 @@
 # Estado da construção
 
-- Fase atual: 6a (desenvolvimento), parte 2
-- Situação: fases 1 a 5 e hooks validados; skill `/isoflux:dev` construída, aguardando validação. Execução real da fase 6 pendente do piloto com o Gabriel (P17)
-- Próximo passo: validar a parte 2; depois, estudo da fase 7 (validação)
+- Fase atual: 7 (validação)
+- Situação: fases 1 a 6 construídas e validadas; skill `/isoflux:validacao` construída, aguardando validação. Piloto real de ponta a ponta pendente (P17)
+- Próximo passo: validar a fase 7; depois, estudo da fase 8 (deploy)
 - Última atualização: 2026-11-26
