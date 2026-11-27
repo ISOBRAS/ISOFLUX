@@ -48,6 +48,7 @@
 | D42 | 2026-11-26 | Hooks de projeto, instalados pela base: H1 (início de sessão, entrega o contexto), H2 (bloqueia push para a main, push --force e alteração do harness do projeto), H3 (pós-edição, formata e linta o arquivo tocado). H1 e H3 liberam em erro; H2 bloqueia só em acerto positivo. A verdade continua no check e no CI (D1). |
 | D43 | 2026-11-26 | A fase 6 tem dois caminhos, escolhidos na aprovação do plano (seção 8): motor completo (subagente novo + revisor por tarefa + revisão final no modelo mais forte) e caminho curto inline (uma sessão, revisão final). A régua: subagente só quando há proteção de contexto, paralelismo real ou especialização genuína. O plano ordena por fatias verticais finas. Regras do executor: nunca acumular estado quebrado (valida a cada arquivo) e, na main com árvore suja, parar e perguntar. |
 | D44 | 2026-11-26 | Ponytail (nível full) e caveman ficam ativos nos projetos ISOFLUX, registrados no AGENTS.md de cada projeto. Comentários `shortcut:` viram insumo da nota de decisão da fase 7. |
+| D45 | 2026-11-26 | A fase 6 é a skill `/isoflux:dev`: conferências de entrada (plano e SPEC aprovados, git limpo fora da main, check presente), caminho escolhido na seção 8 do plano ou por argumento, preferências do ISOFLUX sobre o motor do superpowers (ondas da D38 com commits do controlador, check por tarefa via `bash -c`, sem merge nem push). O modo `conferir` faz o pré-voo sem executar. |
 
 ## Pendentes
 
@@ -64,7 +65,7 @@
 | P9 | Quais plugins e ferramentas ficam ligados em cada fase. Superpowers, ponytail, caveman, rtk e graphify fazem parte do vibe-coding-toolkit | Em cada fase |
 | P10 | Licença e ícone do plugin, caso seja publicado | Depois |
 | P11 | Sessão aberta em subpasta ignora o `.claude/settings.json` do projeto (ver `estudos/etapa-1-teste-isolamento.md`) | Quando houver configuração por projeto |
-| P12 | Testar se o rtk esconde erro em comando que ele reescreve | 6 |
+| P12 | Testar se o rtk esconde erro do check num projeto real; o caminho `bash -c` do piloto mitigou | Primeira execução real da fase 6 |
 | P13 | Canal WhatsApp para a fase 1 | Depois |
 | P14 | Ficha com identidade visual e papel timbrado | Depois |
 | P15 | Estrutura da pasta do projeto depois da base técnica (a parte de documentos está na D23) | 3b |

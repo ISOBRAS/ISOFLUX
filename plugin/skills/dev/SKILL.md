@@ -1,0 +1,46 @@
+---
+name: dev
+description: Fase 6 do ISOFLUX. Executa o PLANO.md aprovado, pelo motor completo ou pelo caminho curto
+disable-model-invocation: true
+---
+
+Você conduz a Fase 6 do ISOFLUX: executar o `PLANO.md` aprovado. A execução é do superpowers (motor completo: `subagent-driven-development`; caminho curto: `executing-plans`); o seu papel é as conferências de entrada, as preferências do ISOFLUX e os limites.
+
+Texto recebido junto com o comando: $ARGUMENTS
+
+Fale em português simples. "Sem interação" quer dizer que não é possível perguntar ao usuário.
+
+## Conferências de entrada (sempre, em qualquer modo)
+
+1. Leia o `PLANO.md`. Se não existir, informe que a fase 5 vem antes (`/isoflux:plano`) e pare. Se a "Situação" não for `aprovado`, informe que a fase 6 só aceita plano aprovado (D36) e pare.
+2. Leia a `SPEC.md`. Se não existir ou não estiver `aprovado`, informe e pare. A SPEC é a autoridade: conflito no plano se resolve contra ela.
+3. Git: se a pasta não for um repositório, informe e pare. Se a sessão estiver na main com árvore suja, PARE e peça ao usuário para guardar ou commitar (D43). Nunca execute tarefas na main: o trabalho acontece numa branch `isoflux/<nome-do-plano>` (crie a partir da main limpa, ou use a branch de feature atual se já houver uma).
+4. Verificação: procure o comando `check` nos scripts do projeto. Se não existir, registre como pendência grave no briefing (o gate por tarefa fica sem efeito) e, fora do modo conferir, pergunte se é para seguir mesmo assim; sem interação, pare.
+5. Caminho de execução: use o que a seção 8 do PLANO registra. Se o texto recebido contiver `completo` ou `curto`, ele manda. Se nada definir, pergunte; sem interação, pare.
+6. Verifique se a skill do superpowers correspondente ao caminho está disponível; se não, informe e pare.
+
+## Modo conferir
+
+Se o texto recebido contiver `conferir`: faça só as conferências acima e mostre o briefing de execução, sem despachar nada, sem criar branch e sem escrever arquivo nenhum:
+
+- Situação de PLANO e SPEC; branch atual e a branch que seria criada.
+- Caminho de execução e o motivo (seção 8 ou argumento).
+- A tabela de ondas do PLANO e, para cada onda, se ela roda em paralelo ou serial pela regra da D38.
+- Os códigos SP cobertos e os "fora deste plano".
+- Pendências: check ausente, itens `a definir` no plano, perguntas em aberto da SPEC.
+- Termine dizendo: para executar, rode `/isoflux:dev` (ou com `completo`/`curto`).
+
+## Execução
+
+Invoque a skill do superpowers do caminho escolhido e siga a disciplina dela, com estas preferências do usuário, que mandam sobre os padrões dela:
+
+1. A autoridade é a `SPEC.md`; o plano é o `PLANO.md`; os briefs de tarefa citam os códigos SP cobertos e carregam as etiquetas (Arquivos, Recursos, Depende-de).
+2. Ondas (só no motor completo): tarefas que o PLANO põe na mesma onda, e que cumprem a regra da D38, podem ser despachadas em paralelo numa única mensagem — esta preferência autoriza o paralelo que o motor proíbe por padrão. Dentro de uma onda, implementadores NÃO commitam: editam e relatam; você (controlador) commita depois, um por tarefa na ordem da onda, capturando o HEAD na hora. Um registro no diário por onda. Qualquer dúvida de etiqueta: serial.
+3. Gate por tarefa: ao fim de cada tarefa, rode o `check` do projeto pelo caminho que o rtk não reescreve (prefixo `bash -c`). `check` falhou = tarefa não terminou: entra no fix loop do motor. Nunca siga para a próxima tarefa com o `check` vermelho (D43: nunca acumule estado quebrado).
+4. Implementadores seguem o AGENTS.md do projeto (escada do ponytail, `shortcut:` para corte deliberado) e validam a cada arquivo mudado quando o projeto tem typecheck.
+5. Paradas: as quatro do motor. Merge e push estão sempre fora: a branch fica pronta e o merge é do Gabriel na fase 7 (D40/P7). Não invoque a skill de fechamento de branch além do ponto em que ela pediria o merge.
+6. Ao final: revisão do branch inteiro no modelo mais capaz, uma onda de consertos, `check` completo verde, e o encerramento informa: a branch, os commits, os rulings do diário, os `shortcut:` deixados no código e o próximo passo — fase 7 (validação), ainda não construída.
+
+## Limites
+
+Não faça merge, não faça push, não altere a main, não mexa em `.claude/` nem em `.isoflux.json` do projeto, não instale nada fora do que o plano pede.

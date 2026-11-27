@@ -9,7 +9,7 @@ O ISOFLUX segue o fluxo de trabalho do Gabriel, em 8 fases. Cada fase é constru
 | 3. Formalização | 3a: formalizar as anotações e o desenho no `PRODUCT.md`, revisar e organizar a pasta. 3b: criar a base técnica conforme o perfil (`/isoflux:base`) | `PRODUCT.md` revisado | 3a validada; 3b construída, aguardando validação do piloto |
 | 4. SPEC | Gerar a SPEC com IA (fase crítica). A skill `/isoflux:spec` aciona o brainstorming do superpowers sobre o `PRODUCT.md` revisado; a SPEC cita os códigos e tem cobertura conferida | SPEC aprovada? Se não, ajusta e reavalia | Construída, aguardando validação |
 | 5. Plano | A skill `/isoflux:plano` aciona o writing-plans do superpowers sobre a SPEC aprovada; tarefas com etiquetas e ondas do toolkit; cobertura conferida | Plano aprovado | Construída, aguardando validação |
-| 6. Desenvolvimento | Dois caminhos a partir do plano aprovado: motor completo (subagentes + ondas) ou caminho curto inline, escolhido na aprovação do plano. Hooks de projeto e base de conhecimento (vault + grafo) na entrada da fase 4 | Check por tarefa; branch, nunca a main | Parte 1 (hooks e contexto) construída, aguardando validação; parte 2 (skill dev) a construir |
+| 6. Desenvolvimento | `/isoflux:dev` executa o plano aprovado: motor completo (subagentes + ondas) ou caminho curto inline; check por tarefa; branch, nunca a main; modo `conferir` mostra o briefing | Check por tarefa; revisão final | Construída, aguardando validação; execução real pendente do piloto do Gabriel |
 | 7. Validação | Validar visualmente o que foi construído | Aprovada? Se não, ajusta e volta à fase 6 | A estudar |
 | 8. Deploy | Publicar | | A estudar |
 
