@@ -56,6 +56,10 @@
 | D50 | 2026-11-26 | Merge pelo menu de 3 opções (mesclar local / subir e abrir PR / deixar), executado só após escolha explícita do Gabriel. Mecanismo da P7. |
 | D51 | 2026-11-26 | Validação por entrega, ou por fatia vertical quando o plano fatiar; nunca por tarefa ou onda. Por tarefa valida o check e o revisor (fase 6); por onda, nada além dos commits do controlador. |
 | D52 | 2026-11-26 | A busca da fase 7 cobre a diferença final e cada commit da branch. Achado em qualquer ponto do histórico bloqueia; a orientação é trocar o valor exposto e reescrever o histórico antes do merge. |
+| D53 | 2026-11-26 | Fase 8 = `/isoflux:deploy`, sempre em dois degraus: homologação com fumaça, aprovação explícita do Gabriel, produção com fumaça. Sem interação, a skill nunca publica, etiqueta ou faz backup: mostra o plano e para. |
+| D54 | 2026-11-26 | Pré-voo obrigatório: main limpa, check verde, variáveis documentadas, migração compatível (destrutiva bloqueia e separa em duas entregas), versão etiquetada e backup do banco antes de publicar. A volta fica documentada e pronta no perfil. |
+| D55 | 2026-11-26 | Perfil de deploy por projeto em `docs/DEPLOY.md`, criado por entrevista (`/isoflux:deploy perfil`). O deploy só roda com produção, backup e volta sem "a definir". |
+| D56 | 2026-11-26 | Projetos novos nascem com as variáveis de ambiente validadas na partida (Zod, `src/lib/env.ts`) e `.env.example` documentado. |
 
 ## Pendentes
 
@@ -68,7 +72,7 @@
 | P5 | Vault do Obsidian | Resolvida pela D41 |
 | P6 | Papel do vault e do grafo frente aos testes; regra "validação deixa um teste" | Resolvida pelas D41 e D47 |
 | P7 | Quem leva o código para a branch principal | Resolvida pelas D43 e D50 |
-| P8 | Onde hospedar o repositório do ISOFLUX | Depois |
+| P8 | Onde hospedar o ISOFLUX e os projetos. Recomendação registrada: GitHub privado, que acorda o CI (P21) | Em aberto, decisão do Gabriel, sem bloquear nada |
 | P9 | Quais plugins e ferramentas ficam ligados em cada fase. Superpowers, ponytail, caveman, rtk e graphify fazem parte do vibe-coding-toolkit | Em cada fase |
 | P10 | Licença e ícone do plugin, caso seja publicado | Depois |
 | P11 | Sessão aberta em subpasta ignora o `.claude/settings.json` do projeto (ver `estudos/etapa-1-teste-isolamento.md`) | Quando houver configuração por projeto |

@@ -11,7 +11,7 @@ O ISOFLUX segue o fluxo de trabalho do Gabriel, em 8 fases. Cada fase é constru
 | 5. Plano | A skill `/isoflux:plano` aciona o writing-plans do superpowers sobre a SPEC aprovada; tarefas com etiquetas e ondas do toolkit; cobertura conferida | Plano aprovado | Construída, aguardando validação |
 | 6. Desenvolvimento | `/isoflux:dev` executa o plano aprovado: motor completo (subagentes + ondas) ou caminho curto inline; check por tarefa; branch, nunca a main; modo `conferir` mostra o briefing | Check por tarefa; revisão final | Construída, aguardando validação; execução real pendente do piloto do Gabriel |
 | 7. Validação | `/isoflux:validacao`: segredos e revisão do diff, QA de navegador em 4 fases (completo na primeira entrega, incremental depois), validação do Gabriel, teste E2E deixado por fluxo aprovado, nota de decisão + grafo, merge pelo menu | Aprovada? Se não, ajustes viram plano curto e voltam à fase 6 | Construída, aguardando validação |
-| 8. Deploy | Publicar | | A estudar |
+| 8. Deploy | `/isoflux:deploy`: pré-voo, tag e backup, homologação com fumaça, aprovação do Gabriel, produção com fumaça, volta documentada; perfil de deploy por projeto | "Publicar em produção?" com sim explícito | Construída, aguardando validação |
 
 ## Assuntos que atravessam as fases
 

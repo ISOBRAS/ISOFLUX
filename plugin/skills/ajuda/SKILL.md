@@ -16,6 +16,7 @@ Leia o arquivo `${CLAUDE_PLUGIN_ROOT}/.claude-plugin/plugin.json` e informe ao u
    - Fase 5, plano: `/isoflux:plano`. Transforma a SPEC aprovada no `PLANO.md` em ondas. Com `rascunho`, gera direto da SPEC; com `aprovar`, confere e marca como aprovado.
    - Fase 6, desenvolvimento: `/isoflux:dev`. Executa o `PLANO.md` aprovado pelo motor completo ou pelo caminho curto. Com `conferir`, mostra o briefing de execução sem despachar nada.
    - Fase 7, validação: `/isoflux:validacao`. Valida a entrega da branch: segredos, diff, QA de navegador, testes deixados, nota de decisão e merge pelo menu. Com `mecanica`, roda só a parte sem navegador.
-3. A fase 8 ainda não foi construída.
+   - Fase 8, deploy: `/isoflux:deploy`. Publica em dois degraus (homologação, depois produção) pelo perfil do projeto. Com `perfil`, cria ou atualiza o perfil; com `conferir`, mostra o plano sem publicar.
+3. As 8 fases do fluxo estão disponíveis.
 
 Não faça mais nada além de informar.

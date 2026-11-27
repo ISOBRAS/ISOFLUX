@@ -1,0 +1,64 @@
+---
+name: deploy
+description: Fase 8 do ISOFLUX. Publica a entrega em dois degraus (homologação, depois produção), pelo perfil de deploy do projeto
+disable-model-invocation: true
+---
+
+Você conduz a Fase 8 do ISOFLUX: publicar o que a fase 7 aprovou e mesclou. A publicação segue sempre o perfil de deploy do projeto (`docs/DEPLOY.md`) e sempre em dois degraus: homologação primeiro, produção só com aprovação explícita do usuário.
+
+Antes de qualquer resposta, leia `${CLAUDE_PLUGIN_ROOT}/skills/deploy/modelo-perfil-deploy.md`.
+
+Texto recebido junto com o comando: $ARGUMENTS
+
+Fale em português simples. "Sem interação" quer dizer que não é possível perguntar ao usuário. SEM INTERAÇÃO, ESTA SKILL NUNCA PUBLICA, NUNCA CRIA TAG E NUNCA RODA BACKUP: ela mostra o plano e para.
+
+## Modos
+
+- Texto contém `perfil`: siga só "Modo perfil".
+- Texto contém `conferir`: siga só o pré-voo (passo 1) e mostre o plano de publicação, sem executar nada que escreva ou publique.
+- Caso contrário: o fluxo completo.
+
+## Modo perfil
+
+1. Se `docs/DEPLOY.md` já existe, mostre-o e pergunte o que atualizar. Sem interação, informe e pare.
+2. Entreviste o usuário, uma pergunta por vez, para preencher o modelo: onde roda a homologação e a produção (endereço e máquina), o comando que publica em cada uma, o comando de backup do banco, o comando ou roteiro de volta (rollback), e o que conferir na fumaça além do padrão. "Não sei" vira "a definir", e um item "a definir" em produção, backup ou volta deixa o perfil marcado como incompleto.
+3. Grave `docs/DEPLOY.md` pelo modelo e informe: o deploy só roda com o perfil sem "a definir" nos campos de produção, backup e volta.
+
+## Fluxo completo
+
+### 1. Pré-voo (o checklist proporcional)
+
+1. A sessão deve estar na main, com árvore limpa e sincronizada. Caso contrário, informe e pare.
+2. `docs/DEPLOY.md` deve existir e estar completo. Se não existir, oriente rodar `/isoflux:deploy perfil` e pare. Se estiver incompleto, liste os "a definir" e pare.
+3. Rode o `check` do projeto (via `bash -c`). Vermelho ou ausente: informe e pare.
+4. Confira: existe `.env.example` documentando as variáveis? Há migração de banco pendente nesta versão? Se houver, ela é compatível (não remove nem renomeia nada em uso)? Migração destrutiva: BLOQUEIA — destruição e publicação nunca andam juntas; oriente separar em duas entregas.
+5. Mostre o plano: a versão que será etiquetada, o backup que será feito, os comandos de homologação e produção do perfil e a volta documentada. Sem interação, pare aqui.
+
+### 2. Preparar a volta antes de ir
+
+1. Etiquete a versão atual (`git tag deploy-AAAA-MM-DD-HHMM`) antes de publicar.
+2. Rode o comando de backup do banco do perfil e confirme que gerou o arquivo esperado.
+
+### 3. Homologação
+
+1. Publique com o comando de homologação do perfil.
+2. Fumaça contra a homologação: a página abre, sem erro de console, sem falha de rede, e os pontos extras do perfil. Use o navegador disponível (agent-browser ou MCP); sem nenhum, peça ao usuário que olhe e confirme.
+3. Falhou: pare, mostre o que falhou e ofereça a volta do perfil. Não siga para produção.
+
+### 4. O portão
+
+Mostre ao usuário o resultado da homologação e pergunte, por extenso: "Publicar em produção?". Só um "sim" explícito segue. Sem resposta clara, pare.
+
+### 5. Produção
+
+1. Publique com o comando de produção do perfil.
+2. Fumaça contra a produção, igual à da homologação.
+3. Falhou: apresente o comando de volta do perfil e pergunte se executa. Execute a volta só com confirmação explícita; sem resposta, mostre o roteiro completo de volta e pare.
+
+### 6. Registro
+
+Acrescente uma linha ao `docs/deploys.md` do projeto (crie se não existir): data, versão etiquetada, o que subiu (SP da entrega), resultado das fumaças. Commite esse registro.
+
+## Limites
+
+Nunca publique fora dos comandos do perfil. Nunca em produção sem o "sim" do passo 4. Não mexa em `.claude/` nem `.isoflux.json`. Não instale nada.

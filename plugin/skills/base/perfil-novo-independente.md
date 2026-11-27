@@ -24,6 +24,7 @@ Siga o bloco "Prompt" de `docs/prompts/11-next-project-bootstrap.md` do toolkit,
 5. Crie `.github/workflows/check.yml` com o conteúdo abaixo, trocando as linhas de pnpm por `npm ci` e `npm run check` se o projeto usar npm. Ele fica inativo até o projeto ter hospedagem.
 6. Grave `.isoflux.json` na raiz conforme o modelo abaixo, preenchendo a versão do ISOFLUX a partir de `${CLAUDE_PLUGIN_ROOT}/.claude-plugin/plugin.json`.
 7. Copie os três hooks de `${CLAUDE_PLUGIN_ROOT}/skills/base/hooks/` para `.claude/hooks/` do projeto e crie `.claude/settings.json` com o conteúdo de `settings-hooks.json` (se já existir um settings.json no projeto, mescle a chave "hooks" sem apagar o resto). Os hooks H1 e H3 liberam em qualquer erro; o H2 bloqueia push para a main e alteração do harness.
+8. Crie `src/lib/env.ts` validando as variáveis de ambiente com Zod na partida (NODE_ENV, PORT, DATABASE_URL e as demais que a receita usar; config errada derruba na partida com mensagem clara) e um `.env.example` documentando cada variável, sem valores reais. Todo acesso a variável de ambiente no código passa pelo `env` validado, nunca por process.env direto.
 
 ## Arquivo de CI
 

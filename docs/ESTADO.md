@@ -1,6 +1,6 @@
 # Estado da construção
 
-- Fase atual: 7 (validação)
-- Situação: fases 1 a 6 construídas e validadas; fase 7 (`/isoflux:validacao`) validada pelo orquestrador, com o ajuste D52 aplicado (a busca de segredos cobre o histórico da branch). Piloto real de ponta a ponta pendente (P17)
-- Próximo passo: validar a fase 7; depois, estudo da fase 8 (deploy)
+- Fase atual: 8 (deploy)
+- Situação: fases 1 a 7 construídas e validadas; skill `/isoflux:deploy` construída, aguardando validação. Com ela, o fluxo de 8 fases está completo. Piloto real de ponta a ponta pendente (P17)
+- Próximo passo: validar a fase 8; depois, piloto real do Gabriel e, na sequência, Central (P19) e Portal (fase 9)
 - Última atualização: 2026-11-26
