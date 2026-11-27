@@ -55,6 +55,7 @@
 | D49 | 2026-11-26 | Nota de decisão no vault (`docs/decisoes/`) e grafo regenerado são condição de "pronto" da fase 7. Fecha o lado de gravação da D41. |
 | D50 | 2026-11-26 | Merge pelo menu de 3 opções (mesclar local / subir e abrir PR / deixar), executado só após escolha explícita do Gabriel. Mecanismo da P7. |
 | D51 | 2026-11-26 | Validação por entrega, ou por fatia vertical quando o plano fatiar; nunca por tarefa ou onda. Por tarefa valida o check e o revisor (fase 6); por onda, nada além dos commits do controlador. |
+| D52 | 2026-11-26 | A busca da fase 7 cobre a diferença final e cada commit da branch. Achado em qualquer ponto do histórico bloqueia; a orientação é trocar o valor exposto e reescrever o histórico antes do merge. |
 
 ## Pendentes
 

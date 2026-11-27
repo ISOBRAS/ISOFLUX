@@ -26,7 +26,9 @@ Se o texto recebido contiver `mecanica`: execute só os passos 1 e 2 abaixo e o 
 
 ### 1. Busca de segredos (barata, antes de tudo)
 
-No diff da branch contra a base (`git diff <base>..HEAD`), procure padrões de segredo: chaves (`sk-`, `AKIA`, `ghp_`, `xox`), `api_key`, `apikey`, `secret`, `token`, `password`, `senha` com valor literal atribuído, blocos PEM (`BEGIN ... PRIVATE KEY`) e URLs com usuário:senha. Ignore arquivos de exemplo (`.env.example`) e testes que usam valores claramente falsos só quando o valor é obviamente de mentira. Achou algo: BLOQUEIA — liste arquivo e linha, não mostre o valor inteiro, e pare aqui. Segredo em código não segue para validação.
+A busca cobre a diferença final da branch (`git diff <base>..HEAD`) E cada commit dela (histórico completo da branch, por exemplo via `git log -p <base>..HEAD`). Procure padrões de segredo: chaves (`sk-`, `AKIA`, `ghp_`, `xox`), `api_key`, `apikey`, `secret`, `token`, `password`, `senha` com valor literal atribuído, blocos PEM (`BEGIN ... PRIVATE KEY`) e URLs com usuário:senha. Ignore arquivos de exemplo (`.env.example`) e testes que usam valores claramente falsos só quando o valor é obviamente de mentira. Achou algo: BLOQUEIA — liste arquivo e linha, não mostre o valor inteiro, e pare aqui. Segredo em código não segue para validação.
+
+Achado em qualquer commit da branch, mesmo que um commit posterior o tenha removido, bloqueia igual: o conteúdo permanece no histórico e sobrevive ao merge. Nesse caso, orientar: tratar o valor como exposto (trocar onde ele vale) e reescrever o histórico da branch antes de qualquer merge. A skill só orienta; a reescrita é decisão do usuário.
 
 ### 2. Revisão do diff da entrega
 
