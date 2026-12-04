@@ -60,6 +60,16 @@
 | D54 | 2026-11-26 | Pré-voo obrigatório: main limpa, check verde, variáveis documentadas, migração compatível (destrutiva bloqueia e separa em duas entregas), versão etiquetada e backup do banco antes de publicar. A volta fica documentada e pronta no perfil. |
 | D55 | 2026-11-26 | Perfil de deploy por projeto em `docs/DEPLOY.md`, criado por entrevista (`/isoflux:deploy perfil`). O deploy só roda com produção, backup e volta sem "a definir". |
 | D56 | 2026-11-26 | Projetos novos nascem com as variáveis de ambiente validadas na partida (Zod, `src/lib/env.ts`) e `.env.example` documentado. |
+| D57 | 2026-12-04 | Cada entrega tem a sua pasta, `docs/entregas/AAAA-MM-DD-nome-curto/` (data de criação da SPEC; nome em minúsculas com hífens), com `SPEC.md`, `PLANO.md`, `nota-decisao.md` e `validacao/`. Revê D32 e D36 (que punham SPEC e PLANO na raiz). `docs/entregas/README.md` é o índice. `docs/deploys.md` continua global. |
+| D58 | 2026-12-04 | A SPEC ganha a seção "Desenho e costuras": formato dos módulos (entrada simples, regra escondida), onde o teste se encaixa e o tipo de cada dependência (interna, substituível local, externa de terceiro). Sistema externo, como o Sankhya, fica sempre atrás de uma porta com adaptador real e adaptador falso para teste. (etapa 2) |
+| D59 | 2026-12-04 | A SPEC ganha a seção "Comportamentos protegidos" (o que não pode mudar: contratos, dados existentes, permissões). Em código sem teste, o plano começa por uma tarefa de teste de caracterização, que fixa o comportamento atual. (etapas 2 e 3) |
+| D60 | 2026-12-04 | Caminho de correção de bug: `/isoflux:dev corrigir`. Primeiro um comando que fica vermelho com o bug, reduzir o caso, de 3 a 5 hipóteses com previsão, corrigir e deixar o teste de regressão; depois fase 7 em modo curto. (etapa 4) |
+| D61 | 2026-12-04 | O perfil da base ganha duas regras de lint: proibir dependência circular e fronteira de integração (só a pasta da integração importa o cliente do sistema externo). (etapa 4) |
+| D62 | 2026-12-04 | A revisão da fase 7 troca o revisor genérico por três lentes que a fase 6 não cobre: casos-limite, subtração e auditoria SP → teste, que inclui os comportamentos protegidos. Mais o `npm audit`. (etapa 5) |
+| D63 | 2026-12-04 | Fase 8: o pré-voo classifica o que não volta com a volta do código (dados gravados em sistema externo, mensagens enviadas, migração) e pede confirmação explícita; ao publicar, gera uma nota de novidades em português simples para quem usa; o modo perfil gera um roteiro guiado para os passos que só o usuário pode fazer. (etapa 6) |
+| D64 | 2026-12-04 | Conversa da fase 4: perguntas em rodadas, cada uma com resposta recomendada, profundidade calibrada pelo tamanho da demanda, e lote depois de 3 "como você recomendar". A SPEC passa por autovalidação (coerência e preservação) antes do portão; códigos nunca se reutilizam. Substitui o brainstorming. (etapa 2) |
+| D65 | 2026-12-04 | Plano com fatia vertical e expandir/contrair para mudança larga, detectada pelo grafo; commit cita TA e SP; questionário assíncrono na fase 2; retro do ambiente ao fim da fase 7, que só propõe. (etapas 3, 5 e 6) |
+| D66 | 2026-12-04 | Os comandos do ISOFLUX são sempre disparados pelo usuário, mas as skills reconhecem a situação e redirecionam (por exemplo, um bug descrito em `/isoflux:spec` é encaminhado para `/isoflux:dev corrigir`). |
 
 ## Pendentes
 
@@ -90,3 +100,4 @@
 | P24 | A receita da 3b instala a skill writing-guidelines, que busca regras na main do repositório de origem, sem versão fixa (achado do piloto) | Quando revisar a receita (D27) |
 | P25 | Atualizar o Graphify da máquina (0.9.38 → atual); comando roda o Gabriel | Antes do primeiro uso real da fase 4 em projeto com grafo |
 | P26 | Atualizar o agent-browser da máquina (0.27 → atual); comando roda o Gabriel | Antes do primeiro QA de navegador real |
+| P27 | Linha de base de projeto existente do Wize (visão geral, arquitetura, convenções, dependências, pontos de risco) | 9, junto com a P23 |

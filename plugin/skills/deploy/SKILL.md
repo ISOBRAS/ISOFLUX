@@ -18,21 +18,34 @@ Fale em português simples. "Sem interação" quer dizer que não é possível p
 - Texto contém `conferir`: siga só o pré-voo (passo 1) e mostre o plano de publicação, sem executar nada que escreva ou publique.
 - Caso contrário: o fluxo completo.
 
+O modo `conferir` e o fluxo completo seguem antes a seção "Entrega ativa".
+
 ## Modo perfil
 
 1. Se `docs/DEPLOY.md` já existe, mostre-o e pergunte o que atualizar. Sem interação, informe e pare.
 2. Entreviste o usuário, uma pergunta por vez, para preencher o modelo: onde roda a homologação e a produção (endereço e máquina), o comando que publica em cada uma, o comando de backup do banco, o comando ou roteiro de volta (rollback), e o que conferir na fumaça além do padrão. "Não sei" vira "a definir", e um item "a definir" em produção, backup ou volta deixa o perfil marcado como incompleto.
 3. Grave `docs/DEPLOY.md` pelo modelo e informe: o deploy só roda com o perfil sem "a definir" nos campos de produção, backup e volta.
 
+## Entrega ativa
+
+Cada entrega tem a sua pasta, `docs/entregas/<pasta>/`, e o índice das entregas é `docs/entregas/README.md` (D57). Antes de tudo:
+
+1. Formato antigo: se existir `SPEC.md` ou `PLANO.md` na raiz do projeto, avise e ofereça mover para uma pasta de entrega com `git mv`: a pasta é `docs/entregas/<data de criação da SPEC>-<nome-curto>/`, e a linha no índice leva a situação que os documentos indicam (na dúvida, pergunte); sem índice, crie-o pelo modelo `${CLAUDE_PLUGIN_ROOT}/skills/spec/modelo-indice-entregas.md`. Só mova com um "sim" explícito; depois de mover, mostre o que mudou, lembre que a mudança precisa de commit e pare. Sem interação, informe e pare.
+2. Se o texto recebido nomeia uma pasta que existe em `docs/entregas/`, use-a.
+3. Senão, leia o índice e considere as entregas com situação diferente de `publicada` e `cancelada`: exatamente uma, use-a; nenhuma (ou sem índice), informe que a fase 4 (`/isoflux:spec`) vem antes e pare; mais de uma, pergunte qual (sem interação, liste a pasta e a situação de cada uma e pare).
+
+Daqui em diante, `SPEC.md`, `PLANO.md` e os demais arquivos da entrega citados nesta skill são os da pasta da entrega.
+
 ## Fluxo completo
 
 ### 1. Pré-voo (o checklist proporcional)
 
 1. A sessão deve estar na main, com árvore limpa e sincronizada. Caso contrário, informe e pare.
-2. `docs/DEPLOY.md` deve existir e estar completo. Se não existir, oriente rodar `/isoflux:deploy perfil` e pare. Se estiver incompleto, liste os "a definir" e pare.
-3. Rode o `check` do projeto (via `bash -c`). Vermelho ou ausente: informe e pare.
-4. Confira: existe `.env.example` documentando as variáveis? Há migração de banco pendente nesta versão? Se houver, ela é compatível (não remove nem renomeia nada em uso)? Migração destrutiva: BLOQUEIA — destruição e publicação nunca andam juntas; oriente separar em duas entregas.
-5. Mostre o plano: a versão que será etiquetada, o backup que será feito, os comandos de homologação e produção do perfil e a volta documentada. Sem interação, pare aqui.
+2. A entrega precisa estar em situação `mesclada` no índice. Em outra situação, informe que a fase 7 vem antes e pare.
+3. `docs/DEPLOY.md` deve existir e estar completo. Se não existir, oriente rodar `/isoflux:deploy perfil` e pare. Se estiver incompleto, liste os "a definir" e pare.
+4. Rode o `check` do projeto (via `bash -c`). Vermelho ou ausente: informe e pare.
+5. Confira: existe `.env.example` documentando as variáveis? Há migração de banco pendente nesta versão? Se houver, ela é compatível (não remove nem renomeia nada em uso)? Migração destrutiva: BLOQUEIA — destruição e publicação nunca andam juntas; oriente separar em duas entregas.
+6. Mostre o plano: a entrega (pasta e SP), a versão que será etiquetada, o backup que será feito, os comandos de homologação e produção do perfil e a volta documentada. Sem interação, pare aqui.
 
 ### 2. Preparar a volta antes de ir
 
@@ -57,7 +70,7 @@ Mostre ao usuário o resultado da homologação e pergunte, por extenso: "Public
 
 ### 6. Registro
 
-Acrescente uma linha ao `docs/deploys.md` do projeto (crie se não existir): data, versão etiquetada, o que subiu (SP da entrega), resultado das fumaças. Commite esse registro.
+Acrescente uma linha ao `docs/deploys.md` do projeto (crie se não existir): data, versão etiquetada, a pasta da entrega, o que subiu (SP da entrega), resultado das fumaças. No índice, mude a situação da entrega para `publicada` (com a data). Commite esse registro.
 
 ## Limites
 

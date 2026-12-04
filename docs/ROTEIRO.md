@@ -13,6 +13,21 @@ O ISOFLUX segue o fluxo de trabalho do Gabriel, em 8 fases. Cada fase é constru
 | 7. Validação | `/isoflux:validacao`: segredos e revisão do diff, QA de navegador em 4 fases (completo na primeira entrega, incremental depois), validação do Gabriel, teste E2E deixado por fluxo aprovado, nota de decisão + grafo, merge pelo menu | Aprovada? Se não, ajustes viram plano curto e voltam à fase 6 | Construída, aguardando validação |
 | 8. Deploy | `/isoflux:deploy`: pré-voo, tag e backup, homologação com fumaça, aprovação do Gabriel, produção com fumaça, volta documentada; perfil de deploy por projeto | "Publicar em produção?" com sim explícito | Construída, aguardando validação |
 
+## Elevação de qualidade das fases 4 a 8 (D57 a D66)
+
+Estudo de duas fontes, mattpocock/skills e qwize-br/wize-development-kit (ver `estudos/estudo-qualidade-matt-wize.md`). O que foi adotado entra como conteúdo próprio do ISOFLUX, em 6 etapas, uma de cada vez.
+
+| Etapa | O que entra | Decisões | Situação |
+|---|---|---|---|
+| 1. Registro e estrutura | Registro das decisões e do estudo; uma pasta por entrega em `docs/entregas/`, com índice e regra da entrega ativa; textos desatualizados | D57 | Construída, aguardando validação |
+| 2. SPEC (fase 4) | Conversa em rodadas com resposta recomendada e autovalidação, no lugar do brainstorming; seções "Desenho e costuras" e "Comportamentos protegidos" | D58, D59, D64 | A construir |
+| 3. Plano (fase 5) | Teste de caracterização primeiro em código sem teste; fatia vertical; expandir/contrair para mudança larga, detectada pelo grafo; commit cita TA e SP | D59, D65 | A construir |
+| 4. Desenvolvimento (fase 6) e base | `/isoflux:dev corrigir` para bug; lint contra dependência circular e de fronteira de integração | D60, D61 | A construir |
+| 5. Validação (fase 7) | Três lentes de revisão (casos-limite, subtração, SP → teste) e `npm audit`; retro do ambiente, que só propõe | D62, D65 | A construir |
+| 6. Deploy (fase 8) e fase 2 | O que não volta com a volta do código, nota de novidades e roteiro guiado no modo perfil; questionário assíncrono na fase 2 | D63, D65 | A construir |
+
+A D66 (as skills reconhecem a situação e redirecionam) vale para todas as etapas: cada skill revista passa a redirecionar.
+
 ## Assuntos que atravessam as fases
 
 - Projeto existente: diagnóstico e adoção gradual, aplicado ao Portal do Representante (D4).

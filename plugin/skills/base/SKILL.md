@@ -35,4 +35,4 @@ Fale em português simples, com frases curtas. "Sem interação" quer dizer que 
 1. Rode o comando `check` do projeto e mostre a última parte do resultado.
 2. Grave o arquivo `.isoflux.json` conforme o modelo do perfil.
 3. Se a pasta não era um repositório git, o perfil manda iniciar. Faça um único commit com a mensagem: `isoflux: base tecnica do projeto (fase 3b)`.
-4. Informe: o que foi instalado, as pendências que a receita deixou registradas, e o próximo passo: fase 4 (SPEC), ainda não construída.
+4. Informe: o que foi instalado, as pendências que a receita deixou registradas, e o próximo passo: fase 4 (SPEC), `/isoflux:spec`.

@@ -12,7 +12,7 @@ Leia o arquivo `${CLAUDE_PLUGIN_ROOT}/.claude-plugin/plugin.json` e informe ao u
    - Fase 2, mapeamento: `/isoflux:mapeamento`. Lê a ficha da demanda e prepara o roteiro de visita ao setor.
    - Fase 3a, formalização: `/isoflux:formalizacao`. Formaliza o material da visita no `PRODUCT.md` e organiza a pasta. Com `revisar`, confere e marca como revisado.
    - Fase 3b, base técnica: `/isoflux:base`. Cria a base técnica do projeto conforme o perfil.
-   - Fase 4, SPEC: `/isoflux:spec`. Conduz o brainstorming sobre o `PRODUCT.md` revisado e gera a `SPEC.md`. Com `aprovar`, confere a cobertura e marca como aprovada.
+   - Fase 4, SPEC: `/isoflux:spec`. Conduz o brainstorming sobre o `PRODUCT.md` revisado e gera a `SPEC.md` numa pasta própria da entrega, em `docs/entregas/`, com o índice `docs/entregas/README.md`. Com `aprovar`, confere a cobertura e marca como aprovada.
    - Fase 5, plano: `/isoflux:plano`. Transforma a SPEC aprovada no `PLANO.md` em ondas. Com `rascunho`, gera direto da SPEC; com `aprovar`, confere e marca como aprovado.
    - Fase 6, desenvolvimento: `/isoflux:dev`. Executa o `PLANO.md` aprovado pelo motor completo ou pelo caminho curto. Com `conferir`, mostra o briefing de execução sem despachar nada.
    - Fase 7, validação: `/isoflux:validacao`. Valida a entrega da branch: segredos, diff, QA de navegador, testes deixados, nota de decisão e merge pelo menu. Com `mecanica`, roda só a parte sem navegador.

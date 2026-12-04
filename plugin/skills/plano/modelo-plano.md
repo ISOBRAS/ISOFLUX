@@ -3,7 +3,7 @@
 - Situação: rascunho
 - Criado em: [AAAA-MM-DD]
 - Aprovado em:
-- Origem: SPEC.md aprovada em [data]
+- Origem: SPEC.md desta pasta de entrega, aprovada em [data]
 
 ## 1. Objetivo e arquitetura
 

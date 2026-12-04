@@ -12,10 +12,20 @@ Texto recebido junto com o comando: $ARGUMENTS
 
 Fale em português simples. "Sem interação" quer dizer que não é possível perguntar ao usuário.
 
+## Entrega ativa
+
+Cada entrega tem a sua pasta, `docs/entregas/<pasta>/`, e o índice das entregas é `docs/entregas/README.md` (D57). Antes de tudo:
+
+1. Formato antigo: se existir `SPEC.md` ou `PLANO.md` na raiz do projeto, avise e ofereça mover para uma pasta de entrega com `git mv`: a pasta é `docs/entregas/<data de criação da SPEC>-<nome-curto>/`, e a linha no índice leva a situação que os documentos indicam (na dúvida, pergunte); sem índice, crie-o pelo modelo `${CLAUDE_PLUGIN_ROOT}/skills/spec/modelo-indice-entregas.md`. Só mova com um "sim" explícito; depois de mover, mostre o que mudou, lembre que a mudança precisa de commit e pare. Sem interação, informe e pare.
+2. Se o texto recebido nomeia uma pasta que existe em `docs/entregas/`, use-a.
+3. Senão, leia o índice e considere as entregas com situação diferente de `publicada` e `cancelada`: exatamente uma, use-a; nenhuma (ou sem índice), informe que a fase 4 (`/isoflux:spec`) vem antes e pare; mais de uma, pergunte qual (sem interação, liste a pasta e a situação de cada uma e pare).
+
+Daqui em diante, `SPEC.md`, `PLANO.md` e os demais arquivos da entrega citados nesta skill são os da pasta da entrega.
+
 ## Conferências de entrada
 
 1. A sessão deve estar numa branch de trabalho, com commits à frente da base e árvore limpa. Na main, informe que a fase 7 valida uma branch da fase 6 e pare.
-2. `SPEC.md` e `PLANO.md` aprovados presentes. Se faltarem, informe e pare.
+2. `SPEC.md` e `PLANO.md` aprovados presentes na pasta da entrega. Se faltarem, informe e pare.
 3. Rode o `check` do projeto (via `bash -c`). Vermelho: a entrega não está pronta — informe e pare. Ausente: registre como pendência grave; no modo mecanica siga, fora dele pergunte; sem interação, pare.
 
 ## Modo mecanica
@@ -38,7 +48,7 @@ Gere o diff completo da branch num arquivo e despache um revisor (modelo padrão
 
 1. Monte o roteiro a partir dos SP da SPEC com critérios de aceite verificáveis: cada SP vira itens de verificação. Primeira entrega do projeto (sem capturas de referência e sem suite E2E prévia): as 4 fases completas — fumaça (erros de console, falhas de rede, carga), interação (links, formulários com dado válido e inválido, fluxo de login se houver), visual em 3 larguras (375, 768, 1440; sem referência anterior, o visual sai INCONCLUSIVO e as capturas desta rodada viram a referência), acessibilidade (axe ou equivalente; declare que cobre só parte). Entregas seguintes: fumaça + só os fluxos que os SP desta entrega tocam; a suite E2E salva cobre o resto.
 2. Regras duras: só leitura por padrão; jornada que muda dados só em ambiente local ou de teste; credencial de teste, nunca real; captura de tela sem senha ou token visível. Use o agent-browser (ou o MCP de navegador disponível) contra o servidor local do projeto; se nada disso existir na máquina, registre "QA de navegador: não executado" com o motivo e siga.
-3. Capturas e evidências em `docs/validacao/<AAAA-MM-DD>/`. Termine com o veredicto: SHIP / SHIP COM AJUSTES / NÃO SHIP / INCONCLUSIVO, com a lista de achados.
+3. Capturas e evidências em `docs/entregas/<pasta>/validacao/<AAAA-MM-DD>/`. Termine com o veredicto: SHIP / SHIP COM AJUSTES / NÃO SHIP / INCONCLUSIVO, com a lista de achados.
 
 ### 4. Validação do usuário (o portão)
 
@@ -50,7 +60,7 @@ Para cada fluxo que o usuário aprovou: grave um teste E2E no repositório (na p
 
 ### 6. Nota de decisão e grafo
 
-Grave a nota em `docs/decisoes/<AAAA-MM-DD>-<nome-da-entrega>.md` pelo modelo, preenchendo também os `shortcut:` do passo 2. Se o projeto usa Graphify, regenere o grafo (`npx graphify extract . --code-only --no-cluster`). Commite esses registros na branch.
+Grave a nota em `docs/entregas/<pasta>/nota-decisao.md` pelo modelo, preenchendo também os `shortcut:` do passo 2. Se o projeto usa Graphify, regenere o grafo (`npx graphify extract . --code-only --no-cluster`). Commite esses registros na branch.
 
 ### 7. Fechamento
 
@@ -58,7 +68,7 @@ Rode o `check` completo e a suite de novo. Verde: apresente exatamente este menu
 1. Mesclar na <base> localmente
 2. Subir a branch e abrir um Pull Request
 3. Deixar a branch como está (eu cuido depois)
-Sem interação, pare no menu. Nunca mescle nem suba nada sem a escolha explícita. Depois da escolha, informe: o que foi validado, os testes deixados, a nota gravada, e o próximo passo — fase 8 (deploy), ainda não construída.
+Sem interação, pare no menu. Nunca mescle nem suba nada sem a escolha explícita. Na opção 1, antes de mesclar: no índice, mude a situação da entrega para `mesclada` (com a data) e acrescente à cobertura acumulada os códigos do `PRODUCT.md` que a SPEC desta entrega cobre num SP; commite na branch e então mescle. Nas opções 2 e 3, a situação continua `validacao`. Depois da escolha, informe: o que foi validado, os testes deixados, a nota gravada, e o próximo passo — fase 8 (deploy): `/isoflux:deploy`.
 
 ## Limites
 

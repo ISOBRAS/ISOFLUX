@@ -1,25 +1,41 @@
 #!/usr/bin/env node
 // H1 SessionStart: entrega o contexto do projeto no início da sessão. Falhou em qualquer ponto: sai 0 em silêncio.
 import { readFileSync, readdirSync, existsSync } from "node:fs";
+import path from "node:path";
 try {
+  let evento = null;
+  try { if (!process.stdin.isTTY) evento = JSON.parse(readFileSync(0, "utf8") || "null"); } catch {}
+  // A pasta da sessão vem do evento; sem ele, a do projeto ou a atual.
+  const dir = (evento && typeof evento.cwd === "string" && evento.cwd) || process.env.CLAUDE_PROJECT_DIR || process.cwd();
+  const em = (...p) => path.join(dir, ...p);
   const linha = (f, re) => {
-    try { const m = readFileSync(f, "utf8").match(re); return m ? m[0].trim() : null; } catch { return null; }
+    try { const m = readFileSync(em(f), "utf8").match(re); return m ? m[0].trim() : null; } catch { return null; }
   };
   const partes = [];
   partes.push("## Contexto do projeto (ISOFLUX)");
-  if (existsSync(".isoflux.json")) {
-    try { const j = JSON.parse(readFileSync(".isoflux.json", "utf8"));
+  if (existsSync(em(".isoflux.json"))) {
+    try { const j = JSON.parse(readFileSync(em(".isoflux.json"), "utf8"));
       partes.push(`- Projeto ISOFLUX ${j.isoflux ?? "?"}, perfil ${j.perfil ?? "?"}.`); } catch {}
   }
-  for (const [f, rot] of [["PRODUCT.md","PRODUCT"],["SPEC.md","SPEC"],["PLANO.md","PLANO"]]) {
-    const s = linha(f, /- Situação: *.+/);
-    if (s) partes.push(`- ${rot}: ${s.replace("- Situação: ", "")}`);
-  }
-  if (existsSync("docs")) {
-    try { const notas = readdirSync("docs").filter(n => n.endsWith(".md")).slice(0, 15);
+  const produto = linha("PRODUCT.md", /- Situação: *.+/);
+  if (produto) partes.push(`- PRODUCT: ${produto.replace("- Situação: ", "")}`);
+  try {
+    // Entrega ativa (D57): linha da tabela "## Entregas" do índice com situação diferente de publicada e cancelada.
+    const indice = readFileSync(em("docs", "entregas", "README.md"), "utf8");
+    const secao = indice.split(/^## /m).find(s => /^Entregas\s*$/.test(s.split("\n")[0])) ?? "";
+    const ativas = secao.split("\n")
+      .filter(l => l.trim().startsWith("|"))
+      .map(l => l.split("|").slice(1, -1).map(c => c.replace(/\[([^\]]*)\]\([^)]*\)/g, "$1").replace(/[`*]/g, "").trim()))
+      .filter(c => c.length >= 3 && c[0] && c[0].toLowerCase() !== "pasta" && !/^:?-+:?$/.test(c[0]))
+      .filter(c => !/^(publicada|cancelada)$/i.test(c[2]))
+      .map(c => `${c[0]} (${c[2] || "?"})`);
+    partes.push(`- Entregas ativas (docs/entregas/): ${ativas.length ? ativas.join(", ") : "nenhuma"}`);
+  } catch {}
+  if (existsSync(em("docs"))) {
+    try { const notas = readdirSync(em("docs")).filter(n => n.endsWith(".md")).slice(0, 15);
       if (notas.length) partes.push(`- Vault (docs/): ${notas.join(", ")}`); } catch {}
   }
-  partes.push(existsSync("graphify-out")
+  partes.push(existsSync(em("graphify-out"))
     ? "- Grafo: graphify-out/ presente. Consulte-o ao estudar impacto."
     : "- Grafo: ausente. Para estudo de impacto: npx graphify extract . --code-only --no-cluster");
   partes.push("- Regras: nada toca a main; o harness do projeto (.claude/ e .isoflux.json) não se altera; o comando check é a verdade.");

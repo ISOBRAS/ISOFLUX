@@ -10,11 +10,21 @@ Texto recebido junto com o comando: $ARGUMENTS
 
 Fale em português simples. "Sem interação" quer dizer que não é possível perguntar ao usuário.
 
+## Entrega ativa
+
+Cada entrega tem a sua pasta, `docs/entregas/<pasta>/`, e o índice das entregas é `docs/entregas/README.md` (D57). Antes de tudo:
+
+1. Formato antigo: se existir `SPEC.md` ou `PLANO.md` na raiz do projeto, avise e ofereça mover para uma pasta de entrega com `git mv`: a pasta é `docs/entregas/<data de criação da SPEC>-<nome-curto>/`, e a linha no índice leva a situação que os documentos indicam (na dúvida, pergunte); sem índice, crie-o pelo modelo `${CLAUDE_PLUGIN_ROOT}/skills/spec/modelo-indice-entregas.md`. Só mova com um "sim" explícito; depois de mover, mostre o que mudou, lembre que a mudança precisa de commit e pare. Sem interação, informe e pare.
+2. Se o texto recebido nomeia uma pasta que existe em `docs/entregas/`, use-a.
+3. Senão, leia o índice e considere as entregas com situação diferente de `publicada` e `cancelada`: exatamente uma, use-a; nenhuma (ou sem índice), informe que a fase 4 (`/isoflux:spec`) vem antes e pare; mais de uma, pergunte qual (sem interação, liste a pasta e a situação de cada uma e pare).
+
+Daqui em diante, `SPEC.md`, `PLANO.md` e os demais arquivos da entrega citados nesta skill são os da pasta da entrega.
+
 ## Conferências de entrada (sempre, em qualquer modo)
 
-1. Leia o `PLANO.md`. Se não existir, informe que a fase 5 vem antes (`/isoflux:plano`) e pare. Se a "Situação" não for `aprovado`, informe que a fase 6 só aceita plano aprovado (D36) e pare.
-2. Leia a `SPEC.md`. Se não existir ou não estiver `aprovado`, informe e pare. A SPEC é a autoridade: conflito no plano se resolve contra ela.
-3. Git: se a pasta não for um repositório, informe e pare. Se a sessão estiver na main com árvore suja, PARE e peça ao usuário para guardar ou commitar (D43). Nunca execute tarefas na main: o trabalho acontece numa branch `isoflux/<nome-do-plano>` (crie a partir da main limpa, ou use a branch de feature atual se já houver uma).
+1. Leia o `PLANO.md` da pasta da entrega. Se não existir, informe que a fase 5 vem antes (`/isoflux:plano`) e pare. Se a "Situação" não for `aprovado`, informe que a fase 6 só aceita plano aprovado (D36) e pare.
+2. Leia a `SPEC.md` da pasta da entrega. Se não existir ou não estiver `aprovado`, informe e pare. A SPEC é a autoridade: conflito no plano se resolve contra ela.
+3. Git: se a pasta não for um repositório, informe e pare. Se a sessão estiver na main com árvore suja, PARE e peça ao usuário para guardar ou commitar (D43). Nunca execute tarefas na main: o trabalho acontece numa branch `isoflux/<pasta>`, com o nome da pasta da entrega (crie a partir da main limpa, ou use a branch de feature atual se já houver uma).
 4. Verificação: procure o comando `check` nos scripts do projeto. Se não existir, registre como pendência grave no briefing (o gate por tarefa fica sem efeito) e, fora do modo conferir, pergunte se é para seguir mesmo assim; sem interação, pare.
 5. Caminho de execução: use o que a seção 8 do PLANO registra. Se o texto recebido contiver `completo` ou `curto`, ele manda. Se nada definir, pergunte; sem interação, pare.
 6. Verifique se a skill do superpowers correspondente ao caminho está disponível; se não, informe e pare.
@@ -23,7 +33,7 @@ Fale em português simples. "Sem interação" quer dizer que não é possível p
 
 Se o texto recebido contiver `conferir`: faça só as conferências acima e mostre o briefing de execução, sem despachar nada, sem criar branch e sem escrever arquivo nenhum:
 
-- Situação de PLANO e SPEC; branch atual e a branch que seria criada.
+- A pasta da entrega; situação de PLANO e SPEC; branch atual e a branch que seria criada (`isoflux/<pasta>`).
 - Caminho de execução e o motivo (seção 8 ou argumento).
 - A tabela de ondas do PLANO e, para cada onda, se ela roda em paralelo ou serial pela regra da D38.
 - Os códigos SP cobertos e os "fora deste plano".
@@ -39,7 +49,7 @@ Invoque a skill do superpowers do caminho escolhido e siga a disciplina dela, co
 3. Gate por tarefa: ao fim de cada tarefa, rode o `check` do projeto pelo caminho que o rtk não reescreve (prefixo `bash -c`). `check` falhou = tarefa não terminou: entra no fix loop do motor. Nunca siga para a próxima tarefa com o `check` vermelho (D43: nunca acumule estado quebrado).
 4. Implementadores seguem o AGENTS.md do projeto (escada do ponytail, `shortcut:` para corte deliberado) e validam a cada arquivo mudado quando o projeto tem typecheck.
 5. Paradas: as quatro do motor. Merge e push estão sempre fora: a branch fica pronta e o merge é do Gabriel na fase 7 (D40/P7). Não invoque a skill de fechamento de branch além do ponto em que ela pediria o merge.
-6. Ao final: revisão do branch inteiro no modelo mais capaz, uma onda de consertos, `check` completo verde, e o encerramento informa: a branch, os commits, os rulings do diário, os `shortcut:` deixados no código e o próximo passo — fase 7 (validação), ainda não construída.
+6. Ao final: revisão do branch inteiro no modelo mais capaz, uma onda de consertos, `check` completo verde; no índice, mude a situação da entrega para `validacao` (com a data) e commite na branch. O encerramento informa: a branch, os commits, os rulings do diário, os `shortcut:` deixados no código e o próximo passo — fase 7 (validação): `/isoflux:validacao`.
 
 ## Limites
 
