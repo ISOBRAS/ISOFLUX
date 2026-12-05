@@ -13,7 +13,7 @@ Antes de qualquer resposta, leia estes dois arquivos:
 
 Texto recebido junto com o comando: $ARGUMENTS
 
-Se o texto recebido contiver `aprovar`, siga só a seção "Modo aprovar". Se contiver `rascunho`, siga o "Modo plano" pulando a seção 2: não invoque o writing-plans e vá direto à seção 4. Caso contrário, siga o "Modo plano" inteiro. Em todos os modos, siga antes a seção "Entrega ativa".
+Se o texto recebido contiver `aprovar`, siga só a seção "Modo aprovar". Se contiver `rascunho`, siga o "Modo plano" sem a seção 2, como manda a seção 5: não invoque o writing-plans. Caso contrário, siga o "Modo plano" inteiro. Em todos os modos, siga antes a seção "Entrega ativa".
 
 Fale sempre em português simples, com frases curtas. "Sem interação" quer dizer que não é possível perguntar ao usuário.
 
@@ -45,19 +45,28 @@ Invoque a skill `writing-plans` do superpowers e siga a disciplina dela, com est
 2. O plano NÃO vai para a pasta padrão do superpowers. Ele é o `PLANO.md` da pasta da entrega (`docs/entregas/<pasta>/PLANO.md`), preenchendo o modelo `modelo-plano.md` sem mudar títulos nem ordem.
 3. Cada tarefa recebe um código TA-xx, com numeração contínua no projeto inteiro (D67): leia os `PLANO.md` de todas as pastas de `docs/entregas/` e comece no número seguinte ao maior TA já usado; um TA nunca se reutiliza. Cada tarefa diz quais SP da SPEC cobre e carrega as três etiquetas de onda: Arquivos (caminhos exatos), Recursos (portas, banco de teste, pastas de build, ou "nenhum") e Depende-de (códigos TA, ou "nenhuma"). Etiqueta faltando ou incerta: a tarefa depende de tudo que vem antes.
 4. Monte as ondas pela regra: duas tarefas só ficam na mesma onda se nenhuma depender da outra (nem por transitividade), os Arquivos forem totalmente disjuntos e os Recursos independentes. Qualquer dúvida: a tarefa vai para uma onda seguinte. Executores não fazem commit; quem commita é o controlador, uma tarefa por vez — isso fica registrado no plano para a fase 6.
-5. Os passos de cada tarefa seguem o ciclo do writing-plans: escrever o teste que falha, rodar e ver falhar, implementar, rodar e ver passar, commit.
+5. Os passos de cada tarefa seguem o ciclo do writing-plans: escrever o teste que falha, rodar e ver falhar, implementar, rodar e ver passar, commit. As regras da seção 3 (caracterização, fases da mudança, fatia vertical e mensagem de commit) mandam sobre os padrões dele.
 6. Ao final, NÃO invoque skill de execução (subagent-driven-development, executing-plans ou equivalente). A fase 5 termina no plano aprovado; a execução é a fase 6. Registre no plano o método de execução que o writing-plans recomendaria, só como registro.
 7. Mantenha a autorrevisão do writing-plans antes de entregar.
 
-### 3. Cobertura e etiquetas, antes de entregar
+### 3. Regras das tarefas (D70 a D73)
+
+Valem com ou sem o writing-plans: antes de montar as tarefas e ao escrever os passos.
+
+1. Caracterização (D70): pelos Arquivos de cada TA proposta, veja se o trecho que será alterado tem teste que cobre o comportamento atual. Rode o comando de teste do projeto focado nesse arquivo, se houver, ou procure o arquivo de teste correspondente. Sem teste, insira antes um TA de caracterização: um teste que fixa o comportamento atual do trecho tocado, certo ou errado, e que já passa no código de hoje (esse TA não tem implementação). Ele cita os CP da SPEC que garante, e as tarefas de mudança passam a depender dele. Vale só para o código que as tarefas vão tocar, não para o projeto inteiro.
+2. Fases da mudança (D71): conte quantos pontos dependem do que será alterado, pelo grafo de impacto (`graphify-out/`) se o projeto tiver, ou contando as referências no código. Três ou mais pontos espalhados por módulos diferentes: organize as tarefas em três fases sucessivas — expandir (o novo convive com o velho), migrar (trocar os usos aos poucos, um TA por grupo) e contrair (remover o velho, só depois de tudo migrado) — e preencha a tabela "Fases da mudança" do modelo. O `check` fica verde ao fim de cada TA, nas três fases: diga nos passos por quê. Na dúvida, pergunte ao usuário; sem interação, não monte fases e registre a dúvida em "Pontos de atenção". Fora desse caso, não há fases e a tabela sai do plano.
+3. Fatia vertical (D72): cada passo de implementação entrega um pedaço do comportamento observável do SP, não uma camada inteira (nada de "a camada de dados toda, depois a tela toda"). Se um passo só mexe numa camada sem deixar nenhum critério observável verificável, refaça a divisão dos passos. Ao fim de cada TA, pelo menos um critério de aceite do SP que ela cobre já é verificável de ponta a ponta; o TA de caracterização garante os CP, não um SP.
+4. Commit (D73): a mensagem do commit de cada passo cita o TA e os SP que ele cobre: `TA-xx (SP-yy): nome do passo`.
+
+### 4. Cobertura e etiquetas, antes de entregar
 
 1. Liste todos os códigos SP da `SPEC.md`. Cada um aparece numa tarefa TA ou na seção "Fora deste plano" com o motivo. Preencha a seção "Cobertura".
 2. Confira que toda tarefa tem as três etiquetas e que as ondas respeitam a regra. O que estiver incerto vira serial, com o motivo anotado.
 3. A situação do plano é sempre `rascunho` ao sair deste modo.
 
-### 4. Modo rascunho (ou sem interação)
+### 5. Modo rascunho (ou sem interação)
 
-No modo rascunho, ou se não for possível conversar, gere o `PLANO.md` inteiro como rascunho a partir só da `SPEC.md` e do `PRODUCT.md`, sem invocar o writing-plans: sem inventar decisão, escolha que dependeria de conversa fica `a definir`, as TA seguem a numeração contínua (D67, lendo os outros `PLANO.md`), as etiquetas e as ondas são montadas normalmente (na dúvida, serial) e a cobertura é preenchida. Informe no final que a conversa real é recomendada e a aprovação é obrigatória.
+No modo rascunho, ou se não for possível conversar, gere o `PLANO.md` inteiro como rascunho a partir da `SPEC.md`, do `PRODUCT.md` e do código que as tarefas vão tocar, sem invocar o writing-plans e seguindo as regras da seção 3: sem inventar decisão, escolha que dependeria de conversa fica `a definir`, as TA seguem a numeração contínua (D67, lendo os outros `PLANO.md`), as etiquetas e as ondas são montadas normalmente (na dúvida, serial) e a cobertura é preenchida. Informe no final que a conversa real é recomendada e a aprovação é obrigatória.
 
 ## Modo aprovar
 

@@ -21,6 +21,16 @@
 
 [TA com numeração contínua no projeto inteiro (D67): a primeira desta entrega é a seguinte à maior já usada em `docs/entregas/`]
 
+[Código sem teste que as tarefas vão alterar: a primeira tarefa é o TA de caracterização (D70), que fixa o comportamento atual do trecho tocado, certo ou errado, e cita os CP da SPEC que ele garante; as tarefas de mudança dependem dele. Mudança espalhada por muitos pontos segue expandir, migrar e contrair (D71) e preenche a tabela "Fases da mudança"; fora desse caso, apague a tabela.]
+
+### Fases da mudança
+
+| Fase | Tarefas | O que garante que o check continua verde |
+|---|---|---|
+| Expandir | | |
+| Migrar | | |
+| Contrair | | |
+
 ### TA-xx: [nome]
 
 - Cobre: [códigos SP]
@@ -33,7 +43,9 @@
   - [ ] 2. Rodar e ver falhar: [comando e resultado esperado]
   - [ ] 3. Implementar: [assinatura exata e arquivo; o corpo é do construtor]
   - [ ] 4. Rodar e ver passar: [comando]
-  - [ ] 5. Commit: [mensagem]
+  - [ ] 5. Commit: `TA-xx (SP-yy): [mensagem]` (D73)
+
+Fatia vertical (D72): cada passo de implementação entrega um pedaço observável do SP, não uma camada inteira. Ao fim de cada TA, pelo menos um critério de aceite do SP que ela cobre já é verificável de ponta a ponta.
 
 ## 5. Ondas
 
