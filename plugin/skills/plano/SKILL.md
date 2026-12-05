@@ -55,12 +55,12 @@ Valem com ou sem o writing-plans: antes de montar as tarefas e ao escrever os pa
 
 1. Caracterização (D70): pelos Arquivos de cada TA proposta, veja se o trecho que será alterado tem teste que cobre o comportamento atual. Rode o comando de teste do projeto focado nesse arquivo, se houver, ou procure o arquivo de teste correspondente. Sem teste, insira antes um TA de caracterização: um teste que fixa o comportamento atual do trecho tocado, certo ou errado, e que já passa no código de hoje (esse TA não tem implementação). Ele cita os CP da SPEC que garante, e as tarefas de mudança passam a depender dele. Vale só para o código que as tarefas vão tocar, não para o projeto inteiro.
 2. Fases da mudança (D71): conte quantos pontos dependem do que será alterado, pelo grafo de impacto (`graphify-out/`) se o projeto tiver, ou contando as referências no código. Três ou mais pontos espalhados por módulos diferentes: organize as tarefas em três fases sucessivas — expandir (o novo convive com o velho), migrar (trocar os usos aos poucos, um TA por grupo) e contrair (remover o velho, só depois de tudo migrado) — e preencha a tabela "Fases da mudança" do modelo. O `check` fica verde ao fim de cada TA, nas três fases: diga nos passos por quê. Na dúvida, pergunte ao usuário; sem interação, não monte fases e registre a dúvida em "Pontos de atenção". Fora desse caso, não há fases e a tabela sai do plano.
-3. Fatia vertical (D72): cada passo de implementação entrega um pedaço do comportamento observável do SP, não uma camada inteira (nada de "a camada de dados toda, depois a tela toda"). Se um passo só mexe numa camada sem deixar nenhum critério observável verificável, refaça a divisão dos passos. Ao fim de cada TA, pelo menos um critério de aceite do SP que ela cobre já é verificável de ponta a ponta; o TA de caracterização garante os CP, não um SP.
+3. Fatia vertical (D72): cada passo de implementação entrega um pedaço do comportamento observável do SP, não uma camada inteira (nada de "a camada de dados toda, depois a tela toda"). Se um passo só mexe numa camada sem deixar nenhum critério observável verificável, refaça a divisão dos passos. Ao fim de cada TA, pelo menos um critério de aceite do SP que ela cobre já é verificável de ponta a ponta; o TA de caracterização garante os CP, não um SP. Esta regra NÃO vale para uma tarefa de uma fase da tabela "Fases da mudança" (item 2, D71): a tarefa de expandir ou de migrar se prova por um teste automatizado de que o novo e o velho convivem (ou de que os usos migraram); a de contrair, por um teste de que o velho não existe mais, com o `check` ainda verde. A fatia vertical, com um critério do SP verificável a cada tarefa, vale só fora desse caso.
 4. Commit (D73): a mensagem do commit de cada passo cita o TA e os SP que ele cobre: `TA-xx (SP-yy): nome do passo`.
 
 ### 4. Cobertura e etiquetas, antes de entregar
 
-1. Liste todos os códigos SP da `SPEC.md`. Cada um aparece numa tarefa TA ou na seção "Fora deste plano" com o motivo. Preencha a seção "Cobertura".
+1. Liste os códigos SP que a própria `SPEC.md` desta entrega define na seção 6 dela ("Funcionalidades da entrega"); só esses entram na lista. Um SP de entrega anterior citado de passagem, por exemplo dentro de um CP ("Comportamentos protegidos"), nunca entra. Cada um aparece numa tarefa TA ou na seção "Fora deste plano" com o motivo. Preencha a seção "Cobertura".
 2. Confira que toda tarefa tem as três etiquetas e que as ondas respeitam a regra. O que estiver incerto vira serial, com o motivo anotado.
 3. A situação do plano é sempre `rascunho` ao sair deste modo.
 
@@ -71,7 +71,7 @@ No modo rascunho, ou se não for possível conversar, gere o `PLANO.md` inteiro 
 ## Modo aprovar
 
 1. Leia o `PLANO.md` da pasta da entrega. Se não existir, informe e pare.
-2. Refaça a conferência: cobertura de todos os SP, as três etiquetas em toda tarefa, ondas conforme a regra. Liste o que encontrar, mais os itens `a definir`.
+2. Refaça a conferência: cobertura dos SP pela regra da seção 4 (só os da seção 6 da SPEC), as três etiquetas em toda tarefa, ondas conforme a regra. Liste o que encontrar, mais os itens `a definir`.
 3. Pergunte se o usuário quer ajustar ou aprovar assim mesmo.
 4. Só com um "sim" explícito: mude "Situação" para `aprovado` e preencha "Aprovado em" com a data de hoje; no índice, mude a situação da entrega para `dev` e a data de atualização. Não mude mais nada. Sem interação, não aprove: informe e pare.
 

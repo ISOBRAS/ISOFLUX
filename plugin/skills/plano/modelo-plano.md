@@ -45,7 +45,7 @@
   - [ ] 4. Rodar e ver passar: [comando]
   - [ ] 5. Commit: `TA-xx (SP-yy): [mensagem]` (D73)
 
-Fatia vertical (D72): cada passo de implementação entrega um pedaço observável do SP, não uma camada inteira. Ao fim de cada TA, pelo menos um critério de aceite do SP que ela cobre já é verificável de ponta a ponta.
+Fatia vertical (D72): cada passo de implementação entrega um pedaço observável do SP, não uma camada inteira. Ao fim de cada TA, pelo menos um critério de aceite do SP que ela cobre já é verificável de ponta a ponta. Não vale para tarefa de "Fases da mudança" (D71): expandir e migrar se provam por teste automatizado de convivência (ou de que os usos migraram); contrair, por teste de que o velho não existe mais, com o `check` verde.
 
 ## 5. Ondas
 

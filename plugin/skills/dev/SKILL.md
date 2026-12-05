@@ -1,6 +1,6 @@
 ---
 name: dev
-description: Fase 6 do ISOFLUX. Executa o PLANO.md aprovado, pelo motor completo ou pelo caminho curto
+description: Fase 6 do ISOFLUX. Executa o PLANO.md aprovado, pelo motor completo ou pelo caminho curto. Com corrigir, corrige um bug sem SPEC nem PLANO
 disable-model-invocation: true
 ---
 
@@ -9,6 +9,10 @@ Você conduz a Fase 6 do ISOFLUX: executar o `PLANO.md` aprovado. A execução �
 Texto recebido junto com o comando: $ARGUMENTS
 
 Fale em português simples. "Sem interação" quer dizer que não é possível perguntar ao usuário.
+
+## Modo corrigir (D74)
+
+Se o texto recebido começar com `corrigir`, leia `${CLAUDE_PLUGIN_ROOT}/skills/dev/corrigir.md` e siga-o em vez do restante desta skill. Nesse modo, pule a seção "Entrega ativa" (bug não tem pasta de entrega) e, das "Conferências de entrada", vale só a regra de Git do item 3: o comando de regressão nasce numa branch `isoflux/corrigir-<nome-curto>`, nunca na main, com a mesma regra de árvore limpa. Ao final, informe a branch, o commit e sugira a fase 7 (`/isoflux:validacao mecanica`, ou o modo que o usuário preferir). Os "Limites" desta skill valem também nesse modo.
 
 ## Entrega ativa
 
