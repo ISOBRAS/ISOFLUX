@@ -13,6 +13,8 @@ Valem para o `PRODUCT.md` e para os documentos das fases seguintes que o citam.
    - PD: pendência ou suposição a confirmar
    - EV: evidência
    - GL: termo do glossário
+   - CP: comportamento protegido (na SPEC)
+   - MD: módulo (na SPEC)
    As seções de texto corrido (1, 10, 12 e 14 do modelo) não levam código.
 
 2. **Toda afirmação diz de onde veio.** Na coluna "Origem" das tabelas, ou entre parênteses ao fim do item nas listas, use uma destas três formas:
@@ -33,3 +35,15 @@ Valem para o `PRODUCT.md` e para os documentos das fases seguintes que o citam.
 7. **Nada inventado.** O que não está no material é "a definir". Contradição no material entra como pendência, com as duas versões e quem disse cada uma.
 
 8. **Linguagem.** Português simples, frases curtas e as palavras do setor. Sem tecnologia, sem solução técnica.
+
+## Termos de desenho
+
+Usados nas seções "Comportamentos protegidos" e "Desenho e costuras" da SPEC.
+
+- **Módulo:** uma parte do sistema com uma tarefa só, que se usa por fora sem precisar saber como funciona por dentro.
+- **Entrada pública:** o que quem usa o módulo precisa saber para usá-lo: o que se pede a ele e o que ele devolve.
+- **Costura:** um ponto onde dá para trocar uma peça por outra sem mexer no resto. É onde o teste se encaixa.
+- **Porta:** a entrada que o sistema define para falar com algo de fora, como o Sankhya. O resto do sistema só conversa com a porta.
+- **Adaptador:** a peça que liga a porta ao sistema de fora de verdade.
+- **Adaptador falso:** um adaptador de mentira, usado nos testes, que responde como o sistema de fora sem chamá-lo.
+- **Teste de caracterização:** um teste que registra o que o código faz hoje, certo ou errado, antes de mexer nele. Se o comportamento mudar sem querer, o teste avisa.

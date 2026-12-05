@@ -19,7 +19,9 @@
 
 ## 4. Tarefas
 
-### TA-01: [nome]
+[TA com numeração contínua no projeto inteiro (D67): a primeira desta entrega é a seguinte à maior já usada em `docs/entregas/`]
+
+### TA-xx: [nome]
 
 - Cobre: [códigos SP]
 - Arquivos: [caminhos exatos a criar ou alterar]

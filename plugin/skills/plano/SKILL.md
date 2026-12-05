@@ -21,9 +21,10 @@ Fale sempre em português simples, com frases curtas. "Sem interação" quer diz
 
 Cada entrega tem a sua pasta, `docs/entregas/<pasta>/`, e o índice das entregas é `docs/entregas/README.md` (D57). Antes de tudo:
 
-1. Formato antigo: se existir `SPEC.md` ou `PLANO.md` na raiz do projeto, avise e ofereça mover para uma pasta de entrega com `git mv`: a pasta é `docs/entregas/<data de criação da SPEC>-<nome-curto>/`, e a linha no índice leva a situação que os documentos indicam (na dúvida, pergunte); sem índice, crie-o pelo modelo `${CLAUDE_PLUGIN_ROOT}/skills/spec/modelo-indice-entregas.md`. Só mova com um "sim" explícito; depois de mover, mostre o que mudou, lembre que a mudança precisa de commit e pare. Sem interação, informe e pare.
-2. Se o texto recebido nomeia uma pasta que existe em `docs/entregas/`, use-a.
-3. Senão, leia o índice e considere as entregas com situação diferente de `publicada` e `cancelada`: exatamente uma, use-a; nenhuma (ou sem índice), informe que a fase 4 (`/isoflux:spec`) vem antes e pare; mais de uma, pergunte qual (sem interação, liste a pasta e a situação de cada uma e pare).
+1. Entregas já mescladas (D68): para cada entrega do índice em situação `validacao`, veja se a branch `isoflux/<pasta>` já está dentro da main (`git merge-base --is-ancestor isoflux/<pasta> main`). Se estiver, mude a situação para `mesclada` (com a data) e acrescente à cobertura acumulada os códigos do `PRODUCT.md` que a SPEC dela cobre num SP. Se a branch existir e não estiver dentro da main, a entrega segue em `validacao`. Se a branch não existir, a máquina não consegue dizer (por exemplo, depois de um squash): pergunte ao usuário se a entrega já foi mesclada; sem interação, informe e não mude nada. Nos modos que não escrevem (`conferir`, `mecanica`), só informe o que mudaria.
+2. Formato antigo: se existir `SPEC.md` ou `PLANO.md` na raiz do projeto, avise e ofereça mover para uma pasta de entrega com `git mv`: a pasta é `docs/entregas/<data de criação da SPEC>-<nome-curto>/`, e a linha no índice leva a situação que os documentos indicam (na dúvida, pergunte); sem índice, crie-o pelo modelo `${CLAUDE_PLUGIN_ROOT}/skills/spec/modelo-indice-entregas.md`. Só mova com um "sim" explícito; depois de mover, mostre o que mudou, lembre que a mudança precisa de commit e pare. Sem interação, informe e pare.
+3. Se o texto recebido nomeia uma pasta que existe em `docs/entregas/`, use-a.
+4. Senão, leia o índice e considere as entregas com situação diferente de `publicada` e `cancelada`: exatamente uma, use-a; nenhuma (ou sem índice), informe que a fase 4 (`/isoflux:spec`) vem antes e pare; mais de uma, pergunte qual (sem interação, liste a pasta e a situação de cada uma e pare).
 
 Daqui em diante, `SPEC.md`, `PLANO.md` e os demais arquivos da entrega citados nesta skill são os da pasta da entrega.
 
@@ -42,7 +43,7 @@ Invoque a skill `writing-plans` do superpowers e siga a disciplina dela, com est
 
 1. A fonte é a `SPEC.md` aprovada. As decisões dela não se reabrem; dúvida real vira pergunta ao usuário ou `a definir`.
 2. O plano NÃO vai para a pasta padrão do superpowers. Ele é o `PLANO.md` da pasta da entrega (`docs/entregas/<pasta>/PLANO.md`), preenchendo o modelo `modelo-plano.md` sem mudar títulos nem ordem.
-3. Cada tarefa recebe um código TA-xx, diz quais SP da SPEC cobre e carrega as três etiquetas de onda: Arquivos (caminhos exatos), Recursos (portas, banco de teste, pastas de build, ou "nenhum") e Depende-de (códigos TA, ou "nenhuma"). Etiqueta faltando ou incerta: a tarefa depende de tudo que vem antes.
+3. Cada tarefa recebe um código TA-xx, com numeração contínua no projeto inteiro (D67): leia os `PLANO.md` de todas as pastas de `docs/entregas/` e comece no número seguinte ao maior TA já usado; um TA nunca se reutiliza. Cada tarefa diz quais SP da SPEC cobre e carrega as três etiquetas de onda: Arquivos (caminhos exatos), Recursos (portas, banco de teste, pastas de build, ou "nenhum") e Depende-de (códigos TA, ou "nenhuma"). Etiqueta faltando ou incerta: a tarefa depende de tudo que vem antes.
 4. Monte as ondas pela regra: duas tarefas só ficam na mesma onda se nenhuma depender da outra (nem por transitividade), os Arquivos forem totalmente disjuntos e os Recursos independentes. Qualquer dúvida: a tarefa vai para uma onda seguinte. Executores não fazem commit; quem commita é o controlador, uma tarefa por vez — isso fica registrado no plano para a fase 6.
 5. Os passos de cada tarefa seguem o ciclo do writing-plans: escrever o teste que falha, rodar e ver falhar, implementar, rodar e ver passar, commit.
 6. Ao final, NÃO invoque skill de execução (subagent-driven-development, executing-plans ou equivalente). A fase 5 termina no plano aprovado; a execução é a fase 6. Registre no plano o método de execução que o writing-plans recomendaria, só como registro.
@@ -56,7 +57,7 @@ Invoque a skill `writing-plans` do superpowers e siga a disciplina dela, com est
 
 ### 4. Modo rascunho (ou sem interação)
 
-No modo rascunho, ou se não for possível conversar, gere o `PLANO.md` inteiro como rascunho a partir só da `SPEC.md` e do `PRODUCT.md`, sem invocar o writing-plans: sem inventar decisão, escolha que dependeria de conversa fica `a definir`, as etiquetas e as ondas são montadas normalmente (na dúvida, serial) e a cobertura é preenchida. Informe no final que a conversa real é recomendada e a aprovação é obrigatória.
+No modo rascunho, ou se não for possível conversar, gere o `PLANO.md` inteiro como rascunho a partir só da `SPEC.md` e do `PRODUCT.md`, sem invocar o writing-plans: sem inventar decisão, escolha que dependeria de conversa fica `a definir`, as TA seguem a numeração contínua (D67, lendo os outros `PLANO.md`), as etiquetas e as ondas são montadas normalmente (na dúvida, serial) e a cobertura é preenchida. Informe no final que a conversa real é recomendada e a aprovação é obrigatória.
 
 ## Modo aprovar
 
