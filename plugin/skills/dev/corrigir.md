@@ -16,7 +16,7 @@ A regra de ouro: sem um comando que fique vermelho com o bug, não há correçã
 
 Não siga a seção "Entrega ativa" da skill neste modo. Dela, use só a ideia de entrega aberta: no índice `docs/entregas/README.md`, se existir, as entregas com situação diferente de `publicada` e `cancelada`.
 
-Assim que souber em que arquivos o bug está (em geral, depois da fase 1 abaixo), veja se alguma entrega aberta toca esses arquivos: pelas linhas "Arquivos" das tarefas do `PLANO.md` dela e, se a branch `isoflux/<pasta>` existir, pelo `git diff --name-only main...isoflux/<pasta>`. Se tocar, avise: qual entrega, a situação dela, quais arquivos em comum e que o merge das duas pode conflitar. Depois siga: bug pode ser urgente. Repita o aviso no relatório final.
+Assim que souber em que arquivos o bug está (em geral, depois da fase 1 abaixo), veja se alguma entrega aberta toca esses arquivos: pelas linhas "Arquivos" das tarefas do `PLANO.md` dela e, se a branch `isoflux/<pasta>` existir, pelo `git diff --name-only main...isoflux/<pasta>`. Se tocar, o aviso aparece na sua resposta assim que os arquivos em comum forem descobertos, antes de seguir para a fase 3: qual entrega, a situação dela, quais arquivos em comum e que o merge das duas pode conflitar. Depois siga: bug pode ser urgente. Repita o aviso no relatório final. O aviso vem nos dois momentos, não só no final.
 
 ## 3. As cinco fases
 
@@ -26,7 +26,8 @@ Construa um comando que fica vermelho exatamente com o bug descrito e mostre a s
 
 - Prefira um teste no framework de testes do projeto, no lugar e no padrão dos testes que já existem, para que o `check` do projeto o rode sempre. Script ou chamada (por exemplo, `curl` numa rota local) só quando o bug não cabe num teste automatizado; nesse caso, diga como rodar.
 - "Exatamente com o bug": o comando falha mostrando o sintoma descrito (o valor errado, o erro, a tela errada). Falha por outro motivo (erro de sintaxe, import errado, dado de teste mal montado) não conta: conserte o comando.
-- Tente o caso da descrição e as variações que ela mesma sugere (valores-limite, ordem dos passos).
+- Comece pelo exemplo literal da descrição. Se ele não reproduzir o sintoma, procure uma variação mínima de entrada que produza o mesmo sintoma (o mesmo tipo de erro ou de saída errada descrito), começando pelas que a descrição sugere (valores-limite, ordem dos passos).
+- Achou uma variação: mostre o caso encontrado e pergunte explicitamente se é esse o bug, antes de seguir para a fase 2. Sem interação, registre no relatório a suposição de que é esse o bug e siga. Não achou nenhuma variação que reproduza: vá para a seção 4 (Sem reprodução).
 - Mostre ao usuário o comando e o trecho da saída que prova o bug.
 
 Se nenhum comando ficar vermelho, PARE aqui (seção 4). Não siga para as hipóteses.
@@ -38,6 +39,8 @@ Corte o caso (entradas, passos, dados) até o menor que ainda fica vermelho. Rod
 ### Fase 3: de 3 a 5 hipóteses
 
 Levante de 3 a 5 hipóteses para a causa, cada uma com uma previsão testável, no formato: "se for X, mudar Y faz o comando ficar verde". Ordene da mais provável para a menos provável.
+
+Cada hipótese é uma mudança atômica: uma causa, uma correção pontual. Duas alterações independentes (por exemplo, trocar um operador e mudar uma forma de arredondamento ao mesmo tempo) são duas hipóteses, testadas em ordem, nunca uma só.
 
 Mostre a lista ao usuário ANTES de testar qualquer uma e espere a resposta: ele pode mudar a ordem, cortar ou acrescentar. Sem interação, registre a lista no relatório e siga.
 
@@ -72,6 +75,7 @@ Informe:
 
 - A branch e o commit (hash e mensagem).
 - O comando de regressão: a saída vermelha antes e a verde depois.
+- Se o exemplo literal da descrição não reproduziu: a variação usada e a resposta do usuário (ou, sem interação, a suposição de que é esse o bug).
 - O caso mínimo da fase 2.
 - As hipóteses, o resultado de cada uma testada e qual foi confirmada.
 - O resultado do `check` (ou que o projeto não tem `check`).
