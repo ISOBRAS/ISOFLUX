@@ -70,12 +70,12 @@ Cada lente termina com o seu veredicto: ok (nenhum achado) ou achado. Lacuna da 
 
 ### 3. Auditoria de dependências
 
-Rode `npm audit --json` na raiz do projeto (ou o equivalente da stack, se já estiver disponível, como o `pnpm audit` num projeto pnpm). Não instale nada para isso. Leia a contagem por gravidade (no npm, `metadata.vulnerabilities`), não o código de saída: o comando sai com erro sempre que acha alguma vulnerabilidade.
+Rode na raiz do projeto a auditoria do gerenciador que o projeto usa, escolhido pelo arquivo de trava (D85): `bun.lock` ou `bun.lockb`, `bun audit --json`; `pnpm-lock.yaml`, `pnpm audit --json`; `package-lock.json`, `npm audit --json`. Não instale nada para isso. Leia a contagem por gravidade, não o código de saída: o comando sai com erro sempre que acha alguma vulnerabilidade. No npm e no pnpm, a contagem está em `metadata.vulnerabilities`; no bun, conte o campo `severity` dos avisos do JSON (ou leia a linha de resumo do `bun audit` sem `--json`).
 
 - Crítica ou alta: BLOQUEIA. O veredicto é NÃO SHIP, mesmo com o resto limpo. Liste o pacote, a gravidade e a correção indicada; atualizar a dependência é ajuste da fase 6.
 - Moderada ou baixa: não bloqueia. Vai para o relatório.
 - A regra vale para a árvore inteira de dependências, não só para o que a entrega acrescentou.
-- Sem como rodar (sem arquivo de trava, como o `package-lock.json`; sem rede; stack sem ferramenta de auditoria disponível): registre "Auditoria de dependências: não executada", com o motivo, como pendência.
+- Sem como rodar (sem nenhum desses arquivos de trava; sem rede; gerenciador do projeto não instalado; stack sem ferramenta de auditoria): registre "Auditoria de dependências: não executada", com o motivo, como pendência.
 
 ### 4. QA de navegador
 
@@ -83,7 +83,7 @@ Entrega sem tela (D77): se a seção 4 da SPEC (Atores e telas) não lista nenhu
 
 1. Monte o roteiro a partir dos SP da SPEC com critérios de aceite verificáveis: cada SP vira itens de verificação. Primeira entrega do projeto (sem capturas de referência e sem suite E2E prévia): as 4 fases completas — fumaça (erros de console, falhas de rede, carga), interação (links, formulários com dado válido e inválido, fluxo de login se houver), visual em 3 larguras (375, 768, 1440; sem referência anterior, o visual sai INCONCLUSIVO e as capturas desta rodada viram a referência), acessibilidade (axe ou equivalente; declare que cobre só parte). Entregas seguintes: fumaça + só os fluxos que os SP desta entrega tocam; a suite E2E salva cobre o resto.
 2. Regras duras: só leitura por padrão; jornada que muda dados só em ambiente local ou de teste; credencial de teste, nunca real; captura de tela sem senha ou token visível. Use o agent-browser (ou o MCP de navegador disponível) contra o servidor local do projeto; se nada disso existir na máquina, registre "QA de navegador: não executado" com o motivo e siga.
-3. Capturas e evidências em `docs/entregas/<pasta>/validacao/<AAAA-MM-DD>/`.
+3. Capturas de tela em `.isoflux/capturas/<pasta>/<AAAA-MM-DD>/`, pasta local ignorada pelo git (D92): nunca entram no repositório. Antes da primeira captura, confira se o `.gitignore` tem a linha `.isoflux/capturas/`; se não tiver (projeto criado antes dela), acrescente a linha e commite junto com os registros do passo 8. O que vale é o relatório em texto: nele, cada evidência é descrita e cita o nome do arquivo da captura.
 
 ### 5. Veredicto e relatório da fase 7
 
@@ -109,7 +109,7 @@ Entrega sem tela (D77): não há fluxo de tela aprovado, porque não houve QA de
 
 ### 8. Nota de decisão e grafo
 
-Grave a nota em `docs/entregas/<pasta>/nota-decisao.md` pelo modelo, preenchendo também os `shortcut:` do passo 2 e, em "Pendências novas", as vulnerabilidades moderadas ou baixas do passo 3, os achados que o usuário aceitou deixar para depois e as lacunas da SPEC deixadas para a próxima entrega, como candidatas a "Perguntas em aberto". Se o projeto usa Graphify, regenere o grafo (`npx graphify extract . --code-only --no-cluster`). Commite esses registros na branch.
+Grave a nota em `docs/entregas/<pasta>/nota-decisao.md` pelo modelo, preenchendo também os `shortcut:` do passo 2 e, em "Pendências novas", as vulnerabilidades moderadas ou baixas do passo 3, os achados que o usuário aceitou deixar para depois e as lacunas da SPEC deixadas para a próxima entrega, como candidatas a "Perguntas em aberto". Se o projeto usa Graphify, regenere o grafo (`GRAPHIFY_NO_AUTO_REFRESH=1 graphify extract . --code-only --no-cluster`). Commite esses registros na branch.
 
 ### 9. Fechamento
 

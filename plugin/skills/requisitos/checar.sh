@@ -1,0 +1,74 @@
+#!/bin/sh
+# Checagem de requisitos do ISOFLUX (D90): confere cada item e indica como instalar o que faltar.
+# Nunca instala nem muda configuração (D83). Os comandos sugeridos são para macOS.
+# Em sh, e não em node, porque o node é um dos itens conferidos.
+# Uso: sh checar.sh [pasta-do-vault]. Sai 1 se faltar algum item obrigatório; 0 se não.
+
+faltas=0
+linha() { printf '%-9s %-14s %s\n' "$1" "$2" "$3"; }
+falta() { faltas=$((faltas + 1)); linha "FALTA" "$1" "$2"; }
+tem() { command -v "$1" >/dev/null 2>&1; }
+primeira() { head -n 1 | tr -d '\r'; }
+
+echo "ISOFLUX: requisitos de sistema (nada é instalado)"
+echo
+
+if tem git; then linha OK git "$(git --version 2>/dev/null | primeira)"
+else falta git "instale com: xcode-select --install  (https://git-scm.com/downloads)"; fi
+
+if tem node; then
+  v=$(node -v 2>/dev/null | primeira)
+  maior=${v#v}; maior=${maior%%.*}
+  case $maior in
+    *[!0-9]*|"") falta node "versão não reconhecida ($v); precisa da 22 ou mais: brew install node  (https://nodejs.org)" ;;
+    *) if [ "$maior" -ge 22 ]; then linha OK node "$v"
+       else falta node "versão $v; precisa da 22 ou mais: brew install node  (https://nodejs.org)"; fi ;;
+  esac
+else falta node "instale com: brew install node (22 ou mais)  (https://nodejs.org)"; fi
+
+if tem uv; then linha OK uv "$(uv --version 2>/dev/null | primeira)"
+else falta uv "instale com: brew install uv  (https://docs.astral.sh/uv/getting-started/installation/)"; fi
+
+if tem bun; then linha OK bun "$(bun --version 2>/dev/null | primeira)"
+else falta bun "instale com: curl -fsSL https://bun.com/install | bash  (https://bun.com/docs/installation)"; fi
+
+# Faixa do Graphify: 3.11.5 ou mais e abaixo da 3.15.
+if tem python3; then
+  v=$(python3 -c 'import sys; print("%d.%d.%d" % sys.version_info[:3])' 2>/dev/null | primeira)
+  ma=${v%%.*}; resto=${v#*.}; mi=${resto%%.*}; pa=${resto#*.}
+  dentro=nao
+  case $ma.$mi.$pa in
+    *[!0-9.]*|.*|*..*|*.) ;;
+    *) if [ "$ma" -eq 3 ] && [ "$mi" -lt 15 ] && { [ "$mi" -gt 11 ] || { [ "$mi" -eq 11 ] && [ "$pa" -ge 5 ]; }; }; then dentro=sim; fi ;;
+  esac
+  if [ "$dentro" = sim ]; then linha OK python3 "$v"
+  else falta python3 "versão ${v:-desconhecida}; o Graphify pede de 3.11.5 até antes da 3.15: uv python install 3.13  (https://docs.astral.sh/uv/guides/install-python/)"; fi
+else falta python3 "instale com: uv python install 3.13  (https://docs.astral.sh/uv/guides/install-python/)"; fi
+
+if tem graphify; then linha OK graphify "$(GRAPHIFY_NO_AUTO_REFRESH=1 graphify --version 2>/dev/null | primeira)"
+else falta graphify "instale com: uv tool install graphifyy  (https://github.com/Graphify-Labs/graphify). Não use npx graphify: no npm é outro pacote"; fi
+
+case $1 in
+  "" | '${'*) falta vault_path "não configurado. Numa sessão: /plugin configure isoflux@isoflux" ;;
+  *) if [ -d "$1" ]; then linha OK vault_path "$1"
+     else falta vault_path "a pasta $1 não existe. Crie o vault no Obsidian ou corrija com /plugin configure isoflux@isoflux"; fi ;;
+esac
+
+if tem gh; then linha OK gh "$(gh --version 2>/dev/null | primeira)"
+else linha OPCIONAL gh "não encontrado. Serve para abrir PR na fase 7 e para o acesso HTTPS ao marketplace privado: brew install gh  (https://cli.github.com)"; fi
+
+if tem agent-browser; then linha OK agent-browser "$(agent-browser --version 2>/dev/null | primeira)"
+else linha OPCIONAL agent-browser "não encontrado. QA de navegador das fases 7 e 8 (sem ele, um MCP de navegador): brew install agent-browser && agent-browser install  (https://agent-browser.dev/installation)"; fi
+
+if [ "$(uname -s)" = Darwin ]; then
+  if [ -d /Applications/Obsidian.app ] || [ -d "$HOME/Applications/Obsidian.app" ]; then linha OK Obsidian "app encontrado"
+  else linha INFO Obsidian "app não encontrado em Aplicativos. Para ver o vault: brew install --cask obsidian  (https://obsidian.md/download)"; fi
+else linha INFO Obsidian "não detectável fora do macOS. O ISOFLUX usa o vault só pelo servidor MCP"; fi
+
+echo
+if [ "$faltas" -eq 0 ]; then
+  echo "Resultado: nenhum item obrigatório falta."
+  exit 0
+fi
+echo "Resultado: $faltas item(ns) obrigatório(s) faltando. Instale e rode de novo; o ISOFLUX não instala nada."
+exit 1

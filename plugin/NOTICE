@@ -1,0 +1,69 @@
+ISOFLUX: avisos de terceiros
+
+Este arquivo lista o que o ISOFLUX usa de terceiros, com origem, licença e a revisão
+conferida (decisão D88). O inventário completo, com a forma de uso de cada item, está
+em docs/estudos/testes-etapa-B-empacotamento.md, no repositório do ISOFLUX.
+
+
+1. Conteúdo adaptado e incorporado neste plugin
+
+skills/spec/prototipo-ui.md: roteiro adaptado da skill "prototype" (arquivo UI.md)
+  Origem:  https://github.com/mattpocock/skills
+  Revisão: e4d08bbd9e963d9c2ffabefe892a6b2e7f3d1ed1
+  Licença: MIT, texto original abaixo.
+
+MIT License
+
+Copyright (c) 2026 Matt Pocock
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+
+2. Plugins declarados como dependência (plugin.json)
+
+Instalados dos marketplaces de origem junto com o ISOFLUX. Não são redistribuídos aqui.
+
+superpowers@claude-plugins-official  https://github.com/obra/superpowers           MIT         conferido na 7.0.2
+caveman@caveman                      https://github.com/JuliusBrussee/caveman      Apache-2.0  conferido na 4.0.1 (9b68f7e)
+ponytail@ponytail                    https://github.com/DietrichGebert/ponytail    MIT         conferido na 5.3.2 (09c434a)
+
+
+3. Baixados na hora do uso, com revisão fixada
+
+Não são redistribuídos aqui.
+
+Servidor MCP do Obsidian (.mcp.json, via uvx)
+  https://github.com/Swapo-Finance/obsidian-mcp, MIT,
+  commit ada435205ff81c50d5c087d2bfeac8d7f207e9e2
+vibe-coding-toolkit (clonado pela base, fase 3b, numa pasta temporária)
+  https://github.com/soumatheusgomes/vibe-coding-toolkit, MIT,
+  revisão 7ef68dd7b00ddfc5cd464458855e4ab66dd2128f
+
+
+4. Programas de sistema: requisitos verificados, não incorporados (D83)
+
+Graphify (pacote graphifyy)  https://github.com/Graphify-Labs/graphify     Apache-2.0
+agent-browser (opcional)     https://github.com/vercel-labs/agent-browser  Apache-2.0
+git, Node.js, uv, bun, Python, GitHub CLI e o app do Obsidian, cada um com a sua licença.
+
+
+5. Ideias adotadas, sem cópia de texto
+
+mattpocock/skills (e4d08bb) e qwize-br/wize-development-kit (51bb633): decisões D57 a D66.
+ECC (everything-claude-code): decisões D11, D40 e D46.

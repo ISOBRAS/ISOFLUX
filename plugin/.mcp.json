@@ -1,0 +1,15 @@
+{
+  "mcpServers": {
+    "obsidian": {
+      "command": "uvx",
+      "args": [
+        "--from",
+        "git+https://github.com/Swapo-Finance/obsidian-mcp@ada435205ff81c50d5c087d2bfeac8d7f207e9e2",
+        "obsidian-mcp"
+      ],
+      "env": {
+        "OBSIDIAN_VAULT_PATH": "${user_config.vault_path}"
+      }
+    }
+  }
+}

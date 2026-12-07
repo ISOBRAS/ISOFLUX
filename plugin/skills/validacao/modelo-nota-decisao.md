@@ -26,4 +26,4 @@
 
 ## Pendências novas
 
-[o que ficou para depois, inclusive as vulnerabilidades moderadas ou baixas do `npm audit` e os achados das lentes que o usuário aceitou deixar]
+[o que ficou para depois, inclusive as vulnerabilidades moderadas ou baixas da auditoria de dependências e os achados das lentes que o usuário aceitou deixar]

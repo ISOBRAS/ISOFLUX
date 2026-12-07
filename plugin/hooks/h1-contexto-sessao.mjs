@@ -1,7 +1,17 @@
 #!/usr/bin/env node
 // H1 SessionStart: entrega o contexto do projeto no início da sessão. Falhou em qualquer ponto: sai 0 em silêncio.
-import { readFileSync, readdirSync, existsSync } from "node:fs";
+import { readFileSync, readdirSync, existsSync, statSync } from "node:fs";
 import path from "node:path";
+// D90: verificação rápida, só presença no PATH (nada roda). A checagem completa é o /isoflux:requisitos.
+const noPath = (nome) => (process.env.PATH ?? "").split(path.delimiter).some(d => d && existsSync(path.join(d, nome)));
+const requisitosFaltando = () => {
+  const faltas = ["git", "uv", "bun", "python3", "graphify"].filter(n => !noPath(n));
+  const vault = process.env.CLAUDE_PLUGIN_OPTION_VAULT_PATH ?? "";
+  let vaultOk = false;
+  try { vaultOk = vault !== "" && statSync(vault).isDirectory(); } catch {}
+  if (!vaultOk) faltas.push("vault_path");
+  return faltas;
+};
 try {
   let evento = null;
   try { if (!process.stdin.isTTY) evento = JSON.parse(readFileSync(0, "utf8") || "null"); } catch {}
@@ -37,8 +47,10 @@ try {
   }
   partes.push(existsSync(em("graphify-out"))
     ? "- Grafo: graphify-out/ presente. Consulte-o ao estudar impacto."
-    : "- Grafo: ausente. Para estudo de impacto: npx graphify extract . --code-only --no-cluster");
+    : "- Grafo: ausente. Para estudo de impacto: GRAPHIFY_NO_AUTO_REFRESH=1 graphify extract . --code-only --no-cluster");
   partes.push("- Regras: nada toca a main; o harness do projeto (.claude/ e .isoflux.json) não se altera; o comando check é a verdade.");
+  const faltas = requisitosFaltando();
+  if (faltas.length) partes.push(`- Requisitos: falta ${faltas.join(", ")}. Veja como instalar com /isoflux:requisitos.`);
   process.stdout.write(partes.join("\n") + "\n");
 } catch {}
 process.exit(0);

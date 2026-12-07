@@ -42,7 +42,7 @@ Leia tudo antes de perguntar. Fatos se buscam, nunca se perguntam: o que está n
 1. O `PRODUCT.md`, com o glossário (GL). Ele é a verdade do produto: não reabra o que ele decide.
 2. O índice e as `SPEC.md` e `PLANO.md` de todas as pastas de `docs/entregas/`: o que já foi entregue, a cobertura acumulada e o maior número já usado de cada código (D67).
 3. O código da base, se houver, e as notas do vault (`docs/` do projeto).
-4. O grafo de impacto: se o projeto usa Graphify (há `graphify-out/`), regenere com `npx graphify extract . --code-only --no-cluster` e veja o que depende do que será mexido. No modo `perguntas`, só leia o grafo que já existe.
+4. O grafo de impacto: se o projeto usa Graphify (há `graphify-out/`), regenere com `GRAPHIFY_NO_AUTO_REFRESH=1 graphify extract . --code-only --no-cluster` e veja o que depende do que será mexido. No modo `perguntas`, só leia o grafo que já existe.
 
 ### 3. Reconhecimento (D66), antes de qualquer pergunta
 

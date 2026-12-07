@@ -19,11 +19,11 @@ Siga o bloco "Prompt" de `docs/prompts/11-next-project-bootstrap.md` do toolkit,
 
 1. O `PRODUCT.md` do ISOFLUX já existe, está revisado e é a fonte da descrição do produto. Não gere outro a partir do template do toolkit, não o reformate e não o sobrescreva. Onde a receita usar o PRODUCT.md, use o nosso.
 2. Não instale Biome e não adote meta de cobertura de testes.
-3. Não instale hooks de git nem travas automáticas. Essa decisão é da fase 6.
-4. O passo de skills externas (vercel-labs) e integrações opcionais (Sentry, Context7, Graphify): instale só o que não exige conta, serviço pago ou autorização que o usuário não deu. O que ficar de fora entra no relatório como pendência, não como falha.
-5. Crie `.github/workflows/check.yml` com o conteúdo abaixo, trocando as linhas de pnpm por `npm ci` e `npm run check` se o projeto usar npm. Ele fica inativo até o projeto ter hospedagem.
-6. Grave `.isoflux.json` na raiz conforme o modelo abaixo, preenchendo a versão do ISOFLUX a partir de `${CLAUDE_PLUGIN_ROOT}/.claude-plugin/plugin.json`.
-7. Copie os três hooks de `${CLAUDE_PLUGIN_ROOT}/skills/base/hooks/` para `.claude/hooks/` do projeto e crie `.claude/settings.json` com o conteúdo de `settings-hooks.json` (se já existir um settings.json no projeto, mescle a chave "hooks" sem apagar o resto). Os hooks H1 e H3 liberam em qualquer erro; o H2 bloqueia push para a main e alteração do harness.
+3. Não instale hooks de git nem travas automáticas. Essa decisão é da fase 6. Os hooks do Claude Code (H1 a H3) vêm do próprio plugin (D89): não copie hooks para o projeto nem crie `.claude/settings.json` para eles.
+4. O passo de skills externas (vercel-labs) e integrações opcionais (Sentry, Context7, Graphify): instale só o que não exige conta, serviço pago ou autorização que o usuário não deu. O que ficar de fora entra no relatório como pendência, não como falha. O Graphify é requisito da máquina, verificado e não instalado (D83, D85): não instale o Graphify nem rode `graphify install`; dele, a base só deixa os arquivos da adaptação 7.
+5. Crie `.github/workflows/check.yml` com o conteúdo abaixo. O gerenciador segue o arquivo de trava do projeto (D85): com `pnpm-lock.yaml`, fica como está; com `package-lock.json`, troque as linhas de pnpm por `npm ci` e `npm run check`; com `bun.lock` (ou `bun.lockb`), troque a linha do `corepack enable` por `- uses: oven-sh/setup-bun@v2` e as de pnpm por `bun install --frozen-lockfile` e `bun run check`. Ele fica inativo até o projeto ter hospedagem.
+6. Grave `.isoflux.json` na raiz conforme o modelo abaixo, preenchendo a versão do ISOFLUX a partir de `${CLAUDE_PLUGIN_ROOT}/.claude-plugin/plugin.json` e o campo `projeto` com o nome da pasta do repositório (regra no fim deste perfil).
+7. Graphify e capturas: se a receita ainda não criou, copie `templates/project/.graphifyignore.example` do toolkit (a mesma revisão) para `.graphifyignore` na raiz. No `.gitignore`, garanta as linhas `graphify-out/` (a saída do Graphify) e `.isoflux/capturas/` (as capturas de tela da validação, que nunca entram no repositório, D92), sem apagar as linhas que a receita escreveu.
 8. Crie `src/lib/env.ts` validando as variáveis de ambiente com Zod na partida (NODE_ENV, PORT, DATABASE_URL e as demais que a receita usar; config errada derruba na partida com mensagem clara) e um `.env.example` documentando cada variável, sem valores reais. Todo acesso a variável de ambiente no código passa pelo `env` validado, nunca por process.env direto.
 9. Import circular proibido (D75): depois da receita, acrescente a regra `import/no-cycle` como erro (`"import/no-cycle": ["error", { ignoreExternal: true }]`) ao bloco `files: ["src/**/*.{ts,tsx}"]` que a receita cria no `eslint.config.mjs`. O plugin `import` (eslint-plugin-import) e o resolvedor de TypeScript já vêm registrados pelo `eslint-config-next`, que a receita instala: não instale nada para isso (nem madge, nem eslint-plugin-import-x). `ignoreExternal: true` deixa de fora os ciclos que só passam por pacotes do `node_modules`.
 10. Fronteira de integração (D75): cada sistema externo mora numa pasta `src/integracao/<nome>/` (por exemplo, `src/integracao/sankhya/`). Só os arquivos dessa pasta importam o cliente do sistema: o módulo que fala com ele (por exemplo, `src/integracao/sankhya/cliente.ts`) e o pacote do fornecedor, se houver. O resto do projeto importa só a porta que a pasta exporta (`@/integracao/sankhya`, o `index.ts` dela, que não reexporta o cliente). A regra é a `no-direct-data-access` do toolkit, a mesma que a receita usa para o banco, registrada de novo sob uma chave própria por integração (`integracao-<nome>`): a mesma regra com duas configurações no mesmo arquivo exige chaves diferentes, senão um bloco substitui o outro e a proteção do banco some (o toolkit usa o mesmo truque com a chave `import-x-debt`). Faça um bloco para cada sistema externo que a seção 8 do `PRODUCT.md` ("Dados e sistemas") diz que o projeto chama; sem nenhum, não crie bloco agora. Registre as duas regras e a convenção da pasta em `docs/quality.md` (seção "Baseline rules"), para que a tarefa que criar uma pasta de integração depois acrescente o bloco dela pelo mesmo modelo. Cuidados:
@@ -94,6 +94,7 @@ jobs:
 {
   "isoflux": "<versão do plugin>",
   "perfil": "novo-independente",
+  "projeto": "<nome-da-pasta-do-repositório>",
   "toolkit": {
     "repositorio": "https://github.com/soumatheusgomes/vibe-coding-toolkit",
     "revisao": "7ef68dd7b00ddfc5cd464458855e4ab66dd2128f"
@@ -101,3 +102,5 @@ jobs:
   "criado_em": "<AAAA-MM-DD>"
 }
 ```
+
+O campo `projeto` é o nome da pasta do projeto dentro do vault do Obsidian (D86): as notas do projeto ficam em `<vault>/<projeto>/`, e o vault é o `vault_path` configurado no plugin. A skill que usar o vault descobre o nome assim: o campo `projeto` do `.isoflux.json`; num projeto sem esse campo (criado antes de ele existir), o nome da pasta do repositório principal, que é a pasta acima do caminho dado por `git rev-parse --path-format=absolute --git-common-dir` (o mesmo nome em qualquer worktree).

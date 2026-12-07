@@ -1,0 +1,15 @@
+{
+  "name": "isoflux",
+  "owner": {
+    "name": "João Gabriel Aragão de Souza"
+  },
+  "description": "Marketplace privado do ISOFLUX: o plugin que conduz o fluxo da demanda ao deploy",
+  "allowCrossMarketplaceDependenciesOn": ["claude-plugins-official", "caveman", "ponytail"],
+  "plugins": [
+    {
+      "name": "isoflux",
+      "source": "./plugin",
+      "description": "Ecossistema de desenvolvimento com IA: conduz o fluxo da demanda ao deploy com documentos e verificações padronizados"
+    }
+  ]
+}

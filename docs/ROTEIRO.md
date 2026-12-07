@@ -34,6 +34,16 @@ A D66 (as skills reconhecem a situação e redirecionam) vale para todas as etap
 |---|---|---|---|
 | Protótipo de tela e documento de execução | Fase 4: protótipo navegável de tela, com 2 a 3 variações numa branch `isoflux/prototipo-<nome-curto>` que nunca é mesclada, e a escolha registrada na SPEC. Fase 6: resumo de cada onda em `execucao-dev.md`, aviso de que dá para limpar o contexto em plano com mais de 3 ondas e relatório final no mesmo arquivo | D78, D79 | Concluído, aguardando validação |
 
+## Empacotamento (D80 a D92)
+
+O ISOFLUX vira um plugin instalado por projeto, que traz o que usa de terceiros e confere os requisitos da máquina. São 3 etapas, uma de cada vez.
+
+| Etapa | O que entra | Decisões | Situação |
+|---|---|---|---|
+| A. Levantamento | Ambiente global, mapa do plugin, MCP do Obsidian, Graphify, requisitos de sistema, escopos de instalação e computador novo (`estudos/levantamento-empacotamento.md`) | D80 a D84 | Concluída |
+| B. Empacotamento | Marketplace no próprio repositório, dependências, `vault_path`, servidor MCP do Obsidian, hooks do plugin, `/isoflux:requisitos` e README com a instalação por projeto (`estudos/testes-etapa-B-empacotamento.md`) | D85 a D92 | Concluída; falta o push do repositório privado (Gabriel) e o teste de instalação real num projeto |
+| C. Manutenção | Ciclo de manutenção do plugin, ciclo de vida dos artefatos da entrega (D84), Obsidian só pelo MCP nas skills (D81), notas no vault (D92), versão 0.19.0 | D81, D84, D92 | Pendente |
+
 ## Assuntos que atravessam as fases
 
 - Projeto existente: diagnóstico e adoção gradual, aplicado ao Portal do Representante (D4).

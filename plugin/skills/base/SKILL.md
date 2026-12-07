@@ -22,6 +22,7 @@ Fale em português simples, com frases curtas. "Sem interação" quer dizer que 
    - `mudança em sistema existente`: informe que este tipo não recebe base nova e pare.
    - `a definir` ou ausente: pergunte. Sem interação, informe e pare.
 4. Se a pasta já tiver `package.json` ou `src/`, informe que a base parece já existir e pare. Não regenere.
+5. Rode a checagem de requisitos (D90), a mesma do `/isoflux:requisitos`: `sh "${CLAUDE_PLUGIN_ROOT}/skills/requisitos/checar.sh" '${user_config.vault_path}'`, e mostre o resultado. Se faltar git ou node, pare: a base não roda sem eles. Diga como instalar, mas não instale nada (D83). As outras faltas não param a base: entram no relatório como pendência.
 
 ## Como criar a base
 
@@ -33,6 +34,6 @@ Fale em português simples, com frases curtas. "Sem interação" quer dizer que 
 ## Ao terminar
 
 1. Rode o comando `check` do projeto e mostre a última parte do resultado.
-2. Grave o arquivo `.isoflux.json` conforme o modelo do perfil.
+2. Confira o `.isoflux.json` gravado na adaptação 6 do perfil. O H2 deixa a sessão criar esse arquivo uma vez, mas não alterá-lo: se estiver errado, informe o usuário, que corrige à mão.
 3. Se a pasta não era um repositório git, o perfil manda iniciar. Faça um único commit com a mensagem: `isoflux: base tecnica do projeto (fase 3b)`.
 4. Informe: o que foi instalado, as pendências que a receita deixou registradas, e o próximo passo: fase 4 (SPEC), `/isoflux:spec`.
