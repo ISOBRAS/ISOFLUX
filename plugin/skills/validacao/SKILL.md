@@ -70,7 +70,7 @@ Cada lente termina com o seu veredicto: ok (nenhum achado) ou achado. Lacuna da 
 
 ### 3. Auditoria de dependências
 
-Rode na raiz do projeto a auditoria do gerenciador que o projeto usa, escolhido pelo arquivo de trava (D85): `bun.lock` ou `bun.lockb`, `bun audit --json`; `pnpm-lock.yaml`, `pnpm audit --json`; `package-lock.json`, `npm audit --json`. Não instale nada para isso. Leia a contagem por gravidade, não o código de saída: o comando sai com erro sempre que acha alguma vulnerabilidade. No npm e no pnpm, a contagem está em `metadata.vulnerabilities`; no bun, conte o campo `severity` dos avisos do JSON (ou leia a linha de resumo do `bun audit` sem `--json`).
+Rode na raiz do projeto a auditoria do gerenciador que o projeto usa, escolhido pelo arquivo de trava (D85): `bun.lock` ou `bun.lockb` (o `bun.lock` é o padrão dos projetos novos, D93), `bun audit --json`; `pnpm-lock.yaml`, `pnpm audit --json`; `package-lock.json`, `npm audit --json`. Não instale nada para isso. Leia a contagem por gravidade, não o código de saída: o comando sai com erro sempre que acha alguma vulnerabilidade. No npm e no pnpm, a contagem está em `metadata.vulnerabilities`; no bun, conte o campo `severity` dos avisos do JSON (ou leia a linha de resumo do `bun audit` sem `--json`).
 
 - Crítica ou alta: BLOQUEIA. O veredicto é NÃO SHIP, mesmo com o resto limpo. Liste o pacote, a gravidade e a correção indicada; atualizar a dependência é ajuste da fase 6.
 - Moderada ou baixa: não bloqueia. Vai para o relatório.

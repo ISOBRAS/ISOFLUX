@@ -21,7 +21,7 @@ Siga o bloco "Prompt" de `docs/prompts/11-next-project-bootstrap.md` do toolkit,
 2. Não instale Biome e não adote meta de cobertura de testes.
 3. Não instale hooks de git nem travas automáticas. Essa decisão é da fase 6. Os hooks do Claude Code (H1 a H3) vêm do próprio plugin (D89): não copie hooks para o projeto nem crie `.claude/settings.json` para eles.
 4. O passo de skills externas (vercel-labs) e integrações opcionais (Sentry, Context7, Graphify): instale só o que não exige conta, serviço pago ou autorização que o usuário não deu. O que ficar de fora entra no relatório como pendência, não como falha. O Graphify é requisito da máquina, verificado e não instalado (D83, D85): não instale o Graphify nem rode `graphify install`; dele, a base só deixa os arquivos da adaptação 7.
-5. Crie `.github/workflows/check.yml` com o conteúdo abaixo. O gerenciador segue o arquivo de trava do projeto (D85): com `pnpm-lock.yaml`, fica como está; com `package-lock.json`, troque as linhas de pnpm por `npm ci` e `npm run check`; com `bun.lock` (ou `bun.lockb`), troque a linha do `corepack enable` por `- uses: oven-sh/setup-bun@v2` e as de pnpm por `bun install --frozen-lockfile` e `bun run check`. Ele fica inativo até o projeto ter hospedagem.
+5. Crie `.github/workflows/check.yml` com o conteúdo abaixo. O projeto novo nasce com bun (D93, adaptação 11), então o CI instala e roda o `check` pelo bun. Ele fica inativo até o projeto ter hospedagem.
 6. Grave `.isoflux.json` na raiz conforme o modelo abaixo, preenchendo a versão do ISOFLUX a partir de `${CLAUDE_PLUGIN_ROOT}/.claude-plugin/plugin.json` e o campo `projeto` com o nome da pasta do repositório (regra no fim deste perfil).
 7. Graphify e capturas: se a receita ainda não criou, copie `templates/project/.graphifyignore.example` do toolkit (a mesma revisão) para `.graphifyignore` na raiz. No `.gitignore`, garanta as linhas `graphify-out/` (a saída do Graphify) e `.isoflux/capturas/` (as capturas de tela da validação, que nunca entram no repositório, D92), sem apagar as linhas que a receita escreveu.
 8. Crie `src/lib/env.ts` validando as variáveis de ambiente com Zod na partida (NODE_ENV, PORT, DATABASE_URL e as demais que a receita usar; config errada derruba na partida com mensagem clara) e um `.env.example` documentando cada variável, sem valores reais. Todo acesso a variável de ambiente no código passa pelo `env` validado, nunca por process.env direto.
@@ -70,6 +70,13 @@ export default defineConfig([
 
 A mensagem de erro é a da regra do toolkit ("go through a repository or service instead"): aqui, o caminho certo é a porta da integração.
 
+11. Gerenciador de pacotes: bun (D93). A receita prefere pnpm em projeto novo e dá exemplos com npm e npx. Aqui o projeto nasce com bun, e o arquivo de trava é o `bun.lock`. Use o equivalente do bun:
+   - Criar o app: `bunx create-next-app@latest` com `--use-bun`, no lugar de `npx --yes create-next-app@latest` com `--use-pnpm`. Os outros flags da receita ficam iguais.
+   - Instalar dependências: `bun add` e `bun add -d`, no lugar de `npm install` e `npm install -D`.
+   - Scripts do `package.json`: o `check` encadeia com `bun run` (`bun run lint && bun run typecheck && bun run lint:typed && bun run lint:rules && bun run test && bun run build`). Use `bun run test`, nunca `bun test`: o `bun test` roda o executor de testes do próprio bun, e não o Vitest.
+   - `packageManager` no `package.json`: `bun@<versão>`, com a versão que `bun --version` mostrar.
+   - Não ponha `--bun` nos scripts: os programas do projeto (Next.js, ESLint, Vitest) rodam no node quando ele existe, porque o bun respeita a linha `#!/usr/bin/env node` deles.
+
 ## Arquivo de CI
 
 ```yaml
@@ -83,9 +90,9 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - run: corepack enable
-      - run: pnpm install --frozen-lockfile
-      - run: pnpm run check
+      - uses: oven-sh/setup-bun@v2
+      - run: bun install --frozen-lockfile
+      - run: bun run check
 ```
 
 ## Modelo do .isoflux.json

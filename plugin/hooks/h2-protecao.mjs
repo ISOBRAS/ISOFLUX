@@ -1,4 +1,4 @@
-#!/usr/bin/env node
+#!/usr/bin/env bun
 // H2 PreToolUse (Bash e Edit|Write|MultiEdit): bloqueia push para main/master e alteração do harness do projeto.
 // Bloqueio (exit 2) só em acerto positivo; qualquer dúvida ou erro de leitura: libera (exit 0).
 import { readFileSync, existsSync } from "node:fs";

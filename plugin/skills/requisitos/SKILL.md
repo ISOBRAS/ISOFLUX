@@ -12,17 +12,18 @@ Fale em português simples, com frases curtas.
 
    `sh "${CLAUDE_PLUGIN_ROOT}/skills/requisitos/checar.sh" '${user_config.vault_path}'`
 
+   Se o Bash for bloqueado com "bun não encontrado", o script não roda: sem o bun, o H2 bloqueia o Bash e a edição de arquivos (D93). Diga isso ao usuário e mostre como instalar, num terminal fora do Claude Code: `curl -fsSL https://bun.com/install | bash`. Depois, ele fecha e abre o Claude Code de novo, num terminal novo, e roda `/isoflux:requisitos` outra vez. Não tente rodar o script por outro caminho e pare aqui.
+
 2. Mostre a saída do script como veio, sem resumir a tabela.
 3. Para cada FALTA, diga em uma frase o que fica sem funcionar, pela lista abaixo, e repita o comando sugerido. Quem instala é o usuário.
-4. OPCIONAL e INFO não impedem o uso: só explique para que servem, se o usuário perguntar.
+4. OPCIONAL e INFO não impedem o uso: só explique para que servem, se o usuário perguntar. O node é INFO: o ISOFLUX não precisa dele (D93), mas as ferramentas de um projeto em Node podem precisar.
 5. Sem nenhuma FALTA, diga isso numa linha.
 
 Para que serve cada item obrigatório (use esta lista; não leia arquivos do plugin nem do projeto para isso):
 
 - git: branches, commits e o clone do toolkit na base.
-- node: os hooks H1 a H3 e os projetos em Node.
 - uv: instala o Graphify e roda o servidor MCP do Obsidian.
-- bun: ferramentas JavaScript do ISOFLUX (D85) e os comandos de projeto com `bun.lock` (instalar, testar, auditar).
+- bun: roda os hooks H1 a H3 e os scripts do ISOFLUX (D93), e os comandos dos projetos com `bun.lock`, o padrão dos projetos novos (instalar, testar, auditar). Sem ele, o H2 bloqueia o Bash e a edição de arquivos.
 - python3: o Graphify, de 3.11.5 até antes da 3.15.
 - graphify: o grafo de impacto das fases 4 e 7.
 - vault_path: o servidor MCP do Obsidian e as notas do projeto no vault.

@@ -1,7 +1,7 @@
 #!/bin/sh
 # Checagem de requisitos do ISOFLUX (D90): confere cada item e indica como instalar o que faltar.
 # Nunca instala nem muda configuração (D83). Os comandos sugeridos são para macOS.
-# Em sh, e não em node, porque o node é um dos itens conferidos.
+# Em sh, e não em bun, porque o bun é um dos itens conferidos (D93).
 # Uso: sh checar.sh [pasta-do-vault]. Sai 1 se faltar algum item obrigatório; 0 se não.
 
 faltas=0
@@ -16,21 +16,11 @@ echo
 if tem git; then linha OK git "$(git --version 2>/dev/null | primeira)"
 else falta git "instale com: xcode-select --install  (https://git-scm.com/downloads)"; fi
 
-if tem node; then
-  v=$(node -v 2>/dev/null | primeira)
-  maior=${v#v}; maior=${maior%%.*}
-  case $maior in
-    *[!0-9]*|"") falta node "versão não reconhecida ($v); precisa da 22 ou mais: brew install node  (https://nodejs.org)" ;;
-    *) if [ "$maior" -ge 22 ]; then linha OK node "$v"
-       else falta node "versão $v; precisa da 22 ou mais: brew install node  (https://nodejs.org)"; fi ;;
-  esac
-else falta node "instale com: brew install node (22 ou mais)  (https://nodejs.org)"; fi
-
 if tem uv; then linha OK uv "$(uv --version 2>/dev/null | primeira)"
 else falta uv "instale com: brew install uv  (https://docs.astral.sh/uv/getting-started/installation/)"; fi
 
 if tem bun; then linha OK bun "$(bun --version 2>/dev/null | primeira)"
-else falta bun "instale com: curl -fsSL https://bun.com/install | bash  (https://bun.com/docs/installation)"; fi
+else falta bun "instale com: curl -fsSL https://bun.com/install | bash e abra um terminal novo  (https://bun.com/docs/installation)"; fi
 
 # Faixa do Graphify: 3.11.5 ou mais e abaixo da 3.15.
 if tem python3; then
@@ -59,6 +49,10 @@ else linha OPCIONAL gh "não encontrado. Serve para abrir PR na fase 7 e para o 
 
 if tem agent-browser; then linha OK agent-browser "$(agent-browser --version 2>/dev/null | primeira)"
 else linha OPCIONAL agent-browser "não encontrado. QA de navegador das fases 7 e 8 (sem ele, um MCP de navegador): brew install agent-browser && agent-browser install  (https://agent-browser.dev/installation)"; fi
+
+# Node: informativo (D93). O ISOFLUX não precisa dele; as ferramentas de um projeto em Node podem precisar.
+if tem node; then linha INFO node "$(node -v 2>/dev/null | primeira)"
+else linha INFO node "não encontrado. O ISOFLUX não precisa dele; um projeto em Node pode precisar: brew install node  (https://nodejs.org)"; fi
 
 if [ "$(uname -s)" = Darwin ]; then
   if [ -d /Applications/Obsidian.app ] || [ -d "$HOME/Applications/Obsidian.app" ]; then linha OK Obsidian "app encontrado"

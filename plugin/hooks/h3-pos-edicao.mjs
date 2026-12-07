@@ -1,8 +1,10 @@
-#!/usr/bin/env node
+#!/usr/bin/env bun
 // H3 PostToolUse (Edit|Write|MultiEdit): formata o arquivo editado e roda o lint rápido só nele.
 // Conveniência: qualquer falha sai 0 em silêncio. O check por tarefa continua sendo o gate.
 // Usa só o prettier e o eslint instalados no projeto, pelo arquivo JS do pacote, sem npx (D85).
 // Sem eles (fases 1 a 3b, antes da base), não faz nada.
+// Roda em bun (D93), pelo invólucro do hooks.json. Os dois rodam no mesmo bun, sem o bunfig.toml e o .env
+// do projeto, que o bun leria sozinho e o node não: assim o resultado é o mesmo de quando rodavam em node.
 import { readFileSync, existsSync } from "node:fs";
 import { execFileSync } from "node:child_process";
 import path from "node:path";
@@ -27,15 +29,16 @@ const entradaDoPacote = (pacote) => {
   return null;
 };
 const opcoes = { cwd: dirSessao, windowsHide: true };
+const isolado = process.versions.bun ? ["--no-env-file", "--config=/dev/null"] : [];
 try {
   const prettier = entradaDoPacote("prettier");
   if (prettier && ["js","jsx","ts","tsx","json","css","md"].includes(ext))
-    execFileSync(process.execPath, [prettier, "--write", f], { ...opcoes, timeout: 15000, stdio: "ignore" });
+    execFileSync(process.execPath, [...isolado, prettier, "--write", f], { ...opcoes, timeout: 15000, stdio: "ignore" });
 } catch {}
 try {
   const eslint = entradaDoPacote("eslint");
   if (eslint && ["js","jsx","ts","tsx"].includes(ext)) {
-    const out = execFileSync(process.execPath, [eslint, "--no-color", f], { ...opcoes, timeout: 30000 }).toString();
+    const out = execFileSync(process.execPath, [...isolado, eslint, "--no-color", f], { ...opcoes, timeout: 30000 }).toString();
     if (out.trim()) process.stderr.write(out.split("\n").slice(0, 20).join("\n") + "\n");
   }
 } catch (e) {

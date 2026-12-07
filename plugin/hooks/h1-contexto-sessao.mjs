@@ -1,11 +1,12 @@
-#!/usr/bin/env node
+#!/usr/bin/env bun
 // H1 SessionStart: entrega o contexto do projeto no início da sessão. Falhou em qualquer ponto: sai 0 em silêncio.
 import { readFileSync, readdirSync, existsSync, statSync } from "node:fs";
 import path from "node:path";
 // D90: verificação rápida, só presença no PATH (nada roda). A checagem completa é o /isoflux:requisitos.
+// O bun não entra na lista: quem confere é o invólucro do hooks.json, que avisa no lugar deste script (D93).
 const noPath = (nome) => (process.env.PATH ?? "").split(path.delimiter).some(d => d && existsSync(path.join(d, nome)));
 const requisitosFaltando = () => {
-  const faltas = ["git", "uv", "bun", "python3", "graphify"].filter(n => !noPath(n));
+  const faltas = ["git", "uv", "python3", "graphify"].filter(n => !noPath(n));
   const vault = process.env.CLAUDE_PLUGIN_OPTION_VAULT_PATH ?? "";
   let vaultOk = false;
   try { vaultOk = vault !== "" && statSync(vault).isDirectory(); } catch {}

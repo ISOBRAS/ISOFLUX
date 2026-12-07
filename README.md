@@ -18,7 +18,8 @@ O ISOFLUX é instalado por projeto, não global (D82). Rode os passos num termin
 O plugin não instala programas (D83). Antes, tenha na máquina:
 
 - Claude Code 2.1.319 ou mais (testado na 2.1.337).
-- git, Node.js 22 ou mais, uv, bun e Python de 3.11.5 até antes da 3.15.
+- git, uv, bun e Python de 3.11.5 até antes da 3.15. O bun roda os hooks do ISOFLUX: sem ele, o H2 bloqueia o Bash e a edição de arquivos (D93).
+- Node.js não é requisito do ISOFLUX (D93). Só um projeto em Node pode precisar dele.
 - Graphify: `uv tool install graphifyy` (não use `npx graphify`: no npm é outro pacote).
 - O vault central do Obsidian na máquina (D86).
 - Opcionais: GitHub CLI (`gh`), agent-browser e o app do Obsidian.
@@ -93,7 +94,7 @@ Projetos criados antes desta versão têm os hooks H1 a H3 copiados em `.claude/
 ## Computador novo
 
 1. Instale o Homebrew (https://brew.sh) e as ferramentas de linha de comando da Apple: `xcode-select --install` (traz o git).
-2. Instale os requisitos: `brew install node uv gh`, depois `curl -fsSL https://bun.com/install | bash` e `uv tool install graphifyy`.
+2. Instale os requisitos: `brew install uv gh`, depois `curl -fsSL https://bun.com/install | bash` e `uv tool install graphifyy`. Feche e abra o terminal, para o bun entrar no PATH. O Node.js só se algum projeto precisar: `brew install node`.
 3. Opcionais: `brew install --cask obsidian` e `brew install agent-browser`, seguido de `agent-browser install`.
 4. Instale o Claude Code, entre na conta e abra uma sessão interativa uma vez (isso registra o marketplace oficial).
 5. Acesso ao GitHub privado: chave SSH cadastrada no GitHub, ou a configuração HTTPS da seção "Máquina sem chave SSH no GitHub".

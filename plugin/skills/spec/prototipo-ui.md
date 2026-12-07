@@ -56,7 +56,7 @@ Um componente só, fixo no centro da parte de baixo da tela, visualmente diferen
 Mostre:
 
 - A branch do protótipo.
-- O comando para rodar (o script `dev` do projeto, por exemplo `pnpm dev` ou `npm run dev`) e a URL local de cada variação (por exemplo, `http://localhost:3000/prototipo/painel-cargas?variant=B`).
+- O comando para rodar (o script `dev` do projeto, pelo gerenciador do arquivo de trava: `bun run dev` com `bun.lock`, o padrão dos projetos novos (D93); `pnpm dev` com `pnpm-lock.yaml`; `npm run dev` com `package-lock.json`) e a URL local de cada variação (por exemplo, `http://localhost:3000/prototipo/painel-cargas?variant=B`).
 - Uma linha por variação: o que ela muda.
 
 A sessão fica na branch do protótipo enquanto o usuário compara, porque é ela que o comando roda. Pergunte qual variação ele prefere, ou se quer misturar partes delas (por exemplo, "o resumo do topo da A com a lista da C").

@@ -19,10 +19,10 @@ Fale em português simples, com frases curtas. "Sem interação" quer dizer que 
 3. Leia a linha "Tipo de projeto":
    - `projeto novo independente`: siga este roteiro.
    - `módulo novo da Central Isobras`: informe que o perfil da Central ainda não foi montado e pare.
-   - `mudança em sistema existente`: informe que este tipo não recebe base nova e pare.
+   - `mudança em sistema existente`: informe que este tipo não recebe base nova e pare. O projeto existente continua com o gerenciador de pacotes do arquivo de trava (D85); trocar para bun é decisão por projeto, nunca automática (D93).
    - `a definir` ou ausente: pergunte. Sem interação, informe e pare.
-4. Se a pasta já tiver `package.json` ou `src/`, informe que a base parece já existir e pare. Não regenere.
-5. Rode a checagem de requisitos (D90), a mesma do `/isoflux:requisitos`: `sh "${CLAUDE_PLUGIN_ROOT}/skills/requisitos/checar.sh" '${user_config.vault_path}'`, e mostre o resultado. Se faltar git ou node, pare: a base não roda sem eles. Diga como instalar, mas não instale nada (D83). As outras faltas não param a base: entram no relatório como pendência.
+4. Se a pasta já tiver `package.json` ou `src/`, informe que a base parece já existir e pare. Não regenere e não troque o gerenciador de pacotes (D93).
+5. Rode a checagem de requisitos (D90), a mesma do `/isoflux:requisitos`: `sh "${CLAUDE_PLUGIN_ROOT}/skills/requisitos/checar.sh" '${user_config.vault_path}'`, e mostre o resultado. Se faltar git ou bun, pare: a base não roda sem eles (o projeto novo nasce com bun, D93). Diga como instalar, mas não instale nada (D83). As outras faltas não param a base: entram no relatório como pendência. O node é só informado: se faltar, anote no relatório, porque ferramentas do projeto (o Next.js, por exemplo) podem precisar dele.
 
 ## Como criar a base
 
