@@ -33,6 +33,7 @@ Fale sempre em português simples, com frases curtas. "Sem interação" quer diz
 2. Se a linha "Situação" não for `revisado`, avise e pergunte se é para continuar mesmo assim. Sem interação, registre o aviso e continue.
 3. Se o tipo de projeto for `projeto novo independente` e não houver `package.json` na pasta, avise que a fase 3b (`/isoflux:base`) vem antes e pergunte se é para continuar. Sem interação, registre o aviso e continue.
 4. Formato antigo: se existir `SPEC.md` ou `PLANO.md` na raiz do projeto, avise e ofereça mover para uma pasta de entrega com `git mv`: a pasta é `docs/entregas/<data de criação da SPEC>-<nome-curto>/`, e a linha no índice leva a situação que os documentos indicam (na dúvida, pergunte). Só mova com um "sim" explícito; depois de mover, mostre o que mudou, lembre que a mudança precisa de commit e pare. Sem interação, informe e pare.
+5. Branch de protótipo (D78): se a sessão estiver numa branch `isoflux/prototipo-*`, avise e volte para a main antes de seguir (no modo `perguntas`, só avise). Com a árvore suja, peça para guardar ou commitar e pare.
 
 ### 2. Estudo de entrada (uma vez)
 
@@ -63,6 +64,7 @@ Leia tudo antes de perguntar. Fatos se buscam, nunca se perguntam: o que está n
 2. Rodadas: em cada rodada, faça TODAS as perguntas cujas dependências já estão resolvidas, numeradas, cada uma com a resposta recomendada e o motivo em uma linha, escritas para que "sim" aceite a recomendação. Pergunta que depende de outra ainda aberta vai para a rodada seguinte. A primeira rodada supõe a classe proposta; se o usuário mudar a classe, refaça a rodada.
 3. Depois de 3 respostas seguidas aceitando a recomendação, junte tudo o que falta numa lista única, com as recomendações, para uma confirmação só.
 4. Decisão real de desenho (como dividir um módulo, que entrada ele expõe): apresente 2 ou 3 caminhos bem diferentes, com recomendação. Isso alimenta "Caminhos considerados".
+   - Protótipo de tela (D78): quando a decisão é sobre a aparência ou a interação de uma tela (não sobre dado, módulo, regra ou fronteira, que continuam só em texto), ofereça duas formas de decidir: (a) os caminhos descritos em texto, como acima; (b) um protótipo navegável, gerado agora, que o usuário abre no navegador e compara. Com (b), leia `${CLAUDE_PLUGIN_ROOT}/skills/spec/prototipo-ui.md`, siga-o e depois volte para esta conversa. Regra: o código do protótipo nunca é promovido direto para a entrega e a branch dele nunca é mesclada; a tela de verdade, com teste, é construída na fase 6, seguindo o plano.
 5. Termo que conflita com o glossário (GL) do `PRODUCT.md`: aponte na hora e pergunte qual vale. Termo novo segue a D69 (seção 3).
 6. Fim: mostre o resumo das decisões e pergunte se há entendimento comum. Só então escreva a SPEC.
 
@@ -104,4 +106,4 @@ Sem a conversa (seção 5), gere a SPEC a partir do `PRODUCT.md`, do texto receb
 
 ## Limites
 
-Não escreva código de produto, não crie plano de tarefas, não instale nada e não faça commit. O `PRODUCT.md` só muda pela D69, com um "sim" explícito.
+Não escreva código de produto, não crie plano de tarefas, não instale nada e não faça commit. O `PRODUCT.md` só muda pela D69, com um "sim" explícito. A única exceção é o protótipo da D78: código descartável, com um commit, só na branch `isoflux/prototipo-<nome-curto>`, que nunca é mesclada nem promovida.
