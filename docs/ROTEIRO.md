@@ -19,12 +19,12 @@ Estudo de duas fontes, mattpocock/skills e qwize-br/wize-development-kit (ver `e
 
 | Etapa | O que entra | Decisões | Situação |
 |---|---|---|---|
-| 1. Registro e estrutura | Registro das decisões e do estudo; uma pasta por entrega em `docs/entregas/`, com índice e regra da entrega ativa; textos desatualizados | D57 | Construída, aguardando validação |
-| 2. SPEC (fase 4) | Conversa em rodadas com resposta recomendada e autovalidação, no lugar do brainstorming; seções "Desenho e costuras" e "Comportamentos protegidos" | D58, D59, D64 | A construir |
-| 3. Plano (fase 5) | Teste de caracterização primeiro em código sem teste; fatia vertical; expandir/contrair para mudança larga, detectada pelo grafo; commit cita TA e SP | D59, D65 | A construir |
-| 4. Desenvolvimento (fase 6) e base | `/isoflux:dev corrigir` para bug; lint contra dependência circular e de fronteira de integração | D60, D61 | A construir |
-| 5. Validação (fase 7) | Três lentes de revisão (casos-limite, subtração, SP → teste) e `npm audit`; retro do ambiente, que só propõe | D62, D65 | Construída, aguardando validação |
-| 6. Deploy (fase 8) e fase 2 | O que não volta com a volta do código, nota de novidades e roteiro guiado no modo perfil; questionário assíncrono na fase 2 | D63, D65 | A construir |
+| 1. Registro e estrutura | Registro das decisões e do estudo; uma pasta por entrega em `docs/entregas/`, com índice e regra da entrega ativa; textos desatualizados | D57 | Concluída |
+| 2. SPEC (fase 4) | Conversa em rodadas com resposta recomendada e autovalidação, no lugar do brainstorming; seções "Desenho e costuras" e "Comportamentos protegidos" | D58, D59, D64 | Concluída |
+| 3. Plano (fase 5) | Teste de caracterização primeiro em código sem teste; fatia vertical; expandir/contrair para mudança larga, detectada pelo grafo; commit cita TA e SP | D59, D65 | Concluída |
+| 4. Desenvolvimento (fase 6) e base | `/isoflux:dev corrigir` para bug; lint contra dependência circular e de fronteira de integração | D60, D61 | Concluída |
+| 5. Validação (fase 7) | Três lentes de revisão (casos-limite, subtração, SP → teste) e `npm audit`; retro do ambiente, que só propõe | D62, D65 | Concluída |
+| 6. Deploy (fase 8) e fase 2 | O que não volta com a volta do código, nota de novidades e roteiro guiado no modo perfil; questionário assíncrono na fase 2 | D63, D65 | Concluída |
 
 A D66 (as skills reconhecem a situação e redirecionam) vale para todas as etapas: cada skill revista passa a redirecionar.
 

@@ -24,3 +24,9 @@
 
 - Comando ou roteiro: [passo a passo para voltar à versão etiquetada]
 - Testado em: [data do último teste da volta, ou "nunca"]
+
+## Passos só humanos
+
+[roteiro numerado dos passos do deploy que só uma pessoa pode fazer, na ordem, com quem faz cada um; o deploy mostra este roteiro no pré-voo e não executa nenhum passo. Sem passos assim: "nenhum"]
+
+1. [passo]

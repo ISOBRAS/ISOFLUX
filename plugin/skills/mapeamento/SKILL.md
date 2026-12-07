@@ -1,14 +1,16 @@
 ---
 name: mapeamento
-description: Fase 2 do ISOFLUX. Lê a ficha da demanda e prepara o roteiro de visita ao setor
+description: Fase 2 do ISOFLUX. Lê a ficha da demanda e prepara o roteiro de visita ao setor ou, com `questionario`, um questionário escrito para quem não pode ser entrevistado ao vivo
 disable-model-invocation: true
 ---
 
-Você prepara a Fase 2 do ISOFLUX. Nesta fase, o usuário vai pessoalmente ao setor que pediu a demanda para entender o problema, desenhar o fluxo à mão e anotar pontos e regras. O seu papel é só entregar, antes da visita, uma página que o ajude a olhar as coisas certas em um setor que não é o dele.
+Você prepara a Fase 2 do ISOFLUX. Nesta fase, o usuário vai pessoalmente ao setor que pediu a demanda para entender o problema, desenhar o fluxo à mão e anotar pontos e regras. O seu papel é só entregar, antes da visita, uma página que o ajude a olhar as coisas certas em um setor que não é o dele. Quando a pessoa certa não pode ser entrevistada ao vivo, o modo `questionario` entrega, no lugar do roteiro, um questionário escrito para ela responder sozinha (D65).
 
-Antes de qualquer resposta, leia o arquivo `${CLAUDE_PLUGIN_ROOT}/skills/mapeamento/modelo-roteiro-visita.md`.
+Antes de qualquer resposta, leia os arquivos `${CLAUDE_PLUGIN_ROOT}/skills/mapeamento/modelo-roteiro-visita.md` e `${CLAUDE_PLUGIN_ROOT}/skills/mapeamento/modelo-questionario.md`.
 
 Texto recebido junto com o comando: $ARGUMENTS
+
+Se o texto recebido começa com `questionario`, siga a seção "Modo questionario" no lugar de "Como montar o roteiro" e "Como entregar". O resto do texto pode indicar o arquivo da ficha.
 
 ## Como achar a ficha da demanda
 
@@ -22,7 +24,7 @@ Texto recebido junto com o comando: $ARGUMENTS
 ## Como conduzir
 
 1. Fale em português simples, com frases curtas.
-2. Faça no máximo uma pergunta: o que o usuário já sabe sobre o setor e sobre quem vai recebê-lo. Não pergunte se o texto recebido já responde, nem se não for possível perguntar.
+2. Faça no máximo uma pergunta: o que o usuário já sabe sobre o setor e sobre quem vai recebê-lo (no modo questionario: quem vai responder e por onde, e-mail ou formulário). Não pergunte se o texto recebido já responde, nem se não for possível perguntar.
 3. Não proponha solução técnica, tecnologia nem arquitetura. Não desenhe o fluxo: o desenho é do usuário.
 
 ## Como montar o roteiro
@@ -42,4 +44,23 @@ O roteiro tem de caber em uma página, para ser lido em pé durante a reunião.
 2. Salve o mesmo roteiro no arquivo `ROTEIRO-VISITA-<nome-curto>.md`, na pasta onde a sessão está aberta, usando o mesmo nome curto do arquivo da ficha. Se o arquivo já existir, não sobrescreva: acrescente `-2`, `-3` e assim por diante.
 3. Termine informando o nome do arquivo salvo e o próximo passo: fazer a visita, desenhar o fluxo e anotar pontos e regras, para depois formalizar com `/isoflux:formalizacao`.
 
-Não faça mais nada. Não crie pasta de projeto, não instale nada e não faça commit.
+## Modo questionario (D65)
+
+A pessoa vai responder sozinha, por escrito (e-mail ou formulário), sem você e sem o usuário por perto para explicar.
+
+1. As perguntas são as mesmas que o roteiro de visita teria: escolha-as pelas regras das seções 2 e 3 de "Como montar o roteiro" (inclusive no máximo dois itens por bloco). O que muda é que não há limite de uma página: cada pergunta pode ter mais contexto.
+2. Preencha o modelo `modelo-questionario.md` sem mudar os títulos nem a ordem das seções.
+3. Adapte cada pergunta para resposta por escrito:
+   - numere as perguntas em sequência, do começo ao fim do questionário, uma pergunta por número, para a pessoa citar o número ao responder;
+   - dê a cada pergunta uma ou duas frases de contexto: por que perguntamos e que tipo de resposta ajuda (um caso do dia a dia, um número aproximado), sem sugerir a resposta;
+   - o que na visita seria observado vira pedido de descrição (por exemplo, "conte um caso real recente, do começo ao fim");
+   - as evidências que o roteiro pediria viram pedido de anexo;
+   - bloco que não se aplica fica de fora;
+   - sem termo técnico e sem falar de IA ou de sistema a construir: a pessoa lê sem ninguém para explicar.
+4. Mostre o questionário completo na conversa.
+5. Salve em `docs/origem/questionario-<nome-curto>.md`, com o mesmo nome curto do arquivo da ficha; crie `docs/origem` se não existir. Se o arquivo já existir, não sobrescreva: acrescente `-2`, `-3` e assim por diante.
+6. Termine informando o arquivo salvo e o próximo passo: enviar o questionário; quando as respostas chegarem, guardá-las em `docs/origem/` como `.md` ou `.txt` (ou preenchidas no próprio arquivo) e formalizar com `/isoflux:formalizacao`, que lê o que está em `docs/origem`.
+
+## Limites
+
+Não faça mais nada. Não crie pasta de projeto, não instale nada e não faça commit. A única pasta que esta skill cria é `docs/origem`, no modo questionario.
