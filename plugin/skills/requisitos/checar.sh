@@ -20,6 +20,8 @@ if tem uv; then linha OK uv "$(uv --version 2>/dev/null | primeira)"
 else falta uv "instale com: brew install uv  (https://docs.astral.sh/uv/getting-started/installation/)"; fi
 
 if tem bun; then linha OK bun "$(bun --version 2>/dev/null | primeira)"
+# A pasta padrão do instalador. Os hooks também acham o bun lá; os comandos com bun no Bash desta sessão, não.
+elif [ -f "$HOME/.bun/bin/bun" ] && [ -x "$HOME/.bun/bin/bun" ]; then falta bun "bun instalado em ~/.bun/bin mas fora do PATH desta sessão; abra o Claude Code num terminal novo"
 else falta bun "instale com: curl -fsSL https://bun.com/install | bash e abra um terminal novo  (https://bun.com/docs/installation)"; fi
 
 # Faixa do Graphify: 3.11.5 ou mais e abaixo da 3.15.

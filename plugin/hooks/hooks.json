@@ -1,14 +1,14 @@
 {
   "hooks": {
     "SessionStart": [
-      { "hooks": [ { "type": "command", "command": "sh", "args": ["-c", "command -v bun >/dev/null 2>&1 || { printf '%s\\n' '## Contexto do projeto (ISOFLUX)' '- Requisitos: falta bun. Sem ele, os hooks do ISOFLUX não rodam e o H2 bloqueia o Bash e a edição de arquivos. Instale num terminal, fora do Claude Code: curl -fsSL https://bun.com/install | bash. Depois feche e abra o Claude Code de novo, num terminal novo.'; exit 0; }; exec bun run --no-env-file --config=/dev/null \"$1\"", "h1", "${CLAUDE_PLUGIN_ROOT}/hooks/h1-contexto-sessao.mjs"] } ] }
+      { "hooks": [ { "type": "command", "command": "sh", "args": ["-c", "if command -v bun >/dev/null 2>&1; then b=bun; elif [ -f \"$HOME/.bun/bin/bun\" ] && [ -x \"$HOME/.bun/bin/bun\" ]; then b=\"$HOME/.bun/bin/bun\"; else printf '%s\\n' '## Contexto do projeto (ISOFLUX)' '- Requisitos: falta bun. Sem ele, os hooks do ISOFLUX não rodam e o H2 bloqueia o Bash e a edição de arquivos. Instale num terminal, fora do Claude Code: curl -fsSL https://bun.com/install | bash. Depois feche e abra o Claude Code de novo, num terminal novo.'; exit 0; fi; exec \"$b\" run --no-env-file --config=/dev/null \"$1\"", "h1", "${CLAUDE_PLUGIN_ROOT}/hooks/h1-contexto-sessao.mjs"] } ] }
     ],
     "PreToolUse": [
-      { "matcher": "Bash", "hooks": [ { "type": "command", "command": "sh", "args": ["-c", "command -v bun >/dev/null 2>&1 || { printf '%s\\n' 'bun não encontrado; bloqueado por segurança; veja /isoflux:requisitos' >&2; exit 2; }; exec bun run --no-env-file --config=/dev/null \"$1\"", "h2", "${CLAUDE_PLUGIN_ROOT}/hooks/h2-protecao.mjs"] } ] },
-      { "matcher": "Edit|Write|MultiEdit", "hooks": [ { "type": "command", "command": "sh", "args": ["-c", "command -v bun >/dev/null 2>&1 || { printf '%s\\n' 'bun não encontrado; bloqueado por segurança; veja /isoflux:requisitos' >&2; exit 2; }; exec bun run --no-env-file --config=/dev/null \"$1\"", "h2", "${CLAUDE_PLUGIN_ROOT}/hooks/h2-protecao.mjs"] } ] }
+      { "matcher": "Bash", "hooks": [ { "type": "command", "command": "sh", "args": ["-c", "if command -v bun >/dev/null 2>&1; then b=bun; elif [ -f \"$HOME/.bun/bin/bun\" ] && [ -x \"$HOME/.bun/bin/bun\" ]; then b=\"$HOME/.bun/bin/bun\"; else printf '%s\\n' 'bun não encontrado; bloqueado por segurança; veja /isoflux:requisitos' >&2; exit 2; fi; exec \"$b\" run --no-env-file --config=/dev/null \"$1\"", "h2", "${CLAUDE_PLUGIN_ROOT}/hooks/h2-protecao.mjs"] } ] },
+      { "matcher": "Edit|Write|MultiEdit", "hooks": [ { "type": "command", "command": "sh", "args": ["-c", "if command -v bun >/dev/null 2>&1; then b=bun; elif [ -f \"$HOME/.bun/bin/bun\" ] && [ -x \"$HOME/.bun/bin/bun\" ]; then b=\"$HOME/.bun/bin/bun\"; else printf '%s\\n' 'bun não encontrado; bloqueado por segurança; veja /isoflux:requisitos' >&2; exit 2; fi; exec \"$b\" run --no-env-file --config=/dev/null \"$1\"", "h2", "${CLAUDE_PLUGIN_ROOT}/hooks/h2-protecao.mjs"] } ] }
     ],
     "PostToolUse": [
-      { "matcher": "Edit|Write|MultiEdit", "hooks": [ { "type": "command", "command": "sh", "args": ["-c", "command -v bun >/dev/null 2>&1 || exit 0; exec bun run --no-env-file --config=/dev/null \"$1\"", "h3", "${CLAUDE_PLUGIN_ROOT}/hooks/h3-pos-edicao.mjs"] } ] }
+      { "matcher": "Edit|Write|MultiEdit", "hooks": [ { "type": "command", "command": "sh", "args": ["-c", "if command -v bun >/dev/null 2>&1; then b=bun; elif [ -f \"$HOME/.bun/bin/bun\" ] && [ -x \"$HOME/.bun/bin/bun\" ]; then b=\"$HOME/.bun/bin/bun\"; else exit 0; fi; exec \"$b\" run --no-env-file --config=/dev/null \"$1\"", "h3", "${CLAUDE_PLUGIN_ROOT}/hooks/h3-pos-edicao.mjs"] } ] }
     ]
   }
 }

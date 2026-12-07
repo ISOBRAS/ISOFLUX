@@ -23,7 +23,7 @@ Para que serve cada item obrigatório (use esta lista; não leia arquivos do plu
 
 - git: branches, commits e o clone do toolkit na base.
 - uv: instala o Graphify e roda o servidor MCP do Obsidian.
-- bun: roda os hooks H1 a H3 e os scripts do ISOFLUX (D93), e os comandos dos projetos com `bun.lock`, o padrão dos projetos novos (instalar, testar, auditar). Sem ele, o H2 bloqueia o Bash e a edição de arquivos.
+- bun: roda os hooks H1 a H3 e os scripts do ISOFLUX (D93), e os comandos dos projetos com `bun.lock`, o padrão dos projetos novos (instalar, testar, auditar). Sem ele, o H2 bloqueia o Bash e a edição de arquivos. Se a linha do bun disser que ele está em `~/.bun/bin` mas fora do PATH desta sessão, os hooks rodam, porque acham o bun lá; o que não roda são os comandos com bun no Bash desta sessão. Não é para instalar de novo: basta abrir o Claude Code num terminal novo.
 - python3: o Graphify, de 3.11.5 até antes da 3.15.
 - graphify: o grafo de impacto das fases 4 e 7.
 - vault_path: o servidor MCP do Obsidian e as notas do projeto no vault.
