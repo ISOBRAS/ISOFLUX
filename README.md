@@ -31,7 +31,7 @@ A seção "Computador novo", mais abaixo, tem os comandos. No passo 6, `/isoflux
 Uma vez por projeto. O comando grava o `.claude/settings.json` do projeto.
 
 ```bash
-claude plugin marketplace add joaogabriel210503-netizen/isoflux --scope project
+claude plugin marketplace add ISOBRAS/ISOFLUX --scope project
 ```
 
 O ISOFLUX depende de plugins de outros marketplaces (D88). Registre também os dois que não vêm com o Claude Code:
@@ -46,7 +46,7 @@ claude plugin marketplace add DietrichGebert/ponytail --scope project
 
 O superpowers vem do marketplace oficial (`claude-plugins-official`), que o Claude Code registra sozinho na primeira sessão interativa da máquina.
 
-Se o repositório do ISOFLUX ficar em outra conta ou organização do GitHub, troque `joaogabriel210503-netizen` pelo dono certo.
+O repositório do ISOFLUX é privado e fica na organização ISOBRAS do GitHub (`ISOBRAS/ISOFLUX`). O nome do marketplace, usado no `install`, continua `isoflux`.
 
 ### 3. Instalar o plugin no escopo do projeto
 
