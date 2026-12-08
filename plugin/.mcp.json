@@ -8,7 +8,7 @@
         "obsidian-mcp"
       ],
       "env": {
-        "OBSIDIAN_VAULT_PATH": "${user_config.vault_path}"
+        "OBSIDIAN_VAULT_PATH": "${CLAUDE_PROJECT_DIR}/vault"
       }
     }
   }

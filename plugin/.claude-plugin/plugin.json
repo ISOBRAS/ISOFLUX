@@ -9,13 +9,5 @@
     "superpowers@claude-plugins-official",
     "caveman@caveman",
     "ponytail@ponytail"
-  ],
-  "userConfig": {
-    "vault_path": {
-      "type": "directory",
-      "title": "Pasta do vault do Obsidian",
-      "description": "Pasta do vault central do Obsidian. Cada projeto usa a pasta <vault>/<nome-do-projeto>/, sempre pelo servidor MCP do ISOFLUX.",
-      "required": true
-    }
-  }
+  ]
 }

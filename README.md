@@ -21,10 +21,9 @@ O plugin não instala programas (D83). Antes, tenha na máquina:
 - git, uv, bun e Python de 3.11.5 até antes da 3.15. O bun roda os hooks do ISOFLUX: sem ele, o H2 bloqueia o Bash e a edição de arquivos (D93).
 - Node.js não é requisito do ISOFLUX (D93). Só um projeto em Node pode precisar dele.
 - Graphify: `uv tool install graphifyy` (não use `npx graphify`: no npm é outro pacote).
-- O vault central do Obsidian na máquina (D86).
 - Opcionais: GitHub CLI (`gh`), agent-browser e o app do Obsidian.
 
-A seção "Computador novo", mais abaixo, tem os comandos. No passo 6, `/isoflux:requisitos` confere tudo.
+A seção "Computador novo", mais abaixo, tem os comandos. No passo 5, `/isoflux:requisitos` confere tudo.
 
 ### 2. Registrar os marketplaces no projeto
 
@@ -51,20 +50,18 @@ O repositório do ISOFLUX é privado e fica na organização ISOBRAS do GitHub (
 ### 3. Instalar o plugin no escopo do projeto
 
 ```bash
-claude plugin install isoflux@isoflux --scope project --config vault_path="$HOME/caminho/do/vault"
+claude plugin install isoflux@isoflux --scope project
 ```
 
 O install traz junto as dependências: superpowers, caveman e ponytail.
 
-### 4. Preencher o `vault_path`
-
-Se você passou o `--config` no passo 3, já está feito. Se não, numa sessão do Claude Code rode `/plugin configure isoflux@isoflux` e escolha a pasta do vault. O valor fica nas configurações do usuário, não no projeto: cada máquina tem o seu caminho.
-
-### 5. Confiar na pasta e aprovar o servidor MCP
+### 4. Confiar na pasta e aprovar o servidor MCP
 
 Abra o Claude Code na pasta do projeto. Aceite a confiança na pasta e aprove o servidor MCP `obsidian` do plugin quando o Claude Code perguntar. As ferramentas dele aparecem como `mcp__plugin_isoflux_obsidian__*`.
 
-### 6. Rodar a checagem
+O servidor usa a pasta `vault/` do projeto: o vault do Obsidian é um por projeto, dentro dele e versionado no git (D94). Não há caminho de vault para configurar. Ele procura `vault/` na pasta onde o Claude Code foi aberto: abra sempre na raiz do projeto, porque numa subpasta ele não acha o vault e não sobe. Se a pasta não existir, num projeto novo a base cria; em outro, crie na raiz com `mkdir vault && touch vault/.gitkeep` e commite.
+
+### 5. Rodar a checagem
 
 Numa sessão, rode `/isoflux:requisitos`. Ele confere os requisitos do passo 1 e mostra como instalar o que faltar. Ele nunca instala nada.
 
@@ -98,8 +95,7 @@ Projetos criados antes desta versão têm os hooks H1 a H3 copiados em `.claude/
 3. Opcionais: `brew install --cask obsidian` e `brew install agent-browser`, seguido de `agent-browser install`.
 4. Instale o Claude Code, entre na conta e abra uma sessão interativa uma vez (isso registra o marketplace oficial).
 5. Acesso ao GitHub privado: chave SSH cadastrada no GitHub, ou a configuração HTTPS da seção "Máquina sem chave SSH no GitHub".
-6. Traga o vault central do Obsidian para a máquina, pela sincronização que você usa, e anote o caminho da pasta.
-7. Em cada projeto: clone, abra o Claude Code na pasta e confie nela, rode o passo 3 da instalação com o caminho do vault, aprove o servidor MCP e rode `/isoflux:requisitos`.
+6. Em cada projeto: clone, abra o Claude Code na pasta e confie nela, rode o passo 3 da instalação, aprove o servidor MCP e rode `/isoflux:requisitos`. O vault vem no clone, na pasta `vault/` do projeto.
 
 ## Desenvolver o ISOFLUX
 

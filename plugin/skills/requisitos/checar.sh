@@ -2,7 +2,7 @@
 # Checagem de requisitos do ISOFLUX (D90): confere cada item e indica como instalar o que faltar.
 # Nunca instala nem muda configuração (D83). Os comandos sugeridos são para macOS.
 # Em sh, e não em bun, porque o bun é um dos itens conferidos (D93).
-# Uso: sh checar.sh [pasta-do-vault]. Sai 1 se faltar algum item obrigatório; 0 se não.
+# Uso: sh checar.sh [pasta-do-projeto]. Sem ela, usa a pasta atual. Sai 1 se faltar algum item obrigatório; 0 se não.
 
 faltas=0
 linha() { printf '%-9s %-14s %s\n' "$1" "$2" "$3"; }
@@ -40,11 +40,10 @@ else falta python3 "instale com: uv python install 3.13  (https://docs.astral.sh
 if tem graphify; then linha OK graphify "$(GRAPHIFY_NO_AUTO_REFRESH=1 graphify --version 2>/dev/null | primeira)"
 else falta graphify "instale com: uv tool install graphifyy  (https://github.com/Graphify-Labs/graphify). Não use npx graphify: no npm é outro pacote"; fi
 
-case $1 in
-  "" | '${'*) falta vault_path "não configurado. Numa sessão: /plugin configure isoflux@isoflux" ;;
-  *) if [ -d "$1" ]; then linha OK vault_path "$1"
-     else falta vault_path "a pasta $1 não existe. Crie o vault no Obsidian ou corrija com /plugin configure isoflux@isoflux"; fi ;;
-esac
+# O vault é a pasta vault/ do projeto (D94), a mesma que o servidor MCP recebe. Sem ela, só informa como criar.
+vault="${1:-$PWD}/vault"
+if [ -d "$vault" ]; then linha OK vault "$vault"
+else linha INFO vault "a pasta $vault não existe, e sem ela o servidor MCP do Obsidian não sobe. Sessão aberta numa subpasta: abra o Claude Code na raiz do projeto. Projeto novo: a base cria (/isoflux:base). Outro projeto: na raiz, mkdir vault && touch vault/.gitkeep, commite e reconecte o servidor obsidian em /mcp"; fi
 
 if tem gh; then linha OK gh "$(gh --version 2>/dev/null | primeira)"
 else linha OPCIONAL gh "não encontrado. Serve para abrir PR na fase 7 e para o acesso HTTPS ao marketplace privado: brew install gh  (https://cli.github.com)"; fi

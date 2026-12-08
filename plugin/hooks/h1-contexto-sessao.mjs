@@ -5,14 +5,7 @@ import path from "node:path";
 // D90: verificação rápida, só presença no PATH (nada roda). A checagem completa é o /isoflux:requisitos.
 // O bun não entra na lista: quem confere é o invólucro do hooks.json, que avisa no lugar deste script (D93).
 const noPath = (nome) => (process.env.PATH ?? "").split(path.delimiter).some(d => d && existsSync(path.join(d, nome)));
-const requisitosFaltando = () => {
-  const faltas = ["git", "uv", "python3", "graphify"].filter(n => !noPath(n));
-  const vault = process.env.CLAUDE_PLUGIN_OPTION_VAULT_PATH ?? "";
-  let vaultOk = false;
-  try { vaultOk = vault !== "" && statSync(vault).isDirectory(); } catch {}
-  if (!vaultOk) faltas.push("vault_path");
-  return faltas;
-};
+const requisitosFaltando = () => ["git", "uv", "python3", "graphify"].filter(n => !noPath(n));
 try {
   let evento = null;
   try { if (!process.stdin.isTTY) evento = JSON.parse(readFileSync(0, "utf8") || "null"); } catch {}
@@ -52,6 +45,11 @@ try {
   partes.push("- Regras: nada toca a main; o harness do projeto (.claude/ e .isoflux.json) não se altera; o comando check é a verdade.");
   const faltas = requisitosFaltando();
   if (faltas.length) partes.push(`- Requisitos: falta ${faltas.join(", ")}. Veja como instalar com /isoflux:requisitos.`);
+  // D94: o vault é a pasta vault/ do projeto, a mesma que o servidor MCP recebe (${CLAUDE_PROJECT_DIR}/vault).
+  const vault = path.join(process.env.CLAUDE_PROJECT_DIR || dir, "vault");
+  let vaultOk = false;
+  try { vaultOk = statSync(vault).isDirectory(); } catch {}
+  if (!vaultOk) partes.push(`- Vault: falta a pasta ${vault}, e sem ela o servidor MCP do Obsidian não sobe. Sessão aberta numa subpasta: abra o Claude Code na raiz do projeto. Projeto novo: a base cria (/isoflux:base). Outro projeto: na raiz, mkdir vault && touch vault/.gitkeep, commite e reconecte o servidor obsidian em /mcp.`);
   process.stdout.write(partes.join("\n") + "\n");
 } catch {}
 process.exit(0);
